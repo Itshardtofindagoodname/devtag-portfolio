@@ -1,0 +1,44 @@
+/* ───────── new chrome: lamp, dock, palette, terminal, tape ───────── */
+.cur{z-index:300}
+main{padding-bottom:96px}
+.lamp{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(540px circle at var(--mx,62%) var(--my,28%),rgba(var(--rgb),.085),transparent 70%)}
+
+.dock{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:80;display:flex;width:max-content;align-items:flex-end;gap:6px;max-width:calc(100vw - 16px);
+  padding:8px 10px;background:var(--chrome);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 44px rgba(3,10,40,.4)}
+.dock::before,.dock::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--or)}
+.dock::before{left:-5px;top:-5px;border-right:0;border-bottom:0}
+.dock::after{right:-5px;bottom:-5px;border-left:0;border-top:0}
+.dock-i{flex:none;border:1px solid transparent;text-decoration:none;transition:border-color .2s,color .25s}
+.dock-i:hover,.dock-i:focus-visible{border-color:var(--hair)}
+.dock-on{position:absolute;left:50%;bottom:-7px;width:7px;height:7px;margin-left:-3.5px;background:var(--or);rotate:45deg}
+.dock-tip{position:absolute;bottom:calc(100% + 14px);left:50%;translate:-50% 6px;opacity:0;pointer-events:none;white-space:nowrap;padding:5px 10px;background:var(--bg);border:1px solid var(--line);font:500 11px var(--f-mono);color:var(--ink);transition:opacity .2s,translate .2s}
+.dock-tip b{color:var(--or);font-weight:500}
+.dock-i:hover .dock-tip,.dock-i:focus-visible .dock-tip{opacity:1;translate:-50% 0}
+.dock-b{display:grid;place-items:center;min-width:44px;height:44px;padding:0 6px;color:var(--line);transition:color .2s}
+.dock-b:hover,.dock-b:focus-visible{color:var(--or)}
+.dock kbd{font:500 11px var(--f-mono);border:1px solid var(--hair);padding:4px 7px;white-space:nowrap}
+@media (max-width:640px){
+  .dock{bottom:10px;padding:6px 6px;gap:2px}
+  .dock-i{width:35px!important;height:35px!important}
+  .dock-b{min-width:36px;height:36px}
+  .dock-tip{display:none}
+}
+
+.pal-wrap{position:fixed;inset:0;z-index:120;display:grid;place-items:start center;padding:14vh 16px 0;background:rgba(6,16,60,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pal{width:min(640px,100%);background:var(--bg);border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.pal-r{display:flex;width:100%;gap:14px;align-items:center;padding:10px 20px;font:400 14px var(--f-body);color:var(--ink);transition:background-color .15s}
+.pal-r.on{background:rgba(var(--rgb),.12);box-shadow:inset 3px 0 0 var(--or)}
+
+.term{position:fixed;right:20px;bottom:100px;z-index:90;width:min(470px,calc(100vw - 24px));display:flex;flex-direction:column;background:var(--bg-lo);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.5);font:400 12.5px/1.65 var(--f-mono)}
+.term-h{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--hair);touch-action:none}
+.term-o{height:min(300px,38vh);overflow-y:auto;padding:12px 14px}
+.term-i{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--hair)}
+.term-i input{font:inherit}
+
+.tape{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--hair);padding:18px 0 14px;margin-top:clamp(24px,4vw,56px);background:rgba(var(--rgb),.04)}
+.tape-in{display:flex;width:max-content;will-change:transform}
+.tape-w{display:flex;align-items:center;gap:36px;padding-right:36px;font:800 clamp(44px,6.4vw,96px)/1 var(--f-head);letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
+.tape-o{color:transparent;-webkit-text-stroke:1px var(--line)}
+.tape-f{color:var(--ink)}
+.tape-w i{flex:none;width:14px;height:14px;border:2px solid var(--or);rotate:45deg}
+

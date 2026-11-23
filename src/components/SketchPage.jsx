@@ -1,0 +1,144 @@
+import { useEffect, useRef } from 'react';
+import rough from 'roughjs';
+import { gsap, $$ } from '../lib/fx.js';
+import { Pencil, pencilDraw, scribble } from '../lib/pencil.jsx';
+import { RM } from '../lib/env.js';
+
+/* The hero drawing: a product page, first as a pencil sketch, then as the finished thing.
+   A pencil draws the sketch on load. Drag the line to ship it; drag anywhere else to doodle. */
+
+const W = 600, H = 440;
+const CARDS = [[56, 'Fast', 'Core Web Vitals,', 'SEO and delivery.'], [220, 'AI-ready', 'LangChain, RAG,', 'fine-tuned models.'], [384, 'Polished', 'Motion that', 'explains itself.']];
+const BARS = [38, 64, 50, 88, 112];
+
+function buildSketch(rc, g) {
+  const O = { roughness: 1.35, bowing: 1.2, stroke: 'currentColor', strokeWidth: 1.2 };
+  let s = 1;
+  const add = (n, cls) => { if (cls) n.setAttribute('class', cls); g.appendChild(n); };
+  const curve = (x, y, w, cls) => add(rc.curve(scribble(x, y, w, s++), { ...O, roughness: .8, seed: s }), cls);
+  add(rc.rectangle(30, 30, 540, 380, { ...O, seed: 3 }));
+  add(rc.line(30, 66, 570, 66, { ...O, seed: 4 }));
+  [50, 66, 82].forEach((x, i) => add(rc.circle(x, 48, 9, { ...O, seed: 5 + i })));
+  add(rc.rectangle(104, 40, 200, 16, { ...O, seed: 9 }));
+  [400, 452, 500].forEach(x => curve(x, 52, 28));
+  curve(56, 124, 250); curve(56, 146, 160);
+  curve(56, 168, 196); curve(56, 184, 150);
+  add(rc.rectangle(56, 206, 104, 34, { ...O, seed: 12, fill: 'currentColor', fillStyle: 'hachure', hachureGap: 4, fillWeight: .9 }), 'o');
+  add(rc.rectangle(172, 206, 92, 34, { ...O, seed: 13 }));
+  add(rc.rectangle(340, 92, 202, 150, { ...O, seed: 14 }));
+  BARS.forEach((h, i) => add(rc.rectangle(360 + i * 32, 226 - h, 18, h, { ...O, seed: 20 + i, fill: 'currentColor', fillStyle: 'hachure', hachureGap: 5, fillWeight: .8 }), i === 4 ? 'o' : ''));
+  add(rc.linearPath([[369, 190], [401, 164], [433, 176], [465, 138], [497, 114]], { ...O, seed: 30, roughness: .8 }), 'o');
+  curve(356, 110, 70);
+  CARDS.forEach(([x], i) => {
+    add(rc.rectangle(x, 280, 150, 110, { ...O, seed: 40 + i }));
+    add(rc.circle(x + 26, 306, 20, { ...O, seed: 50 + i, fill: 'currentColor', fillStyle: 'hachure', hachureGap: 4 }), 'o');
+    curve(x + 16, 340, 52); curve(x + 16, 358, 100); curve(x + 16, 372, 78);
+  });
+}
+
+function Product() {
+  return (
+    <svg className="pc pc-prod" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+      <rect className="ui-bg" x="30" y="30" width="540" height="380" rx="10" />
+      <path className="ui-bar" d="M30 66V40A10 10 0 0 1 40 30H560A10 10 0 0 1 570 40V66Z" />
+      {[50, 66, 82].map((x, i) => <circle key={x} cx={x} cy="48" r="4.5" className={i === 0 ? 'ui-o' : 'ui-m'} />)}
+      <rect className="ui-pill" x="104" y="40" width="200" height="16" rx="8" /><text className="ui-t ui-mut" x="116" y="52" fontSize="9">devtag.fun</text>
+      {[['Work', 400], ['About', 452], ['Hire', 500]].map(([t, x]) => <text key={t} className="ui-t" x={x} y="52" fontSize="11">{t}</text>)}
+      <text className="ui-h" x="56" y="132" fontSize="31">Fast by design.</text>
+      <text className="ui-t ui-mut" x="56" y="168" fontSize="12.5">A product that feels like</text><text className="ui-t ui-mut" x="56" y="185" fontSize="12.5">it was always here.</text>
+      <rect className="ui-o" x="56" y="206" width="104" height="34" rx="6" /><text className="ui-t ui-on" x="108" y="227" fontSize="12" textAnchor="middle">View work</text>
+      <rect className="ui-ol" x="172.5" y="206.5" width="91" height="33" rx="6" /><text className="ui-t" x="218" y="227" fontSize="12" textAnchor="middle">Resume</text>
+      <rect className="ui-card" x="340" y="92" width="202" height="150" rx="8" /><text className="ui-t ui-mut" x="356" y="113" fontSize="10">Core Web Vitals</text>
+      {BARS.map((h, i) => <rect key={i} className={i === 4 ? 'ui-o' : 'ui-bar2'} x={360 + i * 32} y={226 - h} width="18" height={h} rx="3" />)}
+      <path className="ui-line" d="M369 190L401 164L433 176L465 138L497 114" />
+      {CARDS.map(([x, t, a, b], i) => (
+        <g key={t}>
+          <rect className="ui-card" x={x} y="280" width="150" height="110" rx="8" />
+          <circle className={i === 1 ? 'ui-fg' : 'ui-o'} cx={x + 26} cy="306" r="10" />
+          <text className="ui-h" x={x + 16} y="344" fontSize="16">{t}</text>
+          <text className="ui-t ui-mut" x={x + 16} y="362" fontSize="10.5">{a}</text><text className="ui-t ui-mut" x={x + 16} y="376" fontSize="10.5">{b}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export default function SketchPage() {
+  const stage = useRef(null), svgRef = useRef(null), gRef = useRef(null), prod = useRef(null), handle = useRef(null), dood = useRef(null), pos = useRef(100);
+  const apply = p => {
+    pos.current = p;
+    prod.current.style.clipPath = `inset(0 0 0 ${p}%)`;
+    handle.current.style.left = p + '%';
+    handle.current.setAttribute('aria-valuenow', Math.round(100 - p));
+  };
+
+  /* build the sketch, then let the pencil draw it and walk the slider in */
+  useEffect(() => {
+    const svg = svgRef.current, g = gRef.current, rc = rough.svg(svg);
+    let tl = null;
+    const run = (delay = .9) => {
+      g.replaceChildren(); buildSketch(rc, g);
+      const notes = $$('.note', svg), pencil = $$('.pencil', svg)[0];
+      if (RM) { apply(54); return; }
+      apply(100);
+      gsap.set(notes, { clipPath: 'inset(-12% 100% -12% 0)' });
+      tl = pencilDraw($$('path', g), pencil, { speed: 1700, maxSeconds: 4.4, delay });
+      tl.to(notes, { clipPath: 'inset(-12% 0% -12% 0)', duration: .8, stagger: .35, ease: 'power1.inOut' }, '+=.1');
+      const o = { p: 100 };
+      tl.to(o, { p: 54, duration: 1.7, ease: 'power3.inOut', onUpdate: () => apply(o.p) }, '+=.35');
+    };
+    run();
+    const replay = () => { if (tl) tl.kill(); run(.2); };
+    addEventListener('hero:replay', replay);
+    return () => { removeEventListener('hero:replay', replay); if (tl) tl.kill(); };
+  }, []);
+
+  /* the slider */
+  const drag = e => {
+    const r = stage.current.getBoundingClientRect();
+    apply(Math.min(97, Math.max(3, ((e.clientX - r.left) / r.width) * 100)));
+  };
+  const hDown = e => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); gsap.killTweensOf(pos); drag(e); };
+  const hMove = e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) drag(e); };
+  const hKey = e => { if (e.key === 'ArrowLeft') apply(Math.max(3, pos.current - 4)); if (e.key === 'ArrowRight') apply(Math.min(97, pos.current + 4)); };
+
+  /* doodling: orange pencil on top of everything, fading out after a few seconds */
+  const dDown = e => {
+    if (e.button > 0) return;
+    const svg = dood.current, r = svg.getBoundingClientRect();
+    const pt = ev => [((ev.clientX - r.left) / r.width) * W, ((ev.clientY - r.top) / r.height) * H];
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('class', 'doodle'); svg.appendChild(path);
+    path.addEventListener('animationend', () => path.remove());
+    const pencil = $$('.pencil', svgRef.current)[0];
+    let d = '', n = 0;
+    const move = ev => {
+      const [x, y] = pt(ev); d += (n++ ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); path.setAttribute('d', d);
+      pencil.setAttribute('transform', `translate(${x} ${y}) rotate(-46)`); pencil.setAttribute('opacity', '1');
+    };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); pencil.setAttribute('opacity', '0'); };
+    addEventListener('pointermove', move); addEventListener('pointerup', up);
+    move(e);
+  };
+
+  return (
+    <figure className="sp">
+      <div className="sp-stage" ref={stage} onPointerDown={dDown} data-cur="DRAW">
+        <svg ref={svgRef} className="pc pc-sk" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="A product page drawn in pencil: a browser window with a headline, two buttons, a chart panel and three feature cards. Drag the line across it to turn the sketch into the finished design.">
+          <g ref={gRef} className="sk-g" />
+          <text className="note" x="196" y="94" transform="rotate(-4 196 94)">make it fast</text>
+          <text className="note" x="274" y="230">← ship it</text>
+          <text className="note s" x="58" y="403">built on an 8px grid</text>
+          <Pencil />
+        </svg>
+        <div className="sp-prod" ref={prod}><Product /></div>
+        <svg ref={dood} className="pc pc-dd" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" />
+        <div className="sp-h" ref={handle} role="slider" tabIndex={0} aria-label="Sketch to finished design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+          data-cur="SLIDE" onPointerDown={hDown} onPointerMove={hMove} onKeyDown={hKey}>
+          <i /><b aria-hidden="true">‹ ›</b>
+        </div>
+      </div>
+      <figcaption className="mono">Drag the line to ship it. Draw anywhere else with the pencil.</figcaption>
+    </figure>
+  );
+}
