@@ -9,6 +9,7 @@ export const SHEETS = [
 ];
 export const SITE = 'https://devtag.fun';
 export const PROJECTS_URL = 'https://projects.devtag.fun';
+export const PRY_URL = `${PROJECTS_URL}/#/p/debarjunthakur/pry`;
 export const RESUME =`${SITE}/Resume.pdf`;
 export const EMAIL = 'debarjunthakur020@gmail.com';
 export const LINKS = [

@@ -3,7 +3,7 @@ import { Sheet, Wrap } from '../components/Sheet.jsx';
 import SketchPage from '../components/SketchPage.jsx';
 import { gsap, $$ } from '../lib/fx.js';
 import { RM, FINE } from '../lib/env.js';
-import { RESUME, PROJECTS_URL } from '../lib/data.js';
+import { RESUME, PRY_URL } from '../lib/data.js';
 import Bp, { IC } from '../components/Bp.jsx';
 
 const word = s => <span className="name-w" aria-hidden="true">{[...s].map((c, i) => <span key={i} className="ch">{c}</span>)}</span>;
@@ -66,9 +66,9 @@ export default function Hero() {
               <Bp pri icon={IC.down} href="#s03" data-mag>View projects</Bp>
               <a className="btn quiet sk" href={RESUME} target="_blank" rel="noopener" data-mag>Download Resume</a>
             </div>
-            <a className="subd" href={PROJECTS_URL} target="_blank" rel="noopener" data-h data-mag>
+            <a className="subd" href={PRY_URL} target="_blank" rel="noopener" data-h data-mag>
               <span className="mono subd-k">$ dig projects.devtag.fun</span>
-              <span className="subd-t">Every codebase gets its own address: <span className="sk on">projects.devtag.fun</span></span>
+              <span className="subd-t">Open codebases, deployed with my own thing. Start by exploring <span className="sk on">Pry</span> &rarr;</span>
             </a>
           </div>
 
