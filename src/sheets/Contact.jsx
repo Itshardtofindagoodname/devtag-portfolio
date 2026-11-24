@@ -9,7 +9,7 @@ import { gsap } from '../lib/fx.js';
 import { RM } from '../lib/env.js';
 
 const ADDR = [
-  ['Email', 'debarjunthakur020@gmail.com', `mailto:${EMAIL}`],
+  ['Email', 'debarjun@proton.me', `mailto:${EMAIL}`],
   ['Phone', '+91 9531724249', 'tel:+919531724249'],
   ['GitHub', 'debarjunthakur', 'https://github.com/debarjunthakur'],
   ['LinkedIn', 'debarjun-thakur', 'https://in.linkedin.com/in/debarjun-thakur'],
