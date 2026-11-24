@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import rough from 'roughjs';
 import { gsap, $$, onView } from '../lib/fx.js';
 import { Pencil, pencilDraw } from '../lib/pencil.jsx';
+import Hand from './Hand.jsx';
 import { RM } from '../lib/env.js';
 
 /* "Study of proportions": a developer drawn the way da Vinci drew a man. Seven parts of the
@@ -85,14 +86,11 @@ export default function Vitruvian({ cur, onPick, done, onDone }) {
   useEffect(() => {
     const rc = rough.svg(svg.current), s = st.current;
     build(rc, g.current, gh.current);
-    const labels = $$('.vlabel', svg.current);
     let tl = null, started = false;
     const go = () => {
       if (started) return; started = true;
       if (RM) { onDone(); return; }
-      gsap.set(labels, { opacity: 0 });
       tl = pencilDraw($$('path', g.current), $$('.pencil', svg.current)[0], { speed: 1900, maxSeconds: 5.2, delay: .2, onDone });
-      tl.to(labels, { opacity: 1, duration: .6, stagger: .12 }, '-=.6');
     };
     onView(svg.current, go, 'top 78%');
     return () => { if (tl) tl.kill(); if (s.tl) s.tl.kill(); g.current.replaceChildren(); gh.current.replaceChildren(); };
@@ -100,7 +98,15 @@ export default function Vitruvian({ cur, onPick, done, onDone }) {
 
   useEffect(() => { if (done) shade(cur); }, [cur, done]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const wrap = useRef(null);
+  useEffect(() => {
+    const el = wrap.current, f = () => el.style.setProperty('--k', (el.clientWidth / 860).toFixed(3));
+    f(); const ro = new ResizeObserver(f); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   return (
+    <div className="vit-w" ref={wrap}>
     <svg ref={svg} className="pc vit" viewBox="0 0 860 600" role="group" aria-label="A figure inside a circle and a square, drawn in pencil in the manner of da Vinci. Seven parts of the body are buttons, each a fact about Debarjun.">
       <g ref={g} className="sk-g" />
       <g ref={gh} className="sk-h o" />
@@ -111,11 +117,22 @@ export default function Vitruvian({ cur, onPick, done, onDone }) {
             onPointerEnter={() => onPick(p.k)} onFocus={() => onPick(p.k)} onClick={() => onPick(p.k)}
             onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(p.k); } }}>
             {HIT[p.k].map((h, i) => h[0] === 'c' ? <circle key={i} className="hit" cx={h[1]} cy={h[2]} r={h[3]} /> : h[0] === 'r' ? <rect key={i} className="hit" x={h[1]} y={h[2]} width={h[3]} height={h[4]} /> : <polygon key={i} className="hit" points={h[1]} />)}
-            <text className="vlabel" x={L.x} y={L.y} textAnchor={L.a}>{L.t.map((t, i) => <tspan key={t} x={L.x} dy={i ? 24 : 0}>{t}</tspan>)}</text>
+            <rect className="hit" x={L.a === 'end' ? 0 : 692} y={L.y - 26} width="168" height={L.t.length * 26 + 6} />
           </g>
         );
       })}
       <Pencil />
     </svg>
+    <div className="vit-labels" aria-hidden="true">
+      {PARTS.map((p, pi) => {
+        const L = LABEL[p.k];
+        return (
+          <span key={p.k} className={`vlab ${cur === p.k ? 'on' : ''} ${L.a === 'end' ? 'end' : ''}`} style={{ left: `${(L.x / 860) * 100}%`, top: `${((L.y - 24) / 600) * 100}%` }}>
+            {L.t.map((t, i) => <Hand key={t} text={t} size={19} stroke={1.5} delay={pi * 280 + i * 220} when={done} />)}
+          </span>
+        );
+      })}
+    </div>
+    </div>
   );
 }

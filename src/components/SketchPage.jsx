@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import rough from 'roughjs';
 import { gsap, $$ } from '../lib/fx.js';
-import { Pencil, pencilDraw, scribble } from '../lib/pencil.jsx';
+import { scribble } from '../lib/pencil.jsx';
+import Hand from './Hand.jsx';
 import { RM } from '../lib/env.js';
 
 /* The hero drawing: a product page, first as a pencil sketch, then as the finished thing.
@@ -25,6 +26,7 @@ function buildSketch(rc, g) {
   curve(56, 168, 196); curve(56, 184, 150);
   add(rc.rectangle(56, 206, 104, 34, { ...O, seed: 12, fill: 'currentColor', fillStyle: 'hachure', hachureGap: 4, fillWeight: .9 }), 'o');
   add(rc.rectangle(172, 206, 92, 34, { ...O, seed: 13 }));
+  add(rc.linearPath([[290, 224], [270, 224]], { ...O, roughness: .7, seed: 15 }), 'o'); add(rc.linearPath([[276, 218], [269, 224], [276, 230]], { ...O, roughness: .5, seed: 16 }), 'o');
   add(rc.rectangle(340, 92, 202, 150, { ...O, seed: 14 }));
   BARS.forEach((h, i) => add(rc.rectangle(360 + i * 32, 226 - h, 18, h, { ...O, seed: 20 + i, fill: 'currentColor', fillStyle: 'hachure', hachureGap: 5, fillWeight: .8 }), i === 4 ? 'o' : ''));
   add(rc.linearPath([[369, 190], [401, 164], [433, 176], [465, 138], [497, 114]], { ...O, seed: 30, roughness: .8 }), 'o');
@@ -65,6 +67,11 @@ function Product() {
 
 export default function SketchPage() {
   const stage = useRef(null), svgRef = useRef(null), gRef = useRef(null), prod = useRef(null), handle = useRef(null), dood = useRef(null), pos = useRef(100);
+  useEffect(() => {
+    const el = stage.current, f = () => el.style.setProperty('--k', (el.clientWidth / W).toFixed(3));
+    f(); const ro = new ResizeObserver(f); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const apply = p => {
     pos.current = p;
     prod.current.style.clipPath = `inset(0 0 0 ${p}%)`;
@@ -76,19 +83,17 @@ export default function SketchPage() {
   useEffect(() => {
     const svg = svgRef.current, g = gRef.current, rc = rough.svg(svg);
     let tl = null;
-    const run = (delay = .9) => {
+    const run = (delay = .4) => {
       g.replaceChildren(); buildSketch(rc, g);
-      const notes = $$('.note', svg), pencil = $$('.pencil', svg)[0];
       if (RM) { apply(54); return; }
       apply(100);
-      gsap.set(notes, { clipPath: 'inset(-12% 100% -12% 0)' });
-      tl = pencilDraw($$('path', g), pencil, { speed: 1700, maxSeconds: 4.4, delay });
-      tl.to(notes, { clipPath: 'inset(-12% 0% -12% 0)', duration: .8, stagger: .35, ease: 'power1.inOut' }, '+=.1');
+      tl = gsap.timeline({ delay });
+      tl.from(g, { opacity: 0, duration: .7, ease: 'power1.out' });
       const o = { p: 100 };
-      tl.to(o, { p: 54, duration: 1.7, ease: 'power3.inOut', onUpdate: () => apply(o.p) }, '+=.35');
+      tl.to(o, { p: 54, duration: 1.7, ease: 'power3.inOut', onUpdate: () => apply(o.p) }, '+=2.4');
     };
     run();
-    const replay = () => { if (tl) tl.kill(); run(.2); };
+    const replay = () => { if (tl) tl.kill(); run(.1); };
     addEventListener('hero:replay', replay);
     return () => { removeEventListener('hero:replay', replay); if (tl) tl.kill(); };
   }, []);
@@ -102,7 +107,7 @@ export default function SketchPage() {
   const hMove = e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) drag(e); };
   const hKey = e => { if (e.key === 'ArrowLeft') apply(Math.max(3, pos.current - 4)); if (e.key === 'ArrowRight') apply(Math.min(97, pos.current + 4)); };
 
-  /* doodling: orange pencil on top of everything, fading out after a few seconds */
+  /* doodling: orange lines on top of everything, fading out after a few seconds */
   const dDown = e => {
     if (e.button > 0) return;
     const svg = dood.current, r = svg.getBoundingClientRect();
@@ -110,13 +115,11 @@ export default function SketchPage() {
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('class', 'doodle'); svg.appendChild(path);
     path.addEventListener('animationend', () => path.remove());
-    const pencil = $$('.pencil', svgRef.current)[0];
     let d = '', n = 0;
     const move = ev => {
       const [x, y] = pt(ev); d += (n++ ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); path.setAttribute('d', d);
-      pencil.setAttribute('transform', `translate(${x} ${y}) rotate(-46)`); pencil.setAttribute('opacity', '1');
     };
-    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); pencil.setAttribute('opacity', '0'); };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
     addEventListener('pointermove', move); addEventListener('pointerup', up);
     move(e);
   };
@@ -126,11 +129,12 @@ export default function SketchPage() {
       <div className="sp-stage" ref={stage} onPointerDown={dDown} data-cur="DRAW">
         <svg ref={svgRef} className="pc pc-sk" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="A product page drawn in pencil: a browser window with a headline, two buttons, a chart panel and three feature cards. Drag the line across it to turn the sketch into the finished design.">
           <g ref={gRef} className="sk-g" />
-          <text className="note" x="196" y="94" transform="rotate(-4 196 94)">make it fast</text>
-          <text className="note" x="274" y="230">← ship it</text>
-          <text className="note s" x="58" y="403">built on an 8px grid</text>
-          <Pencil />
         </svg>
+        <div className="sp-notes" aria-hidden="true">
+          <span className="sp-n" style={{ left: '32.6%', top: '16%', rotate: '-4deg' }}><Hand text="make it fast" size={22} stroke={1.6} delay={500} /></span>
+          <span className="sp-n" style={{ left: '49%', top: '46.5%' }}><Hand text="ship it" size={22} stroke={1.6} delay={1000} /></span>
+          <span className="sp-n" style={{ left: '9.6%', top: '87%' }}><Hand text="built on an 8px grid" size={16} stroke={1.4} delay={1500} /></span>
+        </div>
         <div className="sp-prod" ref={prod}><Product /></div>
         <svg ref={dood} className="pc pc-dd" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" />
         <div className="sp-h" ref={handle} role="slider" tabIndex={0} aria-label="Sketch to finished design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"

@@ -1,0 +1,39 @@
+/* ───────── round 5: Vara handwriting, switchboard ───────── */
+.vh{display:inline-block;line-height:0}
+.vh svg{display:block;overflow:visible;max-width:none}
+.sp-notes{position:absolute;inset:0;pointer-events:none;color:var(--or)}
+.sp-n{position:absolute;transform-origin:0 0;scale:var(--k,1)}
+.vit-w{position:relative}
+.vit-labels{position:absolute;inset:0;pointer-events:none}
+.vlab{position:absolute;display:flex;flex-direction:column;gap:3px;color:var(--ink);opacity:.9;transform-origin:0 0;scale:var(--k,1);transition:color .2s}
+.vlab.end{transform-origin:100% 0;translate:-100% 0;align-items:flex-end}
+.vlab.on{color:var(--or);opacity:1}
+
+.post .vh{color:var(--ci)}
+.post-d{min-height:clamp(52px,5vw,70px)}
+.post-s{min-height:34px;margin:0 0 4px}
+
+/* telephone switchboard */
+.sw{display:block;width:100%;height:auto;margin-top:8px;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
+.sw text{fill:var(--ci);font-family:var(--f-mono)}
+.sw .ring{fill:none;stroke:var(--ci);stroke-width:2.2;transition:stroke .2s}
+.sw .hole{fill:var(--ci)}
+.sw .lamp{fill:none;stroke:var(--ci);stroke-width:1.8;transition:fill .2s,stroke .2s}
+.sw .jack{cursor:pointer;outline:none}
+.sw .jack:hover .lamp{fill:color-mix(in srgb,var(--or) 45%,transparent)}
+.sw .jack.on .lamp{fill:var(--or);stroke:var(--or)}
+.sw .jack.on .ring{stroke:var(--or)}
+.sw .jack:focus-visible .ring{stroke:var(--or);stroke-width:3.4}
+.sw .srcr{fill:none;stroke:var(--ci);stroke-width:2.2}
+.sw .srcd{fill:var(--ci)}
+.sw .cable{fill:none;stroke:var(--ci);stroke-width:6;stroke-linecap:round}
+.sw .flow{fill:none;stroke:var(--or);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1 9;opacity:0;pointer-events:none}
+.sw .flow.on{opacity:1;animation:rtflow .8s linear infinite}
+.sw .plug{cursor:grab}
+.sw .barrel{fill:var(--cb);stroke:var(--ci);stroke-width:2.4}
+.sw .tip{fill:var(--ci)}
+.sw .grip{fill:none;stroke:var(--ci);stroke-width:1.6}
+.sw .hit{fill:transparent;stroke:none;pointer-events:all}
+.sw-say{min-height:132px;margin-top:20px}
+.sw-k{color:#b93a0a}
+.sw-t{margin:4px 0 12px;font:600 26px/1.2 var(--f-hand);color:var(--ci)}
