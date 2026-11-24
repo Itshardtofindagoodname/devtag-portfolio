@@ -59,7 +59,7 @@ function Projects() {
           <p className="sub">A local-first version control system.</p>
           <p>Uses lanes instead of branches, an operation log (oplog) for history and undo, packed object storage, autopush to a remote, and a <code>.pryabout</code> file that turns a repo into a hosted project page.</p>
           <ul className="stack" aria-label="Parts"><li data-n="1">Lanes</li><li data-n="2">Oplog</li><li data-n="3">Packed objects</li><li data-n="4">Autopush</li><li data-n="5">.pryabout</li></ul>
-          <a className="gh" href="https://devtag-projects.netlify.app/#/p/tagorejeet/pry" target="_blank" rel="noopener" data-mag>devtag-projects.netlify.app/…/pry</a>
+          <a className="gh" href="https://projects.devtag.fun/#/p/debarjunthakur/pry" target="_blank" rel="noopener" data-mag>projects.devtag.fun/…/pry</a>
         </div>
       </article>
 
@@ -146,7 +146,7 @@ function Projects() {
           <p className="sub">A terminal-native, federated torrent search and download client.</p>
           <p>Local-first. Queries 10+ sources at once with fault isolation, dedupes and ranks results, and has a crash-recovering WebTorrent engine with resume and seeding. Configurable Ink + React terminal UI, local SQLite state, no account or telemetry.</p>
           <ul className="stack" aria-label="Stack"><li data-n="1">Node.js 22</li><li data-n="2">TypeScript</li><li data-n="3">Ink + React</li><li data-n="4">WebTorrent</li></ul>
-          <a className="gh" href="https://devtag-projects.netlify.app/#/p/tagorejeet/Tornedo" target="_blank" rel="noopener" data-mag>devtag-projects.netlify.app/…/Tornedo</a>
+          <a className="gh" href="https://projects.devtag.fun/#/p/debarjunthakur/Tornedo" target="_blank" rel="noopener" data-mag>projects.devtag.fun/…/Tornedo</a>
         </div>
       </article>
 
@@ -276,7 +276,7 @@ function Projects() {
           <p className="sub">Just for fun. Zero JavaScript.</p>
           <p>LeetCode problems (Two Sum, Add Two Numbers, Longest Substring Without Repeating Characters) solved with CSS alone. Radio buttons hold the input, <code>@property</code> integers act as variables, <code>calc()</code>/<code>min()</code>/<code>max()</code>/<code>clamp()</code> do the maths, and a CSS animation is the clock that steps through an unrolled loop. Each page has a live machine you can run and a beginner-friendly Code tab.</p>
           <ul className="stack" aria-label="Stack"><li data-n="1">HTML</li><li data-n="2">CSS</li><li data-n="3">@property</li><li data-n="4">color-mix()</li></ul>
-          <a className="gh" href="https://html-css-dsa.netlify.app" target="_blank" rel="noopener" data-mag>html-css-dsa.netlify.app</a><a className="gh" href="https://devtag-projects.netlify.app/#/p/tagorejeet/dsa-html-css" target="_blank" rel="noopener" data-mag>project page</a>
+          <a className="gh" href="https://html-css-dsa.netlify.app" target="_blank" rel="noopener" data-mag>html-css-dsa.netlify.app</a><a className="gh" href="https://projects.devtag.fun/#/p/debarjunthakur/dsa-html-css" target="_blank" rel="noopener" data-mag>project page</a>
         </div>
       </article>
 
