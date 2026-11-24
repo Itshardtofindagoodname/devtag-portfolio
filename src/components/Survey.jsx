@@ -5,9 +5,9 @@ import { GEO } from '../lib/geo.js';
 
 /* The experience sheet's drawing: a survey of the two places the work happens.
    The route is drawn once, then work flows along it. Scrolling through the roles moves the
-   highlight between West Bengal (freelance years) and Dubai (Raen AI). */
+   highlight between West Bengal (freelance years) and Sharjah (Raen AI). */
 
-const { W, H, land, india, uae, asansol: A, dubai: D, km, scale500, grat, lbl } = GEO;
+const { W, H, land, india, uae, asansol: A, sharjah: D, km, scale500, grat, lbl } = GEO;
 const mid = [(A[0] + D[0]) / 2, Math.min(A[1], D[1]) - 96];
 const ROUTE = `M${A[0]} ${A[1]}Q${mid[0]} ${mid[1]} ${D[0]} ${D[1]}`;
 const fmt = tz => new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: tz }).format(new Date());
@@ -22,7 +22,7 @@ export default function Survey() {
     const ctx = gsap.context(() => {
       // which role is on screen decides which end of the route is lit
       $$('.exp .role').forEach((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 60%', end: 'bottom 60%',
-        onToggle: s => s.isActive && (fig.dataset.on = i ? 'home' : 'dubai') }));
+        onToggle: s => s.isActive && (fig.dataset.on = i ? 'home' : 'sharjah') }));
       if (RM) return;
       const P = prep(svg);
       const flow = $('.flowline', svg); gsap.set(flow, { opacity: 0 });
@@ -44,8 +44,8 @@ export default function Survey() {
   const latY = ([l, y]) => <g key={'a' + l}><path className="gr" d={`M0 ${y}H${W}`} /><text className="gl" x="6" y={y - 5}>{l}°N</text></g>;
 
   return (
-    <figure className="survey" ref={ref} data-on="dubai">
-      <svg className="art" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Survey map: West Bengal in India and Dubai in the UAE, about ${km} kilometres apart, joined by a route.`}>
+    <figure className="survey" ref={ref} data-on="sharjah">
+      <svg className="art" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Survey map: West Bengal in India and Sharjah in the UAE, about ${km} kilometres apart, joined by a route.`}>
         <defs><clipPath id="mapclip"><rect width={W} height={H} /></clipPath></defs>
         <g clipPath="url(#mapclip)">
           {grat.lon.map(lonX)}{grat.lat.map(latY)}
@@ -68,7 +68,7 @@ export default function Survey() {
 
         <g className="pt pt-d" transform={`translate(${D[0]} ${D[1]})`}>
           <circle className="halo o" r="9" /><circle className="of" r="4" /><path className="o" d="M-16 0H-8M8 0H16M0 -16V-8M0 8V16" />
-          <text className="hand tag-d o" x="-14" y="34" textAnchor="end">Raen AI, Dubai</text>
+          <text className="hand tag-d o" x="-14" y="34" textAnchor="end">Raen AI, Sharjah</text>
         </g>
         <g className="pt pt-h" transform={`translate(${A[0]} ${A[1]})`}>
           <circle className="halo o" r="9" /><circle className="of" r="4" /><path className="o" d="M-16 0H-8M8 0H16M0 -16V-8M0 8V16" />
@@ -83,7 +83,7 @@ export default function Survey() {
       </svg>
       <figcaption className="survey-cap mono">
         <span><b>FIG. 02</b> Survey, Mercator, for orientation only</span>
-        <span className="clocks"><span>Kolkata <b>{t[0]}</b></span><span>Dubai <b>{t[1]}</b></span></span>
+        <span className="clocks"><span>Kolkata <b>{t[0]}</b></span><span>Sharjah <b>{t[1]}</b></span></span>
       </figcaption>
     </figure>
   );

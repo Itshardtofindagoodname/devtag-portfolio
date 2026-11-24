@@ -14,7 +14,7 @@ function Experience() {
             <article className="role">
               <p className="when mono">May 2024 – present</p>
               <h3>Frontend Developer</h3>
-              <p className="org">Raen AI · Dubai</p>
+              <p className="org">Raen AI · Sharjah</p>
               <ul>
                 <li>Primary frontend engineer for marketing pages, product interfaces and internal platforms.</li>
                 <li>Led technical SEO (structured metadata, Core Web Vitals, semantic hierarchy, indexing), which helped Raen AI reach #1 on Google for its main brand keyword.<span className="note">#1 on Google. For the brand keyword.</span></li>
