@@ -2,12 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://devtag.fun/</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://devtag.fun/og-image.png</image:loc>
-      <image:title>devtag.fun: Debarjun Thakur, Frontend Developer and AI Systems Builder</image:title>
+      <image:title>Debarjun Thakur, frontend developer in Asansol, West Bengal, India</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://devtag.fun/Resume.pdf</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

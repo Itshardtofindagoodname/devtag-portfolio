@@ -60,7 +60,7 @@ export default function Hero() {
           <div className="hero-copy">
             <h1 className="name" ref={nameRef} aria-label="Debarjun Thakur">{word('Debarjun')}{word('Thakur')}</h1>
             <p className="hero-role" data-h>Frontend Developer &amp; AI Systems Builder</p>
-            <p className="loc mono" data-h>West Bengal, India · working globally</p>
+            <p className="loc mono" data-h>Asansol, West Bengal, India · working globally</p>
             <p className="tag" data-h>I build fast web experiences that feel like polished product work with a sketchbook soul.</p>
             <div className="ctas" data-h>
               <Bp pri icon={IC.down} href="#s03" data-mag>View projects</Bp>

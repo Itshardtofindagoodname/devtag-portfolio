@@ -1,7 +1,9 @@
 {
   "name": "devtag.fun | Debarjun Thakur",
   "short_name": "devtag.fun",
-  "description": "Portfolio of Debarjun Thakur, frontend developer and AI systems builder.",
+  "description": "Portfolio of Debarjun Thakur, frontend developer and AI systems builder from Asansol, West Bengal, India.",
+  "id": "/",
+  "categories": ["portfolio", "developer", "technology"],
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
