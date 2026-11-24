@@ -18,7 +18,6 @@ export default function Palette() {
     ...SHEETS.map(s => ({ g: 'Go to', t: `Sheet ${s.n} · ${s.title}`, k: String(+s.n), run: () => scrollToId('#' + s.id) })),
     { g: 'Play', t: 'Open the terminal', run: () => setTerminal(true) },
     { g: 'Play', t: 'Explode every project drawing', run: () => { scrollToId('#s03'); setTimeout(explodeAll, 900); } },
-    { g: 'Play', t: 'Redraw the hero sketch', run: () => { scrollToId('#s00'); setTimeout(() => dispatchEvent(new Event('hero:replay')), 700); } },
     ...PAPERS.map(([id, name]) => ({ g: 'Paper', t: `${name}${paper === id ? ' (current)' : ''}`, run: () => setPaper(id) })),
     { g: 'Open', t: 'Download résumé', run: () => open(RESUME, '_blank', 'noopener') },
     { g: 'Open', t: `Email ${EMAIL}`, run: () => { location.href = `mailto:${EMAIL}`; } },

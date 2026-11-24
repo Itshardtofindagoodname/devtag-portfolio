@@ -1,12 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import rough from 'roughjs';
 import { gsap, $$ } from '../lib/fx.js';
 import { scribble } from '../lib/pencil.jsx';
 import Hand from './Hand.jsx';
 import { RM } from '../lib/env.js';
+import { InkSketch, InkDone, SIZE, MIN, recognize, clamp } from './ink.jsx';
 
 /* The hero drawing: a product page, first as a pencil sketch, then as the finished thing.
-   A pencil draws the sketch on load. Drag the line to ship it; drag anywhere else to doodle. */
+   A pencil draws the sketch on load. Drag the line to ship it. Orange ink (doodles and dropped
+   shapes) turns into real components on the finished side: sketch it, then slide to build it. */
 
 const W = 600, H = 440;
 const CARDS = [[56, 'Fast', 'Core Web Vitals,', 'SEO and delivery.'], [220, 'AI-ready', 'LangChain, RAG,', 'fine-tuned models.'], [384, 'Polished', 'Motion that', 'explains itself.']];
@@ -65,6 +68,10 @@ function Product() {
   );
 }
 
+const TRAY = { button: 'Button', card: 'Card', avatar: 'Avatar', toggle: 'Toggle' };
+const ICON = { button: <rect x="2" y="6" width="14" height="6" rx="2" />, card: <><rect x="2" y="3" width="14" height="12" rx="2" /><path d="M5 11h8" /></>, avatar: <circle cx="9" cy="9" r="6" />, toggle: <><rect x="1.5" y="5.5" width="15" height="7" rx="3.5" /><circle cx="12.5" cy="9" r="1.6" /></> };
+const Chip = ({ k }) => <><svg className="sp-ic" viewBox="0 0 18 18" aria-hidden="true">{ICON[k]}</svg>{TRAY[k]}</>;
+
 export default function SketchPage() {
   const stage = useRef(null), svgRef = useRef(null), gRef = useRef(null), prod = useRef(null), handle = useRef(null), dood = useRef(null), pos = useRef(100);
   useEffect(() => {
@@ -93,9 +100,7 @@ export default function SketchPage() {
       tl.to(o, { p: 54, duration: 1.7, ease: 'power3.inOut', onUpdate: () => apply(o.p) }, '+=2.4');
     };
     run();
-    const replay = () => { if (tl) tl.kill(); run(.1); };
-    addEventListener('hero:replay', replay);
-    return () => { removeEventListener('hero:replay', replay); if (tl) tl.kill(); };
+    return () => { if (tl) tl.kill(); };
   }, []);
 
   /* the slider */
@@ -107,21 +112,56 @@ export default function SketchPage() {
   const hMove = e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) drag(e); };
   const hKey = e => { if (e.key === 'ArrowLeft') apply(Math.max(3, pos.current - 4)); if (e.key === 'ArrowRight') apply(Math.min(97, pos.current + 4)); };
 
-  /* doodling: orange lines on top of everything, fading out after a few seconds */
+  /* orange ink: a stroke is recognised on release and becomes a component (see ink.jsx) */
+  const [items, setItems] = useState([]), [sel, setSel] = useState(null), [ghost, setGhost] = useState(null), nid = useRef(1);
+  const put = it => { setItems(a => [...a, { id: nid.current, ...it }]); setSel(nid.current++); };
+  const patch = (id, f) => setItems(a => a.map(i => (i.id === id ? { ...i, ...f(i) } : i)));
+  const drop = (k, x, y) => { const [w, h] = SIZE[k]; put({ k, w, h, x: clamp(x - w / 2, 0, W - w), y: clamp(y - h / 2, 0, H - h) }); };
+  const track = (move, end) => {
+    const up = ev => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); if (end) end(ev); };
+    addEventListener('pointermove', move); addEventListener('pointerup', up);
+  };
+
   const dDown = e => {
     if (e.button > 0) return;
-    const svg = dood.current, r = svg.getBoundingClientRect();
-    const pt = ev => [((ev.clientX - r.left) / r.width) * W, ((ev.clientY - r.top) / r.height) * H];
+    setSel(null);
+    const svg = dood.current, r = svg.getBoundingClientRect(), P = [];
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('class', 'doodle'); svg.appendChild(path);
-    path.addEventListener('animationend', () => path.remove());
-    let d = '', n = 0;
+    let d = '';
     const move = ev => {
-      const [x, y] = pt(ev); d += (n++ ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); path.setAttribute('d', d);
+      const x = ((ev.clientX - r.left) / r.width) * W, y = ((ev.clientY - r.top) / r.height) * H, l = P[P.length - 1];
+      if (l && Math.hypot(x - l[0], y - l[1]) < 2) return;
+      P.push([x, y]); d += (P.length > 1 ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); path.setAttribute('d', d);
     };
-    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
-    addEventListener('pointermove', move); addEventListener('pointerup', up);
+    track(move, () => { path.remove(); const it = recognize(P); if (it) put(it); });
     move(e);
+  };
+
+  const iDown = (e, it, size) => {
+    e.stopPropagation(); e.preventDefault(); setSel(it.id);
+    const r = stage.current.getBoundingClientRect(), sx = W / r.width, sy = H / r.height, x0 = e.clientX, y0 = e.clientY;
+    track(ev => {
+      const dx = (ev.clientX - x0) * sx, dy = (ev.clientY - y0) * sy;
+      patch(it.id, () => (size ? { w: clamp(it.w + dx, MIN, W - it.x), h: clamp(it.h + dy, MIN, H - it.y) } : { x: clamp(it.x + dx, 0, W - it.w), y: clamp(it.y + dy, 0, H - it.h) }));
+    });
+  };
+  const iKey = (e, it) => {
+    const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (m) { e.preventDefault(); patch(it.id, () => (e.shiftKey ? { w: clamp(it.w + m[0] * 4, MIN, W - it.x), h: clamp(it.h + m[1] * 4, MIN, H - it.y) } : { x: clamp(it.x + m[0] * 4, 0, W - it.w), y: clamp(it.y + m[1] * 4, 0, H - it.h) })); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') setItems(a => a.filter(i => i.id !== it.id));
+  };
+
+  /* drag a shape from the tray into the drawing (or press it to drop one in the middle) */
+  const tDown = (e, k) => {
+    e.preventDefault();
+    const x0 = e.clientX, y0 = e.clientY; let moved = false;
+    setGhost({ k, x: x0, y: y0 });
+    track(ev => { moved = moved || Math.hypot(ev.clientX - x0, ev.clientY - y0) > 4; setGhost({ k, x: ev.clientX, y: ev.clientY }); }, ev => {
+      setGhost(null);
+      const r = stage.current.getBoundingClientRect();
+      if (moved && ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) drop(k, ((ev.clientX - r.left) / r.width) * W, ((ev.clientY - r.top) / r.height) * H);
+    });
   };
 
   return (
@@ -130,19 +170,41 @@ export default function SketchPage() {
         <svg ref={svgRef} className="pc pc-sk" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="A product page drawn in pencil: a browser window with a headline, two buttons, a chart panel and three feature cards. Drag the line across it to turn the sketch into the finished design.">
           <g ref={gRef} className="sk-g" />
         </svg>
+        <svg className="pc ink-sk" viewBox={`0 0 ${W} ${H}`} aria-hidden="true"><InkSketch items={items} /></svg>
         <div className="sp-notes" aria-hidden="true">
           <span className="sp-n" style={{ left: '32.6%', top: '16%', rotate: '-4deg' }}><Hand text="make it fast" size={22} stroke={1.6} delay={500} /></span>
           <span className="sp-n" style={{ left: '49%', top: '46.5%' }}><Hand text="ship it" size={22} stroke={1.6} delay={1000} /></span>
           <span className="sp-n" style={{ left: '9.6%', top: '87%' }}><Hand text="built on an 8px grid" size={16} stroke={1.4} delay={1500} /></span>
         </div>
-        <div className="sp-prod" ref={prod}><Product /></div>
+        <div className="sp-prod" ref={prod}><Product /><svg className="pc ink-pd" viewBox={`0 0 ${W} ${H}`} aria-hidden="true"><InkDone items={items} /></svg></div>
         <svg ref={dood} className="pc pc-dd" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" />
+        <div className="sp-items">
+          {items.map(it => (
+            <div key={it.id} className={`sp-it ${sel === it.id ? 'on' : ''}`} tabIndex={0} role="group" data-cur="MOVE"
+              aria-label={`Orange ${it.k === 'scribble' ? 'doodle' : it.k}. Arrow keys move it, Shift and arrows resize it, Delete removes it.`}
+              style={{ left: `${(it.x / W) * 100}%`, top: `${(it.y / H) * 100}%`, width: `${(it.w / W) * 100}%`, height: `${(it.h / H) * 100}%` }}
+              onPointerDown={e => iDown(e, it, false)} onFocus={() => setSel(it.id)} onKeyDown={e => iKey(e, it)}>
+              <button type="button" className="sp-x" aria-label="Remove" onPointerDown={e => e.stopPropagation()} onClick={() => setItems(a => a.filter(i => i.id !== it.id))}>×</button>
+              <i className="sp-rs" data-cur="SIZE" onPointerDown={e => iDown(e, it, true)} />
+            </div>
+          ))}
+        </div>
         <div className="sp-h" ref={handle} role="slider" tabIndex={0} aria-label="Sketch to finished design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
           data-cur="SLIDE" onPointerDown={hDown} onPointerMove={hMove} onKeyDown={hKey}>
           <i /><b aria-hidden="true">‹ ›</b>
         </div>
       </div>
-      <figcaption className="mono">Drag the line to ship it. Draw anywhere else with the pencil.</figcaption>
+      <div className="sp-tray" role="group" aria-label="Shapes to drop into the drawing">
+        <span className="mono">Drop in</span>
+        {Object.keys(TRAY).map(k => (
+          <button key={k} type="button" className="sp-chip" data-cur="DRAG" onPointerDown={e => tDown(e, k)} onClick={e => { if (!e.detail) drop(k, W / 2, H / 2); }}>
+            <Chip k={k} />
+          </button>
+        ))}
+        {items.length > 0 && <button type="button" className="sp-chip sp-clr" onClick={() => { setItems([]); setSel(null); }}>Clear</button>}
+      </div>
+      {ghost && createPortal(<div className="sp-ghost" style={{ left: ghost.x, top: ghost.y }}><Chip k={ghost.k} /></div>, document.body)}
+      <figcaption className="mono">Drag the line to ship it. Sketch or drop orange shapes, then slide to build them.</figcaption>
     </figure>
   );
 }

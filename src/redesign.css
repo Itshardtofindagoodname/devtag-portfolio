@@ -159,8 +159,6 @@ a.sk:hover::after,a.sk:focus-visible::after,button:hover .sk::after,button:focus
 .ctb-l a{font-size:clamp(14px,1.15vw,17px)}
 .closing{padding-right:clamp(0px,2vw,32px)}
 .say{margin-top:clamp(24px,3vw,36px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
-.say-b{position:relative;display:inline-flex;align-items:center;padding:15px 26px;font:700 17px/1 var(--f-head);letter-spacing:-.01em;color:var(--on-or);background:var(--or);
-  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
 .say-t{color:var(--dim)}
 .say-t b{color:var(--ink);font-weight:500}
 .rfi{position:relative;margin-top:clamp(28px,3.5vw,44px);padding-top:18px;border-top:1px solid var(--line)}

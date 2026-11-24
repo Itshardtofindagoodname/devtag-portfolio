@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { EMAIL } from '../lib/data.js';
+import Bp, { IC } from './Bp.jsx';
 
 const clock = () => new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date());
 
@@ -15,13 +16,13 @@ export default function Say() {
   };
   return (
     <div className="say">
-      <button type="button" className="say-b" data-mag onClick={copy} aria-live="polite">
+      <Bp pri icon={copied ? IC.check : IC.copy} data-mag onClick={copy} aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span key={copied ? 'c' : 'e'} initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} transition={{ duration: .18 }}>
             {copied ? 'Copied. Talk soon.' : 'Copy my email'}
           </motion.span>
         </AnimatePresence>
-      </button>
+      </Bp>
       <p className="say-t mono"><b>{now}</b> in West Bengal, India</p>
     </div>
   );

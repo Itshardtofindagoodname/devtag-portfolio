@@ -16,6 +16,7 @@ const ADDR = [
   ['Peerlist', 'debarjunthakur', 'https://peerlist.io/debarjunthakur'],
   ['Hugging Face', 'Itshardtofindagoodname', 'https://huggingface.co/Itshardtofindagoodname'],
   ['Website', 'devtag.fun', 'https://devtag.fun'],
+  ['Codebases', 'projects.devtag.fun', 'https://projects.devtag.fun'],
 ];
 
 // the lines on the switchboard, left to right

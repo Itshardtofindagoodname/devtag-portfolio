@@ -3,7 +3,8 @@ import { Sheet, Wrap } from '../components/Sheet.jsx';
 import SketchPage from '../components/SketchPage.jsx';
 import { gsap, $$ } from '../lib/fx.js';
 import { RM, FINE } from '../lib/env.js';
-import { RESUME } from '../lib/data.js';
+import { RESUME, PROJECTS_URL } from '../lib/data.js';
+import Bp, { IC } from '../components/Bp.jsx';
 
 const word = s => <span className="name-w" aria-hidden="true">{[...s].map((c, i) => <span key={i} className="ch">{c}</span>)}</span>;
 
@@ -62,9 +63,13 @@ export default function Hero() {
             <p className="loc mono" data-h>West Bengal, India · working globally</p>
             <p className="tag" data-h>I build fast web experiences that feel like polished product work with a sketchbook soul.</p>
             <div className="ctas" data-h>
-              <a className="btn primary" href="#s03" data-mag>View Projects</a>
+              <Bp pri icon={IC.down} href="#s03" data-mag>View projects</Bp>
               <a className="btn quiet sk" href={RESUME} target="_blank" rel="noopener" data-mag>Download Resume</a>
             </div>
+            <a className="subd" href={PROJECTS_URL} target="_blank" rel="noopener" data-h data-mag>
+              <span className="mono subd-k">$ dig projects.devtag.fun</span>
+              <span className="subd-t">Every codebase gets its own address: <span className="sk on">projects.devtag.fun</span></span>
+            </a>
           </div>
 
           <figure className="hero-art">

@@ -8,9 +8,11 @@ export const SHEETS = [
   { id: 's06', n: '06', title: 'Contact' },
 ];
 export const SITE = 'https://devtag.fun';
-export const RESUME = `${SITE}/Resume.pdf`;
+export const PROJECTS_URL = 'https://projects.devtag.fun';
+export const RESUME =`${SITE}/Resume.pdf`;
 export const EMAIL = 'debarjunthakur020@gmail.com';
 export const LINKS = [
+  ['Projects', PROJECTS_URL],
   ['GitHub', 'https://github.com/debarjunthakur'],
   ['LinkedIn', 'https://in.linkedin.com/in/debarjun-thakur'],
   ['Peerlist', 'https://peerlist.io/debarjunthakur'],
