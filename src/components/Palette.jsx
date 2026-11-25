@@ -67,7 +67,7 @@ export default function Palette() {
                 aria-label="Search commands" className="w-full bg-transparent font-mono text-sm text-ink outline-none placeholder:text-dim" />
               <kbd className="font-mono text-[10px] text-dim">Esc</kbd>
             </div>
-            <ul className="max-h-[52vh] overflow-y-auto py-2" role="listbox">
+            <ul data-lenis-prevent className="max-h-[52vh] overflow-y-auto overscroll-contain py-2" role="listbox">
               {list.length === 0 && <li className="px-5 py-6 font-mono text-xs text-dim">Nothing matches “{q}”. Try “projects” or “paper”.</li>}
               {list.map((c, i) => (
                 <li key={c.g + c.t} role="option" aria-selected={i === sel}>

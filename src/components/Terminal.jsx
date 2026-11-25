@@ -87,7 +87,7 @@ export default function Terminal() {
             <span className="font-mono text-[11px] text-dim">dt@devtag.fun ~ sheet 00</span>
             <button type="button" onClick={() => setTerminal(false)} aria-label="Close terminal" data-mag className="font-mono text-xs text-dim hover:text-or">close</button>
           </header>
-          <div ref={out} className="term-o" onClick={() => inp.current?.focus()}>
+          <div ref={out} data-lenis-prevent className="term-o" onClick={() => inp.current?.focus()}>
             {lines.map((l, i) => {
               const cls = l.err || l.cmd ? 'text-or' : l.dim ? 'text-dim' : 'text-ink';
               return l.href

@@ -29,7 +29,7 @@ function Faq() {
           </ul>
           <div className="chat">
             <div className="chat-h mono"><span>Query log · Rev A</span><span>{log.filter(m => m.q).length}/{FAQ.length} asked</span></div>
-            <div className="chat-b" ref={body} role="log" aria-live="polite">
+            <div className="chat-b" data-lenis-prevent ref={body} role="log" aria-live="polite">
               <p className="msg a">Pick a question on the left and I will answer it here.</p>
               {log.map((m, k) => <p key={k} className={`msg ${m.q ? 'q' : 'a'}`}>{FAQ[m.i][m.q ? 0 : 1]}</p>)}
               {typing && <p className="msg a" aria-hidden="true"><i /><i /><i /></p>}
