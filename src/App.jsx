@@ -16,6 +16,8 @@ import Experience from './sheets/Experience.jsx';
 import Projects from './sheets/Projects.jsx';
 import Skills from './sheets/Skills.jsx';
 import Achievements from './sheets/Achievements.jsx';
+import Outside from './sheets/Outside.jsx';
+import Faq from './sheets/Faq.jsx';
 import Contact from './sheets/Contact.jsx';
 
 export default function App() {
@@ -40,6 +42,8 @@ export default function App() {
         <Projects />
         <Skills />
         <Achievements />
+        <Outside />
+        <Faq />
         <Contact />
       </main>
       <Dock />

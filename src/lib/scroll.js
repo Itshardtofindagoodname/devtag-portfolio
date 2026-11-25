@@ -30,9 +30,9 @@ export function startScroll() {
     if (!RM) grid.style.transform = `translate3d(0,${(y * .07) % 64}px,0)`;
     const max = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-    if (roll) { // rolled up from the About sheet on, 80% down the screen; clears the page at the end and never rolls back
+    if (roll) { // rolled up from the About sheet on, 90% down the screen; clears the page at the end and never rolls back
       const vh = innerHeight, tail = Math.max(0, max - y);
-      const fr = .8 + .3 * Math.min(1, Math.max(0, 1 - tail / (vh * .6)));
+      const fr = .9 + .2 * Math.min(1, Math.max(0, 1 - tail / (vh * .6)));
       front = Math.max(front, tops[1] || 0, y + fr * vh);
       roll.style.top = `${front - y}px`;
     }
