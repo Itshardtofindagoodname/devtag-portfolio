@@ -7,7 +7,7 @@ const FULL = [0, -34, 800, 534];
 // box: where the camera goes when you zoom to it; at: where "you" stand
 const ITEMS = [
   { k: 'A', pill: 'Chess', mode: 'Play on the board', title: 'Chess', text: 'I like playing chess.', box: [20, 60, 330, 220], at: [130, 272], tag: [52, 62] },
-  { k: 'B', pill: 'PC games', mode: 'Play on desktop', title: 'PC gaming', text: 'On the desktop I play FPS, soulslikes, indie adventure games and metroidvanias.', box: [250, 0, 390, 260], at: [410, 222], tag: [536, 132] },
+  { k: 'B', pill: 'PC games', mode: 'Play on desktop', title: 'PC gaming', text: 'On the desktop I play FPS, soulslikes, indie adventure games and metroidvanias.', box: [250, 0, 390, 260], at: [410, 222], tag: [466, 132] },
   { k: 'C', pill: 'Poetry', mode: 'Write', title: 'Poetry & communication', text: 'I am good at communication, and poetry is why: a couple of my books are published, and one of my poetry sites reached 4k followers at its peak.', box: [470, 40, 330, 220], at: [692, 262], tag: [626, 40] },
   { k: 'D', pill: 'Horror', mode: 'Watch & read', title: 'Horror', text: 'An avid horror movie enthusiast, and a lover of horror books too, especially Stephen King.', box: [100, 170, 620, 414], at: [418, 410], tag: [150, 402] },
   { k: 'E', pill: 'UI', mode: 'Design', title: 'UI design', text: 'I do UI designs too, this portfolio included.', box: [170, 210, 330, 220], at: [262, 372], tag: [250, 238] },
