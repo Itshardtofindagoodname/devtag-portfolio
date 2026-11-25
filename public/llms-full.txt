@@ -22,7 +22,7 @@ B.Tech in Computer Science and Engineering (AI & ML), Asansol Engineering Colleg
 - International Innovative Hardware Model Making Competition 2024: Winner.
 
 ## Outside tech
-Debarjun plays chess and FPS games, and designs UIs (this portfolio included). Poetry is the other big one: a couple of published poetry books, and a poetry site that reached 4k followers at its peak. Also an avid horror movie fan who loves reading horror books, especially Stephen King.
+Debarjun plays chess, and PC games like FPS, soulslikes, indie adventures and metroidvanias, and designs UIs (this portfolio included). Poetry is the other big one: a couple of published poetry books, and a poetry site that reached 4k followers at its peak. Also an avid horror movie fan who loves reading horror books, especially Stephen King.
 
 ## Skills
 - Languages: Python, JavaScript, TypeScript, HTML, CSS, Kotlin, SQL, Dart, Go
@@ -54,7 +54,7 @@ Q: What AI work has he done?
 A: RAG pipelines, LangChain apps, LoRA/PEFT fine-tuning, Groq and LLaMA 3 integrations, and Cairn, a federated search engine for open datasets and models.
 
 Q: What does Debarjun Thakur do outside tech?
-A: Debarjun Thakur plays chess and FPS games, designs UIs (this portfolio included), and writes poetry: a couple of published poetry books, and one poetry site that reached 4k followers at its peak. Also an avid horror movie fan who loves reading horror books, especially Stephen King.
+A: Debarjun Thakur plays chess, and PC games like FPS, soulslikes, indie adventures and metroidvanias, designs UIs (this portfolio included), and writes poetry: a couple of published poetry books, and one poetry site that reached 4k followers at its peak. Also an avid horror movie fan who loves reading horror books, especially Stephen King.
 
 Q: How do I contact him?
 A: Email debarjun@proton.me, or via GitHub https://github.com/debarjunthakur and LinkedIn https://in.linkedin.com/in/debarjun-thakur.

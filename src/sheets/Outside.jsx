@@ -6,11 +6,11 @@ import { RM } from '../lib/env.js';
 const FULL = [0, -34, 800, 534];
 // box: where the camera goes when you zoom to it; at: where "you" stand
 const ITEMS = [
-  { k: 'A', pill: 'Chess', mode: 'Play', title: 'Chess', text: 'I like playing chess.', stats: [['Plays', 'Chess']], box: [20, 60, 330, 220], at: [130, 272], tag: [52, 62] },
-  { k: 'B', pill: 'FPS', mode: 'Play', title: 'FPS games', text: 'First-person shooters are the other thing I play.', stats: [['Genre', 'FPS']], box: [250, 0, 390, 260], at: [410, 222], tag: [536, 132] },
-  { k: 'C', pill: 'Poetry', mode: 'Write', title: 'Poetry & communication', text: 'I am good at communication, and poetry is why: a couple of my books are published, and one of my poetry sites reached 4k followers at its peak.', stats: [['Books published', 'A couple'], ['Peak followers', '4k'], ['Good at', 'Communication']], box: [470, 40, 330, 220], at: [692, 262], tag: [626, 40] },
-  { k: 'D', pill: 'Horror', mode: 'Watch & read', title: 'Horror', text: 'An avid horror movie enthusiast, and a lover of horror books too, especially Stephen King.', stats: [['Watches', 'Horror films'], ['Reads', 'Horror books'], ['Especially', 'Stephen King']], box: [100, 170, 620, 414], at: [418, 410], tag: [150, 402] },
-  { k: 'E', pill: 'UI', mode: 'Design', title: 'UI design', text: 'I do UI designs too, this portfolio included.', stats: [['Does', 'UI design'], ['Proof', 'This portfolio'], ['Tools', 'Figma']], box: [170, 210, 330, 220], at: [262, 372], tag: [250, 238] },
+  { k: 'A', pill: 'Chess', mode: 'Play on the board', title: 'Chess', text: 'I like playing chess.', box: [20, 60, 330, 220], at: [130, 272], tag: [52, 62] },
+  { k: 'B', pill: 'PC games', mode: 'Play on desktop', title: 'PC gaming', text: 'On the desktop I play FPS, soulslikes, indie adventure games and metroidvanias.', box: [250, 0, 390, 260], at: [410, 222], tag: [536, 132] },
+  { k: 'C', pill: 'Poetry', mode: 'Write', title: 'Poetry & communication', text: 'I am good at communication, and poetry is why: a couple of my books are published, and one of my poetry sites reached 4k followers at its peak.', box: [470, 40, 330, 220], at: [692, 262], tag: [626, 40] },
+  { k: 'D', pill: 'Horror', mode: 'Watch & read', title: 'Horror', text: 'An avid horror movie enthusiast, and a lover of horror books too, especially Stephen King.', box: [100, 170, 620, 414], at: [418, 410], tag: [150, 402] },
+  { k: 'E', pill: 'UI', mode: 'Design', title: 'UI design', text: 'I do UI designs too, this portfolio included.', box: [170, 210, 330, 220], at: [262, 372], tag: [250, 238] },
 ];
 const SQ = [];
 for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2) SQ.push(<rect key={`${r}${c}`} className="f" x={70 + c * 15} y={100 + r * 15} width="15" height="15" />);
@@ -77,7 +77,7 @@ function Outside() {
                 <path d="M304 108A14 14 0 0 1 332 108M302 108H306M330 108H334" />
                 <rect x="544" y="52" width="38" height="68" /><circle cx="563" cy="76" r="11" /><circle cx="563" cy="76" r="3" /><path d="M552 104H574" />
                 <circle cx="410" cy="164" r="24" /><path d="M382 184Q410 204 438 184M388 150L376 158M432 150L444 158M410 164V188M410 164L392 176M410 164L428 176" />
-                <Tag at={ITEMS[1].tag} k="B" pill="FPS" /><rect className="hit" x="270" y="36" width="330" height="170" />
+                <Tag at={ITEMS[1].tag} k="B" pill="PC games" /><rect className="hit" x="270" y="36" width="330" height="170" />
               </g>
 
               <g {...g(2)}>
@@ -125,7 +125,6 @@ function Outside() {
               <p className="mono pl-k"><b>{it.k}</b> · {it.mode}</p>
               <h3>{it.title}</h3>
               <p>{it.text}</p>
-              <dl className="pl-s">{it.stats.map(([a, b]) => <div key={a}><dt className="mono">{a}</dt><dd>{b}</dd></div>)}</dl>
             </div>
             <div className="pl-a mono">
               <span>{it.k} / {ITEMS[ITEMS.length - 1].k}</span>

@@ -86,21 +86,16 @@ main{padding-bottom:96px}
 .plan .you .ring{fill:none;stroke:currentColor;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:plPing 2s ease-out infinite}
 .plan .you text{fill:currentColor;stroke:none;font-family:var(--f-mono);letter-spacing:.1em}
 @keyframes plPing{from{scale:.5;opacity:1}to{scale:1.8;opacity:0}}
-.pl-n{border:1px solid var(--line);background:rgba(var(--rgb),.05)}
-.pl-t{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.pl-t{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
 .pl-t button{display:grid;gap:2px;justify-items:center;padding:12px 4px;color:var(--dim);font-size:11px;transition:color .2s,background-color .2s}
 .pl-t button b{font-size:15px;font-weight:500}
 .pl-t button+button{border-left:1px solid var(--hair)}
 .pl-t button:hover,.pl-t button:focus-visible,.pl-t button.on{color:var(--or);background:rgba(var(--rgb),.1)}
-.pl-c{display:grid;gap:12px;align-content:start;min-height:300px;padding:24px;animation:plIn .5s cubic-bezier(.2,.8,.2,1)}
+.pl-c{display:grid;gap:12px;align-content:start;min-height:300px;padding:24px 0;animation:plIn .5s cubic-bezier(.2,.8,.2,1)}
 .pl-k{color:var(--dim)}.pl-k b{color:var(--or);font-weight:500}
 .pl-c h3{font:600 clamp(24px,2.4vw,34px)/1.1 var(--f-head);letter-spacing:-.02em}
 .pl-c>p:not(.pl-k){color:var(--dim);font-size:clamp(15px,1.4vw,17px)}
-.pl-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:6px 0 0}
-.pl-s div{padding:10px 12px;border:1px solid var(--hair)}
-.pl-s dt{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
-.pl-s dd{margin:4px 0 0;font:600 17px/1.2 var(--f-head);color:var(--ink)}
-.pl-a{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--line);color:var(--dim)}
+.pl-a{display:flex;justify-content:space-between;align-items:center;padding:0;color:var(--dim)}
 .pl-a button{color:var(--or);padding:6px 10px;border:1px solid var(--or);transition:background-color .2s,color .2s}
 .pl-a button:hover,.pl-a button:focus-visible{background:var(--or);color:var(--on-or)}
 @keyframes plIn{from{opacity:0;translate:0 10px}}
