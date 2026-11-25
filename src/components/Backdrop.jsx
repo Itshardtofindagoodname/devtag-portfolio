@@ -21,6 +21,7 @@ export default function Backdrop() {
       <div className="lamp" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <div className="prog" aria-hidden="true" />
+      {!RM && <div className="roll" aria-hidden="true" />}
     </>
   );
 }

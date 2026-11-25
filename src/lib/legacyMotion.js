@@ -1,6 +1,10 @@
 import { gsap, ScrollTrigger, $, $$, typeIn, scramble, onView, prep, drawIn } from './fx.js';
 import { RM, FINE } from './env.js';
 
+let redrawFn = null;
+// hide, then draw again, whatever sheet is in view (used after a paper change)
+export const redraw = delay => redrawFn && redrawFn(delay);
+
 /* Scroll choreography for the sheets that live as plain markup (00 chrome, 01–06).
    Transform/opacity everywhere except the stroke-dashoffset line drawing. */
 export function sheetMotion() {
@@ -23,6 +27,31 @@ export function sheetMotion() {
       gsap.to($$('.tblock', s), { clipPath: 'inset(0 0% 0 0)', duration: 1.1, ease: 'power3.inOut', delay: .3 });
     };
     if (!RM) sheets.forEach(s => { if (s.id !== 's00') onView(s, () => reveal(s), 'top 70%'); });
+
+    /* ── a new sheet was laid: the section in view is drawn again ── */
+    redrawFn = delay => {
+      if (RM) return;
+      const s = sheets.filter(x => x.getBoundingClientRect().top <= innerHeight * .4).pop() || sheets[0];
+      const copy = $$('[data-h]', s), ch = $$('.ch', s), rows = $$('.brow:not(.bhead),.lrow:not(.lhead)', s);
+      const figs = $$('.fig', s).map(fig => ({ fig, P: prep($('.art', fig)), kids: $$('.fig-info > *', fig) }));
+      gsap.set($$('.dim i', s), { scaleX: 0 });
+      $$('.type', s).forEach(el => { el.textContent = ''; });
+      gsap.set($$('.reg', s), { opacity: 0 });
+      gsap.set($$('.tblock', s), { clipPath: 'inset(0 100% 0 0)' });
+      gsap.set(copy, { opacity: 0, y: 22 }); gsap.set(ch, { yPercent: 115, rotate: 7 });
+      gsap.set(rows, { opacity: 0, x: -26 });
+      figs.forEach(f => gsap.set(f.kids, { opacity: 0, y: 22 }));
+      gsap.delayedCall(delay, () => {
+        reveal(s);
+        gsap.to(ch, { yPercent: 0, rotate: 0, duration: .9, stagger: .045, ease: 'power4.out' });
+        gsap.to(copy, { opacity: 1, y: 0, duration: .9, stagger: .12, ease: 'power3.out', delay: .5 });
+        gsap.to(rows, { opacity: 1, x: 0, duration: .8, stagger: .09, ease: 'power3.out' });
+        figs.forEach(({ P, kids }) => {
+          drawIn(P, { dur: 1.6, amount: 1.2 });
+          gsap.to(kids, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'power3.out', delay: .2 });
+        });
+      });
+    };
 
     /* ── drawings that plot themselves in on arrival ── */
     if (!RM) {
@@ -127,5 +156,5 @@ export function sheetMotion() {
     }
   });
 
-  return () => ctx.revert();
+  return () => { redrawFn = null; ctx.revert(); };
 }

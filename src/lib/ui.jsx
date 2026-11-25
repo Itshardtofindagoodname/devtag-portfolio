@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { PAPERS } from './data.js';
+import { swapPaper } from './paperSwap.js';
 
 const Ctx = createContext(null);
 export const useUI = () => useContext(Ctx);
@@ -19,8 +20,12 @@ export function UIProvider({ children }) {
   }, [paper]);
 
   const setPaper = useCallback(p => {
-    setPaperState(p);
-    try { localStorage.setItem('paper', p); } catch { /* storage blocked */ }
+    if (p === document.documentElement.dataset.paper) return;
+    swapPaper(() => {
+      document.documentElement.dataset.paper = p; // while the old sheet is off screen
+      setPaperState(p);
+      try { localStorage.setItem('paper', p); } catch { /* storage blocked */ }
+    });
   }, []);
   const cyclePaper = useCallback(() => {
     const i = PAPERS.findIndex(p => p[0] === paper);

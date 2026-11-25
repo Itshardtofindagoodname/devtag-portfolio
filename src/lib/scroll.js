@@ -18,7 +18,8 @@ export function scrollToId(id) {
 export function startScroll() {
   const sheets = $$('.sheet');
   const grid = $('.bgrid'), prog = $('.prog'), mk = $('.rul-mk'), rulL = $$('.rul-sheets li');
-  let tops = [], labY = [], activeI = -1;
+  const roll = $('.roll');
+  let tops = [], labY = [], activeI = -1, front = 0; // front: page y below which the paper is still rolled up
 
   const measure = () => {
     tops = sheets.map(s => s.getBoundingClientRect().top + scrollY);
@@ -29,6 +30,12 @@ export function startScroll() {
     if (!RM) grid.style.transform = `translate3d(0,${(y * .07) % 64}px,0)`;
     const max = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    if (roll) { // rolled up from the About sheet on, 80% down the screen; clears the page at the end and never rolls back
+      const vh = innerHeight, tail = Math.max(0, max - y);
+      const fr = .8 + .3 * Math.min(1, Math.max(0, 1 - tail / (vh * .6)));
+      front = Math.max(front, tops[1] || 0, y + fr * vh);
+      roll.style.top = `${front - y}px`;
+    }
     if (!tops.length) return;
     const a = y + innerHeight * .4;
     let i = 0;
