@@ -4,19 +4,11 @@ import { gsap, $$, onView } from '../lib/fx.js';
 import { Pencil, pencilDraw } from '../lib/pencil.jsx';
 import Hand from './Hand.jsx';
 import { RM } from '../lib/env.js';
+import { PARTS } from '../lib/data.js';
 
 /* "Study of proportions": a developer drawn the way da Vinci drew a man. Seven parts of the
    figure are hotspots; the pencil shades whichever one you point at. */
 
-export const PARTS = [
-  { k: 1, name: 'Head', title: 'Learns AI and ML', text: 'B.Tech CSE (AI & ML) at Asansol Engineering College, 2022–2026.' },
-  { k: 2, name: 'Eyes', title: 'Sweats the details', text: 'Core Web Vitals, technical SEO and rendering. Helped Raen AI reach #1 on Google for its brand keyword.' },
-  { k: 3, name: 'Heart', title: 'Runs a community', text: 'Leads a student developer community. 3+ years.' },
-  { k: 4, name: 'Right hand', title: 'Ships products', text: 'CRM portals, auth flows and real-time interfaces. Led the GarageView CRM frontend at Raen AI, Sharjah.' },
-  { k: 5, name: 'Left hand', title: 'Writes code', text: 'Python, TypeScript, JavaScript, Kotlin, SQL, Dart and Go, with React, Next.js and FastAPI.' },
-  { k: 6, name: 'Legs', title: 'Competes nationally', text: 'Smart India Hackathon 2023 runner-up, AI Unite 2023 top 5, and 10+ wins across software, AI and hardware.' },
-  { k: 7, name: 'Feet', title: 'Rooted in Bengal', text: 'West Bengal, India. Working globally.' },
-];
 
 // label text and where the leader line runs, per part
 const LABEL = {
@@ -84,8 +76,8 @@ export default function Vitruvian({ cur, onPick, done, onDone }) {
   };
 
   useEffect(() => {
-    const rc = rough.svg(svg.current), s = st.current;
-    build(rc, g.current, gh.current);
+    const rc = rough.svg(svg.current), s = st.current, fig = g.current, hatch = gh.current; // refs are null by cleanup time
+    build(rc, fig, hatch);
     let tl = null, started = false;
     const go = () => {
       if (started) return; started = true;
@@ -93,7 +85,7 @@ export default function Vitruvian({ cur, onPick, done, onDone }) {
       tl = pencilDraw($$('path', g.current), $$('.pencil', svg.current)[0], { speed: 1900, maxSeconds: 5.2, delay: .2, onDone });
     };
     onView(svg.current, go, 'top 78%');
-    return () => { if (tl) tl.kill(); if (s.tl) s.tl.kill(); g.current.replaceChildren(); gh.current.replaceChildren(); };
+    return () => { if (tl) tl.kill(); if (s.tl) s.tl.kill(); fig.replaceChildren(); hatch.replaceChildren(); };
   }, [onDone]);
 
   useEffect(() => { if (done) shade(cur); }, [cur, done]); // eslint-disable-line react-hooks/exhaustive-deps

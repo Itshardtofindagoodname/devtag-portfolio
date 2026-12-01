@@ -3,7 +3,7 @@ import { Sheet, Wrap } from '../components/Sheet.jsx';
 import SketchPage from '../components/SketchPage.jsx';
 import { gsap, $$ } from '../lib/fx.js';
 import { RM, FINE } from '../lib/env.js';
-import { RESUME, PRY_URL, EMAIL, LINKS } from '../lib/data.js';
+import { RESUME, PRY_URL, EMAIL, LINKS, INTRO } from '../lib/data.js';
 import Bp, { IC } from '../components/Bp.jsx';
 
 // one-tap ways to reach me, for anyone who does not want to read the whole set
@@ -69,9 +69,9 @@ export default function Hero() {
         <div className="hero-grid">
           <div className="hero-copy">
             <h1 className="name" ref={nameRef} aria-label="Debarjun Thakur">{word('Debarjun')}{word('Thakur')}</h1>
-            <p className="hero-role" data-h>Frontend Developer &amp; AI Systems Builder</p>
-            <p className="loc mono" data-h>Asansol, West Bengal, India · working globally</p>
-            <p className="tag" data-h>I build fast web experiences that feel like polished product work with a sketchbook soul.</p>
+            <p className="hero-role" data-h>{INTRO.role}</p>
+            <p className="loc mono" data-h>{INTRO.loc}</p>
+            <p className="tag" data-h>{INTRO.tag}</p>
             <div className="ctas" data-h>
               <Bp pri icon={IC.down} href="#s03" data-mag>View projects</Bp>
               <a className="btn quiet sk" href={RESUME} target="_blank" rel="noopener" data-mag>Download Resume</a>

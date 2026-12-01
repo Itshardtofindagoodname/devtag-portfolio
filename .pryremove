@@ -1,0 +1,24 @@
+# .pryremove - things pry will never save (same idea as .gitignore, but yours).
+# Patterns: *.log   build/   /root-only   **/cache   !keep-me.log
+
+# OS & editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+
+# Node / JS / React
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.turbo/
+.parcel-cache/
+coverage/
+*.tsbuildinfo
+
+# Secrets & logs (remove these lines if you want them backed up too)
+.env
+.env.*
+*.log

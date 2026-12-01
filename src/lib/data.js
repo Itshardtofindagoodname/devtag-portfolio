@@ -22,20 +22,51 @@ export const LINKS = [
   ['Hugging Face', 'https://huggingface.co/Itshardtofindagoodname'],
 ];
 export const PROJECTS = [
-  ['Pry', 'A local-first version control system.'],
-  ['Cairn', '“Google for open data and ML.”'],
-  ['Tornedo', 'A terminal-native, federated torrent search and download client.'],
-  ['Vaultify', 'Blockchain legal-document custody.'],
-  ['Slash', 'A browser arcade game.'],
-  ['DSA in pure HTML + CSS', 'Just for fun. Zero JavaScript.'],
+  {
+    name: 'Pry', sub: 'A local-first version control system.',
+    text: 'Uses lanes instead of branches, an operation log (oplog) for history and undo, packed object storage, autopush to a remote, and a `.pryabout` file that turns a repo into a hosted project page.',
+    label: 'Parts', stack: ['Lanes', 'Oplog', 'Packed objects', 'Autopush', '.pryabout'],
+    links: [['projects.devtag.fun/…/pry', 'https://projects.devtag.fun/#/p/debarjunthakur/pry']],
+  },
+  {
+    name: 'Cairn', sub: '“Google for open data and ML.”',
+    text: 'A federated search engine querying Hugging Face, arXiv, GitHub, Zenodo, Semantic Scholar, data.gov, OpenML and Kaggle in parallel. It streams results over SSE, ranks with explainable weighted signals, and gives a 0–100 reproducibility score using a hand-written TF-IDF relevance model.',
+    label: 'Stack', stack: ['Next.js', 'TypeScript', 'SQLite', 'SSE', 'Groq'],
+    links: [['cairn-search.vercel.app', 'https://cairn-search.vercel.app']],
+  },
+  {
+    name: 'Tornedo', sub: 'A terminal-native, federated torrent search and download client.',
+    text: 'Local-first. Queries 10+ sources at once with fault isolation, dedupes and ranks results, and has a crash-recovering WebTorrent engine with resume and seeding. Configurable Ink + React terminal UI, local SQLite state, no account or telemetry.',
+    label: 'Stack', stack: ['Node.js 22', 'TypeScript', 'Ink + React', 'WebTorrent'],
+    links: [['projects.devtag.fun/…/Tornedo', 'https://projects.devtag.fun/#/p/debarjunthakur/Tornedo']],
+  },
+  {
+    name: 'Vaultify', sub: 'Blockchain legal-document custody.',
+    text: 'A platform with role-based access for clients, lawyers and judges, and decentralized file handling.',
+    label: 'Stack', stack: ['React', 'Vite', 'Tailwind', 'Thirdweb SDK'],
+    links: [],
+  },
+  {
+    name: 'Slash', sub: 'A browser arcade game.',
+    text: 'Built without a game engine, in vanilla JS, HTML and CSS.',
+    label: 'Stack', stack: ['HTML', 'CSS', 'JavaScript'],
+    links: [['slice-it-up.netlify.app', 'https://slice-it-up.netlify.app']],
+  },
+  {
+    name: 'DSA in pure HTML + CSS', sub: 'Just for fun. Zero JavaScript.',
+    text: 'LeetCode problems (Two Sum, Add Two Numbers, Longest Substring Without Repeating Characters) solved with CSS alone. Radio buttons hold the input, `@property` integers act as variables, `calc()`/`min()`/`max()`/`clamp()` do the maths, and a CSS animation is the clock that steps through an unrolled loop. Each page has a live machine you can run and a beginner-friendly Code tab.',
+    label: 'Stack', stack: ['HTML', 'CSS', '@property', 'color-mix()'],
+    links: [['html-css-dsa.netlify.app', 'https://html-css-dsa.netlify.app'], ['project page', 'https://projects.devtag.fun/#/p/debarjunthakur/dsa-html-css']],
+  },
 ];
 export const SKILLS = {
-  Languages: 'Python, JavaScript, TypeScript, HTML, CSS, Kotlin, SQL, Dart, Go',
-  Frontend: 'React, Next.js, Vite, Tailwind CSS, React Native, Flutter',
-  Backend: 'Node.js, FastAPI, REST APIs, MongoDB, SQLite, PostgreSQL',
-  'AI / ML': 'LangChain, Hugging Face, Groq API, LLaMA 3, LoRA/PEFT, RAG',
-  Infrastructure: 'Vercel, Netlify, AWS, Cloudflare, Docker, CI/CD',
+  'Languages': 'Python, JavaScript, TypeScript, HTML, CSS, Kotlin, SQL, Dart, Go',
+  'Frontend': 'React, Next.js, Vite, Tailwind CSS, PostCSS, React Native, Flutter',
+  'Backend': 'Node.js, FastAPI, REST APIs, SSR, JWT auth, MongoDB, SQLite, SSE, PostgreSQL',
+  'AI / ML': 'LangChain, Hugging Face, Groq API, LLaMA 3, Mixtral 8x7B, Unsloth, LoRA/PEFT, TRL, RAG, Salesforce BLIP',
+  'Infrastructure': 'Vercel, Netlify, AWS, Cloudflare, Docker, CI/CD, Jenkins, GitHub Actions',
   'UI & Motion': 'Figma, Framer Motion, GSAP, Lenis',
+  'SEO & Performance': 'Technical SEO, Core Web Vitals, semantic HTML, structured metadata',
 };
 export const PAPERS = [
   ['blueprint', 'Blueprint'],
@@ -54,4 +85,78 @@ export const FAQ = [
   ['What has Debarjun Thakur won?', 'Runner-Up at Smart India Hackathon 2023 (out of 2 lakh+ teams), Top 5 nationally at AI Unite Hackathon 2023, and Winner of the International Innovative Hardware Model Making Competition 2024.'],
   ['What does Debarjun Thakur do outside tech?', 'Debarjun Thakur plays chess, and PC games like FPS, soulslikes, indie adventures and metroidvanias, designs UIs (this portfolio included), and writes poetry: a couple of published poetry books, and one poetry site that reached 4k followers at its peak. Also an avid horror movie fan who loves reading horror books, especially Stephen King.'],
   ['How can I contact Debarjun Thakur?', 'Email debarjun@proton.me, or reach him on GitHub (github.com/debarjunthakur) and LinkedIn (in.linkedin.com/in/debarjun-thakur). His resume is at devtag.fun/Resume.pdf.'],
+];
+
+/* rev, year, event, headline result, note */
+export const ACHIEVEMENTS = [
+  ['A', '2023', 'Smart India Hackathon', 'Runner-Up', 'Out of 2 lakh+ teams'],
+  ['B', '2023', 'AI Unite Hackathon', 'Top 5 nationally', 'With a Master’s scholarship and AI-track recognition'],
+  ['C', '2024', 'International Innovative Hardware Model Making Competition', 'Winner', ''],
+  ['D', '—', 'Other competitions', '', '10+ wins across software, AI and hardware'],
+  ['E', '—', 'Student developer community', '', 'Lead, 3+ years'],
+];
+
+export const PARTS = [
+  { k: 1, name: 'Head', title: 'Learns AI and ML', text: 'B.Tech CSE (AI & ML) at Asansol Engineering College, 2022–2026.' },
+  { k: 2, name: 'Eyes', title: 'Sweats the details', text: 'Core Web Vitals, technical SEO and rendering. Helped Raen AI reach #1 on Google for its brand keyword.' },
+  { k: 3, name: 'Heart', title: 'Runs a community', text: 'Leads a student developer community. 3+ years.' },
+  { k: 4, name: 'Right hand', title: 'Ships products', text: 'CRM portals, auth flows and real-time interfaces. Led the GarageView CRM frontend at Raen AI, Sharjah.' },
+  { k: 5, name: 'Left hand', title: 'Writes code', text: 'Python, TypeScript, JavaScript, Kotlin, SQL, Dart and Go, with React, Next.js and FastAPI.' },
+  { k: 6, name: 'Legs', title: 'Competes nationally', text: 'Smart India Hackathon 2023 runner-up, AI Unite 2023 top 5, and 10+ wins across software, AI and hardware.' },
+  { k: 7, name: 'Feet', title: 'Rooted in Bengal', text: 'West Bengal, India. Working globally.' },
+];
+
+export const ABOUT_LEAD = 'I ship real products: CRM portals, auth flows and real-time interfaces. Away from the keyboard I run a student developer community and compete at the national level.';
+
+export const EXPERIENCE = [
+  {
+    when: 'May 2024 – present', title: 'Frontend Developer', org: 'Raen AI · Sharjah',
+    points: [
+      'Primary frontend engineer for marketing pages, product interfaces and internal platforms.',
+      'Led technical SEO (structured metadata, Core Web Vitals, semantic hierarchy, indexing), which helped Raen AI reach #1 on Google for its main brand keyword.',
+      'Owned performance: load time, asset delivery, rendering efficiency, responsive behavior.',
+      'Led the frontend of the GarageView CRM web portal: auth flows, real-time data interfaces, responsive production delivery.',
+    ],
+    note: [1, '#1 on Google. For the brand keyword.'], // handwritten margin note on that point
+  },
+  {
+    when: '2023 – May 2024', title: 'Freelance Software Developer', org: 'Private businesses & NGOs',
+    points: [
+      'End-to-end projects for private businesses and NGOs: scoping, development, testing, handoff, across several client codebases at once.',
+      'Shipped production apps with React, Next.js, REST APIs and MongoDB.',
+    ],
+  },
+];
+
+export const OUTSIDE = [
+  { title: 'Chess', text: 'I like playing chess.' },
+  { title: 'PC gaming', text: 'On the desktop I play FPS, soulslikes, indie adventure games and metroidvanias.' },
+  { title: 'Poetry & communication', text: 'I am good at communication, and poetry is why: a couple of my books are published, and one of my poetry sites reached 4k followers at its peak.' },
+  { title: 'Horror', text: 'An avid horror movie enthusiast, and a lover of horror books too, especially Stephen King.' },
+  { title: 'UI design', text: 'I do UI designs too, this portfolio included.' },
+];
+
+export const INTRO = {
+  role: 'Frontend Developer & AI Systems Builder',
+  loc: 'Asansol, West Bengal, India · working globally',
+  tag: 'I build fast web experiences that feel like polished product work with a sketchbook soul.',
+};
+
+export const ADDR = [
+  ['Email', 'debarjun@proton.me', `mailto:${EMAIL}`],
+  ['Phone', '+91 9531724249', 'tel:+919531724249'],
+  ['GitHub', 'debarjunthakur', 'https://github.com/debarjunthakur'],
+  ['LinkedIn', 'debarjun-thakur', 'https://in.linkedin.com/in/debarjun-thakur'],
+  ['Peerlist', 'debarjunthakur', 'https://peerlist.io/debarjunthakur'],
+  ['Hugging Face', 'Itshardtofindagoodname', 'https://huggingface.co/Itshardtofindagoodname'],
+  ['Website', 'devtag.fun', 'https://devtag.fun'],
+  ['Codebases', 'projects.devtag.fun', 'https://projects.devtag.fun'],
+];
+
+/* the quick-look row on the Template Sheet */
+export const HIGHLIGHTS = [
+  ['#1', 'on Google for Raen AI’s brand keyword'],
+  ['Runner-Up', 'Smart India Hackathon 2023, out of 2 lakh+ teams'],
+  ['10+', 'competition wins across software, AI and hardware'],
+  ['3+ years', 'leading a student developer community'],
 ];

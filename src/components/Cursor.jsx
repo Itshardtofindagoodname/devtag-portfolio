@@ -12,9 +12,9 @@ export default function Cursor() {
     const qx = gsap.quickTo(cur, 'x', { duration: .28, ease: 'power3' });
     const qy = gsap.quickTo(cur, 'y', { duration: .28, ease: 'power3' });
     let mag = null;
-    root.classList.add('has-cur');
     const move = e => {
       if (e.pointerType === 'touch') return;
+      root.classList.add('has-cur'); // only once we know where to draw it, or there is no cursor at all
       cur.classList.add('on');
       let x = Math.round(e.clientX / 8) * 8, y = Math.round(e.clientY / 8) * 8;
       const t = e.target.closest ? e.target : e.target.parentElement;

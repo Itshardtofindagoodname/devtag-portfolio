@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sheet, Wrap } from '../components/Sheet.jsx';
-import Vitruvian, { PARTS } from '../components/Vitruvian.jsx';
+import Vitruvian from '../components/Vitruvian.jsx';
+import { ABOUT_LEAD, PARTS } from '../lib/data.js';
 
 /* About as a study of proportions. The list and the drawing control each other. */
 
@@ -28,7 +29,7 @@ export default function About() {
         <div className="cols about-grid">
           <div className="about-copy">
             <header className="shead"><h2><span className="num">01</span><span className="scr">About</span></h2></header>
-            <p className="lead">I ship real products: CRM portals, auth flows and real-time interfaces. Away from the keyboard I run a student developer community and compete at the national level.</p>
+            <p className="lead">{ABOUT_LEAD}</p>
             <ol className="parts">
               {PARTS.map(p => (
                 <li key={p.k} className={cur === p.k ? 'on' : ''}>

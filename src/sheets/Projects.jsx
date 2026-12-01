@@ -1,5 +1,17 @@
 import { memo } from 'react';
 import { Sheet, Wrap } from '../components/Sheet.jsx';
+import Rich from '../components/Rich.jsx';
+import { PROJECTS } from '../lib/data.js';
+
+const FigInfo = ({ p }) => (
+  <div className="fig-info">
+    <h3>{p.name}</h3>
+    <p className="sub">{p.sub}</p>
+    <p><Rich text={p.text} /></p>
+    <ul className="stack" aria-label={p.label}>{p.stack.map((s, i) => <li key={s} data-n={i + 1}>{s}</li>)}</ul>
+    {p.links.map(([t, href]) => <a key={href} className="gh" href={href} target="_blank" rel="noopener" data-mag>{t}</a>)}
+  </div>
+);
 
 function Projects() {
   return (
@@ -54,13 +66,7 @@ function Projects() {
           <p className="figcap mono"><b>FIG. 01</b><i></i><span>Section A–A · scale 1:2</span></p>
           <span className="hint hand hint-m">hover to explode</span><span className="hint hand hint-t">tap to explode</span>
         </div>
-        <div className="fig-info">
-          <h3>Pry</h3>
-          <p className="sub">A local-first version control system.</p>
-          <p>Uses lanes instead of branches, an operation log (oplog) for history and undo, packed object storage, autopush to a remote, and a <code>.pryabout</code> file that turns a repo into a hosted project page.</p>
-          <ul className="stack" aria-label="Parts"><li data-n="1">Lanes</li><li data-n="2">Oplog</li><li data-n="3">Packed objects</li><li data-n="4">Autopush</li><li data-n="5">.pryabout</li></ul>
-          <a className="gh" href="https://projects.devtag.fun/#/p/debarjunthakur/pry" target="_blank" rel="noopener" data-mag>projects.devtag.fun/…/pry</a>
-        </div>
+        <FigInfo p={PROJECTS[0]} />
       </article>
 
       
@@ -103,13 +109,7 @@ function Projects() {
           <p className="figcap mono"><b>FIG. 02</b><i></i><span>Fan-out · 1 query to 8 sources</span></p>
           <span className="hint hand hint-m">hover to explode</span><span className="hint hand hint-t">tap to explode</span>
         </div>
-        <div className="fig-info">
-          <h3>Cairn</h3>
-          <p className="sub">“Google for open data and ML.”</p>
-          <p>A federated search engine querying Hugging Face, arXiv, GitHub, Zenodo, Semantic Scholar, data.gov, OpenML and Kaggle in parallel. It streams results over SSE, ranks with explainable weighted signals, and gives a 0–100 reproducibility score using a hand-written TF-IDF relevance model.</p>
-          <ul className="stack" aria-label="Stack"><li data-n="1">Next.js</li><li data-n="2">TypeScript</li><li data-n="3">SQLite</li><li data-n="4">SSE</li><li data-n="5">Groq</li></ul>
-          <a className="gh" href="https://cairn-search.vercel.app" target="_blank" rel="noopener" data-mag>cairn-search.vercel.app</a>
-        </div>
+        <FigInfo p={PROJECTS[1]} />
       </article>
 
       
@@ -141,13 +141,7 @@ function Projects() {
           <p className="figcap mono"><b>FIG. 03</b><i></i><span>Terminal schematic · scale 1:1</span></p>
           <span className="hint hand hint-m">hover to explode</span><span className="hint hand hint-t">tap to explode</span>
         </div>
-        <div className="fig-info">
-          <h3>Tornedo</h3>
-          <p className="sub">A terminal-native, federated torrent search and download client.</p>
-          <p>Local-first. Queries 10+ sources at once with fault isolation, dedupes and ranks results, and has a crash-recovering WebTorrent engine with resume and seeding. Configurable Ink + React terminal UI, local SQLite state, no account or telemetry.</p>
-          <ul className="stack" aria-label="Stack"><li data-n="1">Node.js 22</li><li data-n="2">TypeScript</li><li data-n="3">Ink + React</li><li data-n="4">WebTorrent</li></ul>
-          <a className="gh" href="https://projects.devtag.fun/#/p/debarjunthakur/Tornedo" target="_blank" rel="noopener" data-mag>projects.devtag.fun/…/Tornedo</a>
-        </div>
+        <FigInfo p={PROJECTS[2]} />
       </article>
 
       
@@ -182,12 +176,7 @@ function Projects() {
           <p className="figcap mono"><b>FIG. 04</b><i></i><span>Role-access diagram · scale 1:2</span></p>
           <span className="hint hand hint-m">hover to explode</span><span className="hint hand hint-t">tap to explode</span>
         </div>
-        <div className="fig-info">
-          <h3>Vaultify</h3>
-          <p className="sub">Blockchain legal-document custody.</p>
-          <p>A platform with role-based access for clients, lawyers and judges, and decentralized file handling.</p>
-          <ul className="stack" aria-label="Stack"><li data-n="1">React</li><li data-n="2">Vite</li><li data-n="3">Tailwind</li><li data-n="4">Thirdweb SDK</li></ul>
-        </div>
+        <FigInfo p={PROJECTS[3]} />
       </article>
 
       
@@ -219,13 +208,7 @@ function Projects() {
           <p className="figcap mono"><b>FIG. 05</b><i></i><span>Game-frame schematic · scale 1:1</span></p>
           <span className="hint hand hint-m">hover to explode</span><span className="hint hand hint-t">tap to explode</span>
         </div>
-        <div className="fig-info">
-          <h3>Slash</h3>
-          <p className="sub">A browser arcade game.</p>
-          <p>Built without a game engine, in vanilla JS, HTML and CSS.</p>
-          <ul className="stack" aria-label="Stack"><li data-n="1">HTML</li><li data-n="2">CSS</li><li data-n="3">JavaScript</li></ul>
-          <a className="gh" href="https://slice-it-up.netlify.app" target="_blank" rel="noopener" data-mag>slice-it-up.netlify.app</a>
-        </div>
+        <FigInfo p={PROJECTS[4]} />
       </article>
 
       
@@ -271,13 +254,7 @@ function Projects() {
           <p className="figcap mono"><b>FIG. 06</b><i></i><span>Logic schematic · just for fun</span></p>
           <span className="hint hand hint-m">hover to explode</span><span className="hint hand hint-t">tap to explode</span>
         </div>
-        <div className="fig-info">
-          <h3>DSA in pure HTML + CSS</h3>
-          <p className="sub">Just for fun. Zero JavaScript.</p>
-          <p>LeetCode problems (Two Sum, Add Two Numbers, Longest Substring Without Repeating Characters) solved with CSS alone. Radio buttons hold the input, <code>@property</code> integers act as variables, <code>calc()</code>/<code>min()</code>/<code>max()</code>/<code>clamp()</code> do the maths, and a CSS animation is the clock that steps through an unrolled loop. Each page has a live machine you can run and a beginner-friendly Code tab.</p>
-          <ul className="stack" aria-label="Stack"><li data-n="1">HTML</li><li data-n="2">CSS</li><li data-n="3">@property</li><li data-n="4">color-mix()</li></ul>
-          <a className="gh" href="https://html-css-dsa.netlify.app" target="_blank" rel="noopener" data-mag>html-css-dsa.netlify.app</a><a className="gh" href="https://projects.devtag.fun/#/p/debarjunthakur/dsa-html-css" target="_blank" rel="noopener" data-mag>project page</a>
-        </div>
+        <FigInfo p={PROJECTS[5]} />
       </article>
 
     </div>

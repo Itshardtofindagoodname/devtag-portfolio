@@ -1,54 +1,46 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { UIProvider } from './lib/ui.jsx';
-import { startScroll } from './lib/scroll.js';
-import { sheetMotion } from './lib/legacyMotion.js';
-import Defs from './components/Defs.jsx';
-import Backdrop from './components/Backdrop.jsx';
-import Ruler from './components/Ruler.jsx';
-import Cursor from './components/Cursor.jsx';
-import Dock from './components/Dock.jsx';
-import Palette from './components/Palette.jsx';
-import Terminal from './components/Terminal.jsx';
-import Tape from './components/Tape.jsx';
-import Hero from './sections/Hero.jsx';
-import About from './sections/About.jsx';
-import Experience from './sheets/Experience.jsx';
-import Projects from './sheets/Projects.jsx';
-import Skills from './sheets/Skills.jsx';
-import Achievements from './sheets/Achievements.jsx';
-import Outside from './sheets/Outside.jsx';
-import Faq from './sheets/Faq.jsx';
-import Contact from './sheets/Contact.jsx';
+import Switcher from './components/Switcher.jsx';
+import Finished from './Finished.jsx';
+import Template from './template/Template.jsx';
+
+const PAGES = { template: Template, finished: Finished };
+const fromUrl = () => {
+  const v = new URLSearchParams(location.search).get('view');
+  return Object.hasOwn(PAGES, v) ? v : 'finished';
+};
+
+// a plain visit starts on the picker; a link that names a view or a section goes straight there
+const greet = !new URLSearchParams(location.search).has('view') && !location.hash;
 
 export default function App() {
+  const [view, setView] = useState(fromUrl);
+  const [run, setRun] = useState(0);
+
   useEffect(() => {
-    const stopMotion = sheetMotion();
-    const stopScroll = startScroll();
-    return () => { stopScroll(); stopMotion(); };
+    const back = () => setView(fromUrl());
+    addEventListener('popstate', back);
+    return () => removeEventListener('popstate', back);
   }, []);
 
+  useEffect(() => {
+    const root = document.documentElement, tc = document.querySelector('meta[name=theme-color]');
+    root.dataset.view = view;
+    if (tc) tc.content = view === 'template' ? '#ffffff' : getComputedStyle(root).getPropertyValue('--bg').trim();
+  }, [view]);
+
+  const pick = v => {
+    history.pushState(null, '', v === 'finished' ? location.pathname : `?view=${v}`);
+    document.documentElement.dataset.view = v; // the new page measures itself with its own styles on
+    setView(v);
+    scrollTo(0, 0);
+  };
+
+  const Page = PAGES[view];
   return (
     <UIProvider>
-      <Defs />
-      <a className="skip" href="#main">Skip to content</a>
-      <Backdrop />
-      <Ruler />
-      <Cursor />
-      <main id="main">
-        <Hero />
-        <About />
-        <Tape />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Achievements />
-        <Outside />
-        <Faq />
-        <Contact />
-      </main>
-      <Dock />
-      <Palette />
-      <Terminal />
+      <Page key={`${view}${run}`} />
+      <Switcher view={view} onPick={pick} greet={greet} onStart={() => { setRun(1); scrollTo(0, 0); }} />
     </UIProvider>
   );
 }

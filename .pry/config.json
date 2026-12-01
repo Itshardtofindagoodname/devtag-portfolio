@@ -1,0 +1,7 @@
+{
+  "id": "ff87f75855ff3140",
+  "name": "portfolio",
+  "remote": "local:portfolio",
+  "autopush": true,
+  "deploy": "https://projects.devtag.fun/r/debarjunthakur/portfolio"
+}

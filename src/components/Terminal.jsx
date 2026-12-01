@@ -26,7 +26,7 @@ function run(raw, ui) {
       if (!s) return [L(`cd: no such sheet “${a}”. Try ls.`, { err: true })];
       scrollToId('#' + s.id); return [L(`→ sheet ${s.n}, ${s.title}`)];
     }
-    case 'projects': return PROJECTS.flatMap(([n, d]) => [L(`  ${n}`, { href: '#s03' }), L(`    ${d}`, { dim: true })]);
+    case 'projects': return PROJECTS.flatMap(({ name: n, sub: d }) => [L(`  ${n}`, { href: '#s03' }), L(`    ${d}`, { dim: true })]);
     case 'skills': return Object.entries(SKILLS).flatMap(([k, v]) => [L(`  ${k}`), L(`    ${v}`, { dim: true })]);
     case 'contact': return [L(`  email    ${EMAIL}`, { href: `mailto:${EMAIL}` }), ...LINKS.map(([n, u]) => L(`  ${n.toLowerCase().padEnd(9)}${u.replace('https://', '')}`, { href: u }))];
     case 'resume': open(RESUME, '_blank', 'noopener'); return [L('opening Resume.pdf …')];

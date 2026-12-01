@@ -1,0 +1,3 @@
+# .pryabout - what this project is. Shown on the project page (local and deployed). Edit here or on the web.
+description: npm run dev # http://localhost:5173
+tech: javascript, node, react, tailwind, vite

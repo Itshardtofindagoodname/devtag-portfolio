@@ -4,20 +4,9 @@ import { Sheet, Wrap } from '../components/Sheet.jsx';
 import Say from '../components/Say.jsx';
 import Farewell from '../components/Farewell.jsx';
 import Hand from '../components/Hand.jsx';
-import { EMAIL } from '../lib/data.js';
+import { EMAIL, ADDR } from '../lib/data.js';
 import { gsap } from '../lib/fx.js';
 import { RM } from '../lib/env.js';
-
-const ADDR = [
-  ['Email', 'debarjun@proton.me', `mailto:${EMAIL}`],
-  ['Phone', '+91 9531724249', 'tel:+919531724249'],
-  ['GitHub', 'debarjunthakur', 'https://github.com/debarjunthakur'],
-  ['LinkedIn', 'debarjun-thakur', 'https://in.linkedin.com/in/debarjun-thakur'],
-  ['Peerlist', 'debarjunthakur', 'https://peerlist.io/debarjunthakur'],
-  ['Hugging Face', 'Itshardtofindagoodname', 'https://huggingface.co/Itshardtofindagoodname'],
-  ['Website', 'devtag.fun', 'https://devtag.fun'],
-  ['Codebases', 'projects.devtag.fun', 'https://projects.devtag.fun'],
-];
 
 // the lines on the switchboard, left to right
 const LINES = [
