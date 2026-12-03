@@ -143,10 +143,10 @@ a.sk:hover::after,a.sk:focus-visible::after,button:hover .sk::after,button:focus
 .survey .flowline{stroke-width:2.6;stroke-dasharray:1 13;stroke-linecap:round;animation:rtflow 1s linear infinite}
 @keyframes rtflow{to{stroke-dashoffset:-14}}
 .survey .halo{display:none;fill:none;transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
-.survey[data-on=sharjah] .pt-d .halo,.survey[data-on=home] .pt-h .halo{display:block}
+.survey[data-on=dubai] .pt-d .halo,.survey[data-on=home] .pt-h .halo{display:block}
 @keyframes halo{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
 .survey .pt text{transition:opacity .4s}
-.survey[data-on=sharjah] .pt-h text,.survey[data-on=home] .pt-d text{opacity:.5}
+.survey[data-on=dubai] .pt-h text,.survey[data-on=home] .pt-d text{opacity:.5}
 .survey-cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin-top:12px;color:var(--dim)}
 .survey-cap b{color:var(--or);font-weight:500}
 .clocks{display:flex;gap:18px}

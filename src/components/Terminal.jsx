@@ -19,7 +19,7 @@ function run(raw, ui) {
   switch ((cmd || '').toLowerCase()) {
     case '': return [];
     case 'help': case '?': return HELP.map(([k, d]) => L(`  ${k.padEnd(14)}${d}`));
-    case 'about': case 'whoami': return [L('Debarjun Thakur: frontend developer and AI systems builder.'), L('West Bengal, India. Working globally. Frontend at Raen AI, Sharjah.')];
+    case 'about': case 'whoami': return [L('Debarjun Thakur: frontend developer and AI systems builder.'), L('West Bengal, India. Working globally. Frontend at Raen AI, Dubai, UAE.')];
     case 'ls': return SHEETS.map(s => L(`  ${s.n}  ${s.title}`, { href: '#' + s.id }));
     case 'cd': case 'goto': {
       const s = SHEETS.find(x => x.n === a.padStart(2, '0') || x.title.toLowerCase().startsWith(a));
