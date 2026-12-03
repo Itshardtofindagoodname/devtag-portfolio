@@ -147,33 +147,42 @@ function Projects() {
       
       <article className="fig" data-f="04">
         <div className="fig-art">
-          <svg className="art" tabIndex="0" viewBox="0 0 640 440" role="img" aria-label="Vaultify: client, lawyer and judge roles each reach a central vault, backed by decentralized file storage.">
+          <svg className="art" tabIndex="0" viewBox="0 0 640 440" data-pulse role="img" aria-label="hpt: one typed command reaches a helper that uses a watched folder index and a list of recent agents, then opens three terminal tabs, each resuming its agent.">
             <g className="part" style={{'--y':'-20px','--i':'0'}}>
-              <circle cx="130" cy="66" r="14"/><path d="M98 120V112A32 26 0 0 1 162 112V120Z"/><rect x="86" y="134" width="88" height="24"/><text x="130" y="151" textAnchor="middle">Client</text>
-              <circle cx="320" cy="66" r="14"/><path d="M288 120V112A32 26 0 0 1 352 112V120Z"/><rect x="276" y="134" width="88" height="24"/><text x="320" y="151" textAnchor="middle">Lawyer</text>
-              <circle cx="510" cy="66" r="14"/><path d="M478 120V112A32 26 0 0 1 542 112V120Z"/><rect x="466" y="134" width="88" height="24"/><text x="510" y="151" textAnchor="middle">Judge</text>
+              <rect x="30" y="40" width="250" height="44"/><text className="o" x="44" y="66">&gt;</text><text x="60" y="66">hpt resume api web infra</text><rect className="of blink o" x="256" y="55" width="7" height="13"/>
+              <path d="M160 84V166" markerEnd="url(#ar)"/>
             </g>
             <g className="part" style={{'--i':'1'}}>
-              <path d="M130 160V251H256" markerEnd="url(#ar)"/><path d="M320 160V202" markerEnd="url(#ar)"/><path d="M510 160V251H384" markerEnd="url(#ar)"/>
+              <rect x="100" y="170" width="120" height="60"/><text x="160" y="204" textAnchor="middle">hpt-helper</text>
+              <path d="M130 230V286" markerEnd="url(#ar)"/><path d="M200 230V252H363V286" markerEnd="url(#ar)"/>
             </g>
-            <g className="part" style={{'--i':'2'}}>
-              <rect x="260" y="206" width="120" height="90"/><circle cx="320" cy="251" r="24"/><circle cx="320" cy="251" r="16"/>
-              <path d="M320 227V233M320 269V275M296 251H302M338 251H344"/><path className="o" d="M320 251L332 239"/>
-              <circle cx="270" cy="216" r="2.5"/><circle cx="370" cy="216" r="2.5"/><circle cx="270" cy="286" r="2.5"/><circle cx="370" cy="286" r="2.5"/><text x="320" y="316" textAnchor="middle">vault</text>
+            <g className="part" style={{'--x':'-14px','--y':'20px','--i':'2'}}>
+              <rect x="40" y="290" width="150" height="80"/><path d="M40 317H190M40 344H190"/><text x="52" y="308">~/work/api</text><text x="52" y="335">~/work/web</text><text x="52" y="362">~/work/infra</text><text x="40" y="392">folder index</text>
             </g>
-            <g className="part" style={{'--y':'24px','--i':'3'}}>
-              <path d="M170 368L245 350L320 372L395 350L470 368"/><path className="hid dd" d="M320 320L245 342M320 320L395 342"/>
-              <circle cx="170" cy="368" r="8"/><circle cx="245" cy="350" r="8"/><circle cx="320" cy="372" r="8"/><circle cx="395" cy="350" r="8"/><circle cx="470" cy="368" r="8"/>
-              <text x="320" y="404" textAnchor="middle">decentralized file storage</text>
+            <g className="part" style={{'--y':'28px','--i':'3'}}>
+              <circle cx="260" cy="330" r="22"/><path d="M246 330Q260 318 274 330Q260 342 246 330Z"/><circle className="o of" cx="260" cy="330" r="3"/>
+              <path d="M238 330H194" markerEnd="url(#ar)"/><text x="260" y="370" textAnchor="middle">watcher</text>
+            </g>
+            <g className="part" style={{'--y':'18px','--i':'3'}}>
+              <path d="M330 290H378L396 308V370H330Z"/><path d="M378 290V308H396M340 324H386M340 338H386M340 352H372"/><text x="330" y="392">recent agents</text>
+            </g>
+            <g className="part" style={{'--i':'4'}}>
+              <path className="flow" d="M220 200C330 200 330 85 440 85"/><path className="flow" d="M220 200C330 200 330 185 440 185"/><path className="flow" d="M220 200C330 200 330 285 440 285"/>
+            </g>
+            <g className="part" style={{'--x':'22px','--i':'4'}}>
+              <rect x="440" y="50" width="170" height="70"/><path d="M440 74H610M490 50V74"/><text x="452" y="66">api</text><text x="452" y="102">claude --continue</text>
+              <rect x="440" y="150" width="170" height="70"/><path d="M440 174H610M490 150V174"/><text x="452" y="166">web</text><text x="452" y="202">codex resume --last</text>
+              <rect x="440" y="250" width="170" height="70"/><path d="M440 274H610M490 250V274"/><text x="452" y="266">infra</text><text x="452" y="302">opencode --continue</text>
             </g>
             <g className="co">
-              <path className="leader" pathLength="1" d="M545 70L584 50"/><circle className="cm" cx="598" cy="42" r="12"/><text className="cn" x="598" y="46.5">1</text>
-              <path className="leader" pathLength="1" d="M224 255V292"/><circle className="cm" cx="224" cy="306" r="12"/><text className="cn" x="224" y="310.5">2</text>
-              <path className="leader" pathLength="1" d="M86 126H52"/><circle className="cm" cx="38" cy="126" r="12"/><text className="cn" x="38" y="130.5">3</text>
-              <path className="leader" pathLength="1" d="M380 270L430 298"/><circle className="cm" cx="444" cy="306" r="12"/><text className="cn" x="444" y="310.5">4</text>
+              <path className="leader" pathLength="1" d="M280 50L308 32"/><circle className="cm" cx="320" cy="25" r="12"/><text className="cn" x="320" y="29.5">1</text>
+              <path className="leader" pathLength="1" d="M40 290L28 266"/><circle className="cm" cx="22" cy="254" r="12"/><text className="cn" x="22" y="258.5">2</text>
+              <path className="leader" pathLength="1" d="M276 314L297 296"/><circle className="cm" cx="307" cy="287" r="12"/><text className="cn" x="307" y="291.5">3</text>
+              <path className="leader" pathLength="1" d="M396 340H422"/><circle className="cm" cx="436" cy="340" r="12"/><text className="cn" x="436" y="344.5">4</text>
+              <path className="leader" pathLength="1" d="M560 320V346"/><circle className="cm" cx="560" cy="360" r="12"/><text className="cn" x="560" y="364.5">5</text>
             </g>
           </svg>
-          <p className="figcap mono"><b>FIG. 04</b><i></i><span>Role-access diagram · scale 1:2</span></p>
+          <p className="figcap mono"><b>FIG. 04</b><i></i><span>Command flow · 1 line to 3 tabs</span></p>
           <span className="hint hand hint-m">hover to explode</span><span className="hint hand hint-t">tap to explode</span>
         </div>
         <FigInfo p={PROJECTS[3]} />

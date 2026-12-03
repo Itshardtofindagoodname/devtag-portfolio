@@ -36,7 +36,7 @@ Debarjun plays chess, and PC games like FPS, soulslikes, indie adventures and me
 - Pry: a local-first version control system. https://projects.devtag.fun/#/p/debarjunthakur/pry
 - Cairn: "Google for open data and ML", a federated search engine over open datasets and models. https://cairn-search.vercel.app
 - Tornedo: a terminal-native, federated torrent search and download client. https://projects.devtag.fun/#/p/debarjunthakur/Tornedo
-- Vaultify: blockchain legal-document custody with role-based access for clients, lawyers and judges.
+- hpt: go to any folder by name from the terminal, and back into your coding agent. https://github.com/debarjunthakur/hpt
 - Slash: a browser arcade game. https://slice-it-up.netlify.app
 - DSA in pure HTML + CSS: data structures and algorithms with zero JavaScript. https://html-css-dsa.netlify.app
 

@@ -41,10 +41,10 @@ export const PROJECTS = [
     links: [['projects.devtag.fun/…/Tornedo', 'https://projects.devtag.fun/#/p/debarjunthakur/Tornedo']],
   },
   {
-    name: 'Vaultify', sub: 'Blockchain legal-document custody.',
-    text: 'A platform with role-based access for clients, lawyers and judges, and decentralized file handling.',
-    label: 'Stack', stack: ['React', 'Vite', 'Tailwind', 'Thirdweb SDK'],
-    links: [],
+    name: 'hpt', sub: 'Go to any folder by name, and back into your coding agent.',
+    text: 'Type a project’s name from anywhere and you are in it, in your editor or in a coding agent. `hpt resume api web infra` brings three sessions back, a tab each. A Go helper keeps the folder index current through a background watcher. Windows, macOS and Linux; no telemetry.',
+    label: 'Parts', stack: ['Shell function', 'Folder index', 'Watcher', 'Resume', 'Tabs'],
+    links: [['github.com/debarjunthakur/hpt', 'https://github.com/debarjunthakur/hpt']],
   },
   {
     name: 'Slash', sub: 'A browser arcade game.',
