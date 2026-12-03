@@ -60,6 +60,7 @@ export default function Template() {
   return (
     <div className="tpl">
       <a className="tpl-skip" href="#t-main">Skip to content</a>
+      <p className="tpl-note">Same portfolio, just stripped of all the animations for a quick look</p>
       <nav className="tpl-nav" aria-label="Sections">
         <a className="tpl-mark" href="#t-main">Debarjun</a>
         <ul ref={nav}>

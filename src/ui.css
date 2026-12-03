@@ -48,7 +48,7 @@ main{padding-bottom:96px}
 /* the unread part of the page is still rolled up below this line (scroll.js moves it, it never rolls back) */
 .roll{position:fixed;left:0;right:0;top:100%;height:100vh;z-index:50;background:color-mix(in srgb,var(--bg-lo) 50%,#000)}
 /* the roll itself: paper tucks in at the top, catches the light, falls off into shade, darker at both ends */
-.roll::before{content:"";position:absolute;left:0;right:0;top:0;height:72px;
+.roll::before,.unroll-roll{content:"";position:absolute;left:0;right:0;top:0;height:72px;
   background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 10%,transparent 90%,rgba(0,0,0,.45)),
     linear-gradient(color-mix(in srgb,var(--bg) 82%,#000) 0,var(--bg-hi) 16%,var(--bg) 38%,var(--bg-lo) 72%,color-mix(in srgb,var(--bg-lo) 40%,#000) 100%);
   box-shadow:0 14px 26px rgba(0,0,0,.5),inset 0 1px 0 var(--hair)}

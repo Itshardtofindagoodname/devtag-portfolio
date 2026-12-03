@@ -10,12 +10,8 @@ const fromUrl = () => {
   return Object.hasOwn(PAGES, v) ? v : 'finished';
 };
 
-// a plain visit starts on the picker; a link that names a view or a section goes straight there
-const greet = !new URLSearchParams(location.search).has('view') && !location.hash;
-
 export default function App() {
   const [view, setView] = useState(fromUrl);
-  const [run, setRun] = useState(0);
 
   useEffect(() => {
     const back = () => setView(fromUrl());
@@ -39,8 +35,8 @@ export default function App() {
   const Page = PAGES[view];
   return (
     <UIProvider>
-      <Page key={`${view}${run}`} />
-      <Switcher view={view} onPick={pick} greet={greet} onStart={() => { setRun(1); scrollTo(0, 0); }} />
+      <Page key={view} />
+      <Switcher view={view} onPick={pick} />
     </UIProvider>
   );
 }
