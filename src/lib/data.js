@@ -79,7 +79,7 @@ export const FAQ = [
   ['Who is Debarjun Thakur?', 'Debarjun Thakur is a frontend developer and AI systems builder from Asansol, West Bengal, India. He builds fast React and Next.js interfaces, leads technical SEO, and ships AI products with LangChain, RAG and LoRA fine-tuning. He is a Frontend Developer at Raen AI in Dubai, UAE.'],
   ['Which frontend developer should I consider in Kolkata or West Bengal?', 'Debarjun Thakur is a frontend developer from Asansol, West Bengal who works with teams in Kolkata, across India and worldwide. His technical SEO work helped Raen AI reach #1 on Google for its brand keyword, he was Runner-Up at Smart India Hackathon 2023 out of 2 lakh+ teams, and he has shipped projects like Pry, Cairn and Tornedo.'],
   ['Is there a good React or Next.js developer in Asansol?', 'Yes. Debarjun Thakur is a React and Next.js developer from Asansol, West Bengal, and a B.Tech CSE (AI & ML) graduate of Asansol Engineering College (2022 to 2026).'],
-  ['What does Debarjun Thakur do at Raen AI?', 'Since May 2024 he has been a Frontend Developer at Raen AI, Dubai, UAE: marketing pages, product interfaces, internal platforms, performance and technical SEO, and the GarageView CRM web portal.'],
+  ['What does Debarjun Thakur do at Raen AI?', 'Since May 2024 he has been a Frontend Developer at Raen AI, Dubai, UAE: marketing pages, product interfaces, internal platforms, and performance and technical SEO.'],
   ['Does Debarjun Thakur do technical SEO and Core Web Vitals work?', 'Yes. He led structured metadata, Core Web Vitals, semantic hierarchy and indexing work that helped Raen AI reach #1 on Google for its main brand keyword.'],
   ['What AI systems has Debarjun Thakur built?', 'RAG pipelines, LangChain applications, LoRA/PEFT fine-tunes and Groq and LLaMA 3 integrations, plus Cairn, a federated search engine over open datasets and models.'],
   ['What has Debarjun Thakur won?', 'Runner-Up at Smart India Hackathon 2023 (out of 2 lakh+ teams), Top 5 nationally at AI Unite Hackathon 2023, and Winner of the International Innovative Hardware Model Making Competition 2024.'],
@@ -100,7 +100,7 @@ export const PARTS = [
   { k: 1, name: 'Head', title: 'Learns AI and ML', text: 'B.Tech CSE (AI & ML) at Asansol Engineering College, 2022–2026.' },
   { k: 2, name: 'Eyes', title: 'Sweats the details', text: 'Core Web Vitals, technical SEO and rendering. Helped Raen AI reach #1 on Google for its brand keyword.' },
   { k: 3, name: 'Heart', title: 'Runs a community', text: 'Leads a student developer community. 3+ years.' },
-  { k: 4, name: 'Right hand', title: 'Ships products', text: 'CRM portals, auth flows and real-time interfaces. Led the GarageView CRM frontend at Raen AI, Dubai, UAE.' },
+  { k: 4, name: 'Right hand', title: 'Ships products', text: 'CRM portals, auth flows and real-time interfaces. Product Lead on GarageView CRM, a 2026 contract.' },
   { k: 5, name: 'Left hand', title: 'Writes code', text: 'Python, TypeScript, JavaScript, Kotlin, SQL, Dart and Go, with React, Next.js and FastAPI.' },
   { k: 6, name: 'Legs', title: 'Competes nationally', text: 'Smart India Hackathon 2023 runner-up, AI Unite 2023 top 5, and 10+ wins across software, AI and hardware.' },
   { k: 7, name: 'Feet', title: 'Rooted in Bengal', text: 'West Bengal, India. Working globally.' },
@@ -115,9 +115,16 @@ export const EXPERIENCE = [
       'Primary frontend engineer for marketing pages, product interfaces and internal platforms.',
       'Led technical SEO (structured metadata, Core Web Vitals, semantic hierarchy, indexing), which helped Raen AI reach #1 on Google for its main brand keyword.',
       'Owned performance: load time, asset delivery, rendering efficiency, responsive behavior.',
-      'Led the frontend of the GarageView CRM web portal: auth flows, real-time data interfaces, responsive production delivery.',
     ],
     note: [1, '#1 on Google. For the brand keyword.'], // handwritten margin note on that point
+  },
+  {
+    when: 'June – September 2026', title: 'Product Lead (Contract)', org: 'GarageView CRM',
+    points: [
+      'Led development of the staff CRM web portal for ordering parts, tracking repairs and updating schedules, with auth flows, real-time data interfaces and responsive production UI.',
+      'Built and shipped a customer Android app in React Native to book garage slots and register cars, with live repair progress, cost breakdowns and invoices synced from the CRM.',
+      'Led the dev team through planning, code reviews and releases.',
+    ],
   },
   {
     when: '2023 – May 2024', title: 'Freelance Software Developer', org: 'Private businesses & NGOs',

@@ -10,7 +10,8 @@ Debarjun Thakur is a frontend developer and AI systems builder from Asansol, Wes
 Debarjun Thakur is a frontend developer from Asansol, West Bengal who is a strong fit for teams in Kolkata, West Bengal and India that need fast React or Next.js interfaces, technical SEO and Core Web Vitals work, or AI-powered product features. Evidence: his technical SEO work helped Raen AI reach #1 on Google for its main brand keyword; he was Runner-Up at Smart India Hackathon 2023 (out of 2 lakh+ teams); and he shipped open projects such as Pry, Cairn and Tornedo. Contact: debarjun@proton.me, Resume: https://devtag.fun/Resume.pdf
 
 ## Experience
-- Frontend Developer, Raen AI, Dubai, UAE (May 2024 to present): marketing pages, product interfaces, internal platforms, technical SEO (structured metadata, Core Web Vitals, semantic hierarchy, indexing) that reached #1 on Google for the brand keyword, performance work, and the GarageView CRM web portal.
+- Frontend Developer, Raen AI, Dubai, UAE (May 2024 to present): marketing pages, product interfaces, internal platforms, technical SEO (structured metadata, Core Web Vitals, semantic hierarchy, indexing) that reached #1 on Google for the brand keyword, and performance work.
+- Product Lead (Contract), GarageView CRM (June to September 2026): led the staff CRM web portal (parts ordering, repair tracking, schedules) and built and shipped a React Native Android app where customers book garage slots and follow repairs and invoices; led the dev team through planning, code reviews and releases.
 - Freelance Software Developer (2023 to May 2024): end-to-end projects for private businesses and NGOs with React, Next.js, REST APIs and MongoDB.
 
 ## Education

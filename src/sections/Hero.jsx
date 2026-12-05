@@ -95,6 +95,7 @@ export default function Hero() {
             <caption>Revisions</caption>
             <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Description</th></tr></thead>
             <tbody>
+              <tr><td>B</td><td>2026</td><td>GarageView CRM, Product Lead</td></tr>
               <tr className="now"><td>A</td><td>2024</td><td>Raen AI, Frontend Developer</td></tr>
               <tr><td>0</td><td>2023</td><td>Freelance Software Developer</td></tr>
             </tbody>
