@@ -94,7 +94,8 @@ html[data-view=template]{--or:#e4570c;background:#fff;color-scheme:light}
 .tpl .tpl-tags{display:flex;flex-wrap:wrap;gap:6px}
 .tpl-tags li{padding:1px 10px;border:1px solid var(--soft);font:400 12px/1.9 var(--f-mono);transition:background .2s,color .2s,border-color .2s}
 .tpl-tags li:hover{background:#111;border-color:#111;color:#fff}
-.tpl .tpl-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:500}
+.tpl .tpl-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;align-self:stretch}
+.tpl .tpl-head h3{margin-right:auto}
 .tpl code{font:13px var(--f-mono);background:#f2f2f2;padding:1px 5px}
 
 .tpl details + details{border-top:1px solid var(--soft)}

@@ -6,7 +6,7 @@ import { explodeAll } from './Palette.jsx';
 import { scrollToId } from '../lib/scroll.js';
 
 const HELP = [
-  ['about', 'who is this'], ['ls', 'list the sheets'], ['cd <n>', 'jump to a sheet'], ['projects', 'the six figures'],
+  ['about', 'who is this'], ['ls', 'list the sheets'], ['cd <n>', 'jump to a sheet'], ['projects', 'the seven figures'],
   ['skills', 'bill of materials'], ['contact', 'where to find me'], ['resume', 'open the résumé'],
   ['paper [name]', 'change the paper'], ['explode', 'pull the drawings apart'], ['clear', 'wipe the screen'], ['exit', 'close'],
 ];

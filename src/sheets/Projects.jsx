@@ -1,15 +1,18 @@
 import { memo } from 'react';
 import { Sheet, Wrap } from '../components/Sheet.jsx';
 import Rich from '../components/Rich.jsx';
+import Bp, { IC } from '../components/Bp.jsx';
 import { PROJECTS } from '../lib/data.js';
 
 const FigInfo = ({ p }) => (
   <div className="fig-info">
-    <h3>{p.name}</h3>
+    <div className="fig-head">
+      <h3>{p.name}</h3>
+      {p.links.map(([t, href]) => <Bp key={href} icon={IC.out} href={href} target="_blank" rel="noopener" aria-label={`${p.name}: ${t}`} data-mag>{t}</Bp>)}
+    </div>
     <p className="sub">{p.sub}</p>
     <p><Rich text={p.text} /></p>
     <ul className="stack" aria-label={p.label}>{p.stack.map((s, i) => <li key={s} data-n={i + 1}>{s}</li>)}</ul>
-    {p.links.map(([t, href]) => <a key={href} className="gh" href={href} target="_blank" rel="noopener" data-mag>{t}</a>)}
   </div>
 );
 
@@ -21,7 +24,7 @@ function Projects() {
   <Wrap n="03" title="Projects">
     
     <header className="shead"><h2><span className="num">03</span><span className="scr">Projects</span></h2></header>
-    <p className="proj-lead">Six figures, each one drawn as a part diagram. Hover (or tap) a drawing to pull it apart.</p>
+    <p className="proj-lead">Seven figures, each one drawn as a part diagram. Hover (or tap) a drawing to pull it apart.</p>
 
     <div className="figs">
 
@@ -191,6 +194,46 @@ function Projects() {
       
       <article className="fig" data-f="05">
         <div className="fig-art">
+          <svg className="art" tabIndex="0" viewBox="0 0 640 440" role="img" aria-label="AniTerm: a terminal window with typed letters turning into particles over an ASCII art wallpaper, fed by a pixel shader, a set of theme swatches and a Go command line tool that edits the terminal settings.">
+            <g className="part" style={{'--i':'0'}}>
+              <rect x="40" y="50" width="380" height="240"/><path d="M40 78H420"/><rect x="54" y="60" width="9" height="9"/><rect x="70" y="60" width="9" height="9"/><rect x="86" y="60" width="9" height="9"/><text x="112" y="69">PowerShell</text>
+            </g>
+            <g className="part" style={{'--y':'-20px','--i':'1'}}>
+              <text className="o" x="58" y="108">&gt;</text><text x="74" y="108">git status</text><rect className="of o" x="166" y="100" width="4" height="4"/><rect className="of o" x="176" y="108" width="3" height="3"/><rect className="of o" x="182" y="96" width="3" height="3"/><rect className="of o" x="192" y="104" width="2" height="2"/><rect className="of o" x="201" y="93" width="2" height="2"/><rect className="of o" x="206" y="111" width="2" height="2"/><rect className="of o" x="216" y="101" width="1.5" height="1.5"/>
+            </g>
+            <g className="part" style={{'--y':'14px','--i':'2'}}>
+              <text x="196" y="152" xmlSpace="preserve" style={{whiteSpace:'pre'}}>      .:-==-:.</text><text x="196" y="172" xmlSpace="preserve" style={{whiteSpace:'pre'}}>    -+*#%%%%#*+-</text><text x="196" y="192" xmlSpace="preserve" style={{whiteSpace:'pre'}}>   =#%@@@@@@@@%#=</text><text x="196" y="212" xmlSpace="preserve" style={{whiteSpace:'pre'}}>   +%@@@@@@@@@@%+</text><text x="196" y="232" xmlSpace="preserve" style={{whiteSpace:'pre'}}>    -*#%@@@@%#*-</text><text x="196" y="252" xmlSpace="preserve" style={{whiteSpace:'pre'}}>      .:=++=:.</text>
+            </g>
+            <g className="part" style={{'--x':'26px','--y':'-14px','--i':'3'}}>
+              <rect x="450" y="60" width="146" height="114"/><rect className="o of" x="462" y="72" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="496" y="72" width="24" height="24"/><rect x="530" y="72" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="564" y="72" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="462" y="106" width="24" height="24"/><rect x="496" y="106" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="530" y="106" width="24" height="24"/><rect x="564" y="106" width="24" height="24"/><rect x="462" y="140" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="496" y="140" width="24" height="24"/><rect x="530" y="140" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="564" y="140" width="24" height="24"/><text x="450" y="194">50 themes</text>
+            </g>
+            <g className="part" style={{'--y':'28px','--i':'4'}}>
+              <rect x="140" y="340" width="150" height="44"/><text x="215" y="366" textAnchor="middle">aniterm.hlsl</text>
+              <path d="M215 340V294" markerEnd="url(#ar)"/><text x="140" y="404">pixel shader</text>
+            </g>
+            <g className="part" style={{'--x':'26px','--y':'16px','--i':'4'}}>
+              <rect x="450" y="240" width="146" height="44"/><text x="523" y="266" textAnchor="middle">aniterm (Go)</text>
+              <path d="M523 284V326" markerEnd="url(#ar)"/>
+              <path d="M474 330H552L572 350V396H474Z"/><path d="M552 330V350H572M486 362H556M486 376H540"/><text x="474" y="416">settings.json</text>
+              <path className="o" markerEnd="url(#ar-o)" d="M470 364H380V294"/>
+            </g>
+            <g className="co">
+              <path className="leader" pathLength="1" d="M40 50L28 34"/><circle className="cm" cx="22" cy="24" r="12"/><text className="cn" x="22" y="28.5">1</text>
+              <path className="leader" pathLength="1" d="M140 362H104"/><circle className="cm" cx="90" cy="362" r="12"/><text className="cn" x="90" y="366.5">2</text>
+              <path className="leader" pathLength="1" d="M596 60L610 38"/><circle className="cm" cx="616" cy="27" r="12"/><text className="cn" x="616" y="31.5">3</text>
+              <path className="leader" pathLength="1" d="M356 200H438"/><circle className="cm" cx="452" cy="200" r="12"/><text className="cn" x="452" y="204.5">4</text>
+              <path className="leader" pathLength="1" d="M596 240L608 220"/><circle className="cm" cx="614" cy="209" r="12"/><text className="cn" x="614" y="213.5">5</text>
+            </g>
+          </svg>
+          <p className="figcap mono"><b>FIG. 05</b><i></i><span>Terminal layers · shader to settings</span></p>
+          <span className="hint hand hint-m">hover to explode</span><span className="hint hand hint-t">tap to explode</span>
+        </div>
+        <FigInfo p={PROJECTS[4]} />
+      </article>
+
+      
+      <article className="fig" data-f="06">
+        <div className="fig-art">
           <svg className="art" tabIndex="0" viewBox="0 0 640 440" role="img" aria-label="Slash: a game frame with a score, lives, and a hexagon target cut in two by a blade stroke.">
             <g className="part" style={{'--i':'0'}}>
               <rect x="50" y="40" width="540" height="340"/><path d="M44 64V34H74M596 64V34H566M44 356V386H74M596 356V386H566"/>
@@ -214,14 +257,14 @@ function Projects() {
               <path className="leader" pathLength="1" d="M446 316L488 346"/><circle className="cm" cx="500" cy="356" r="12"/><text className="cn" x="500" y="360.5">3</text>
             </g>
           </svg>
-          <p className="figcap mono"><b>FIG. 05</b><i></i><span>Game-frame schematic · scale 1:1</span></p>
+          <p className="figcap mono"><b>FIG. 06</b><i></i><span>Game-frame schematic · scale 1:1</span></p>
           <span className="hint hand hint-m">hover to explode</span><span className="hint hand hint-t">tap to explode</span>
         </div>
-        <FigInfo p={PROJECTS[4]} />
+        <FigInfo p={PROJECTS[5]} />
       </article>
 
       
-      <article className="fig" data-f="06">
+      <article className="fig" data-f="07">
         <div className="fig-art">
           <svg className="art" tabIndex="0" viewBox="0 0 640 440" role="img" aria-label="DSA in pure HTML and CSS: radio buttons feed CSS registers, a calc adder, a color-mix output and a clock driving a four-state machine.">
             <g className="part" style={{'--x':'-18px','--i':'0'}}>
@@ -260,10 +303,10 @@ function Projects() {
               <path className="leader" pathLength="1" d="M518 234H560"/><circle className="cm" cx="574" cy="234" r="12"/><text className="cn" x="574" y="238.5">4</text>
             </g>
           </svg>
-          <p className="figcap mono"><b>FIG. 06</b><i></i><span>Logic schematic · just for fun</span></p>
+          <p className="figcap mono"><b>FIG. 07</b><i></i><span>Logic schematic · just for fun</span></p>
           <span className="hint hand hint-m">hover to explode</span><span className="hint hand hint-t">tap to explode</span>
         </div>
-        <FigInfo p={PROJECTS[5]} />
+        <FigInfo p={PROJECTS[6]} />
       </article>
 
     </div>

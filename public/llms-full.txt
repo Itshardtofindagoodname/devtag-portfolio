@@ -38,6 +38,7 @@ Debarjun plays chess, and PC games like FPS, soulslikes, indie adventures and me
 - Cairn: "Google for open data and ML", a federated search engine over open datasets and models. https://cairn-search.vercel.app
 - Tornedo: a terminal-native, federated torrent search and download client. https://projects.devtag.fun/#/p/debarjunthakur/Tornedo
 - hpt: go to any folder by name from the terminal, and back into your coding agent. https://github.com/debarjunthakur/hpt
+- AniTerm: animations, themes and wallpapers for PowerShell on Windows. https://github.com/debarjunthakur/aniterm
 - Slash: a browser arcade game. https://slice-it-up.netlify.app
 - DSA in pure HTML + CSS: data structures and algorithms with zero JavaScript. https://html-css-dsa.netlify.app
 

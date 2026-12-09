@@ -2,13 +2,13 @@
 :root{
   --sk1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7C30 3 56 9 92 5S158 8 198 3' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M22 11C70 8 120 11 176 8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
-.sk,.gh,.brow .bg{position:relative}
-.sk::after,.gh::after,.brow .bg::after{content:"";position:absolute;left:-3%;right:-3%;bottom:-.22em;height:.38em;background:var(--or);pointer-events:none;
+.sk,.brow .bg{position:relative}
+.sk::after,.brow .bg::after{content:"";position:absolute;left:-3%;right:-3%;bottom:-.22em;height:.38em;background:var(--or);pointer-events:none;
   -webkit-mask:var(--sk1) 0 0/100% 100% no-repeat;mask:var(--sk1) 0 0/100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.2,.8,.2,1)}
-a.sk:hover::after,a.sk:focus-visible::after,button:hover .sk::after,button:focus-visible .sk::after,.sk.on::after,.gh:hover::after,.gh:focus-visible::after,
+a.sk:hover::after,a.sk:focus-visible::after,button:hover .sk::after,button:focus-visible .sk::after,.sk.on::after,
 .brow:hover .bg::after,.lg-i.on strong::after,.fld:focus-within::after,.kind.on .sk::after,li:hover>a.sk::after,.feat li:hover .sk::after{clip-path:inset(0 0 0 0)}
-.gh,.btn.quiet{background-image:none;background:none}
-.gh:hover,.btn.quiet:hover{color:var(--ink)}
+.btn.quiet{background-image:none;background:none}
+.btn.quiet:hover{color:var(--ink)}
 .brow::before,.brow::after{content:none}
 .cl{padding-bottom:.08em}
 .cl::after{bottom:-.14em;height:.3em;left:-2%;right:-2%}
@@ -237,7 +237,6 @@ a.sk:hover::after,a.sk:focus-visible::after,button:hover .sk::after,button:focus
 .stack-note b{color:var(--or);font-weight:500;margin-right:8px}
 .stack-note h3{display:inline-block;margin:6px 0 8px;font:700 clamp(24px,2.4vw,32px)/1 var(--f-head);letter-spacing:-.03em}
 .stack-note p:last-child{font-size:14.5px;line-height:1.55;color:var(--ink)}
-.gh+.gh{margin-left:22px}
 .bye{position:relative;z-index:1;margin-top:clamp(56px,7vw,100px);padding:clamp(28px,4vw,48px) 0 0;border-top:1px solid var(--line);
   padding-left:calc(var(--ruler) + var(--gut));padding-right:var(--gut)}
 .bye-k{color:var(--dim)}

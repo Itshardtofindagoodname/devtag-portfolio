@@ -180,8 +180,9 @@ h2{font:700 clamp(46px,8vw,128px)/.88 var(--f-head);letter-spacing:-.045em;color
 .stack{margin-top:22px;display:flex;flex-wrap:wrap}
 .stack li{display:inline-flex;align-items:center;gap:8px;margin:0 20px 10px 0;font:400 13px var(--f-mono);color:var(--ink)}
 .stack li::before{content:attr(data-n);display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--or);border-radius:50%;color:var(--or);font-size:11px}
-.gh{display:inline-block;margin-top:12px;padding-bottom:4px;font:400 13px var(--f-mono);text-decoration:none;color:var(--ink);background:linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat;transition:color .25s;overflow-wrap:anywhere}
-.gh:hover{color:var(--or);background-image:linear-gradient(var(--or),var(--or))}
+.fig-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-bottom:6px}
+.fig-head .bp-l{height:32px;padding:0 12px;font-size:12px}
+.fig-head .bp-i{width:32px}
 
 /* exploded view */
 .part{transition:transform .95s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*60ms)}

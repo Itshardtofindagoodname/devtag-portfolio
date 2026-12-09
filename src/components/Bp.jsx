@@ -2,6 +2,7 @@
    Outlined by default, solid orange with `pri`. Renders an <a> when given an href, else a <button>. */
 const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' };
 export const IC = {
+  out: <svg viewBox="0 0 16 16" {...stroke}><path d="M5 11L11 5M6 5h5v5" /></svg>,
   down: <svg viewBox="0 0 16 16" {...stroke}><path d="M8 2.5v11M3.5 9L8 13.5L12.5 9" /></svg>,
   copy: <svg viewBox="0 0 16 16" {...stroke}><rect x="5.5" y="5.5" width="8" height="8" rx="1" /><path d="M10.5 3.5v-1h-8v8h1" /></svg>,
   pen: <svg viewBox="0 0 16 16" {...stroke}><path d="M10.5 2.5l3 3L5.5 13.5L2 14l.5-3.5z" /></svg>,

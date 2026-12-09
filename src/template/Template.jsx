@@ -110,11 +110,13 @@ export default function Template() {
           <div className="tpl-cells">
             {PROJECTS.map(p => (
               <article key={p.name}>
-                <h3>{p.name}</h3>
+                <div className="tpl-head">
+                  <h3>{p.name}</h3>
+                  {p.links.map(([t, href]) => <A key={href} className="tpl-btn small" href={href}>{t}</A>)}
+                </div>
                 <p><b>{p.sub}</b></p>
                 <p className="tpl-small"><Rich text={p.text} /></p>
                 <ul className="tpl-tags" aria-label={p.label}>{p.stack.map(s => <li key={s}>{s}</li>)}</ul>
-                {p.links.length > 0 && <p className="tpl-links">{p.links.map(([t, href]) => <A key={href} href={href}>{t}</A>)}</p>}
               </article>
             ))}
           </div>
