@@ -50,7 +50,7 @@ export const PROJECTS = [
     name: 'AniTerm', sub: 'Animations, themes and wallpapers for PowerShell.',
     text: 'Short effects for typing, deleting, tab completion and history, drawn smoothly in Windows Terminal by a pixel shader. Comes with 50 themes, and wallpapers as they are or redrawn as ASCII art. `aniterm uninstall` puts everything back.',
     label: 'Parts', stack: ['PowerShell hook', 'Pixel shader', '50 themes', 'ASCII wallpaper', 'Go CLI'],
-    links: [['GitHub', 'https://github.com/debarjunthakur/aniterm']],
+    links: [['GitHub', 'https://github.com/debarjunthakur/aniterm'], ['Docs', 'https://aniterm.devtag.fun']],
   },
   {
     name: 'Slash', sub: 'A browser arcade game.',
