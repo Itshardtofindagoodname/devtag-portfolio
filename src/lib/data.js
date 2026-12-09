@@ -38,7 +38,7 @@ export const PROJECTS = [
     name: 'Tornedo', sub: 'A terminal-native, federated torrent search and download client.',
     text: 'Local-first. Queries 10+ sources at once with fault isolation, dedupes and ranks results, and has a crash-recovering WebTorrent engine with resume and seeding. Configurable Ink + React terminal UI, local SQLite state, no account or telemetry.',
     label: 'Stack', stack: ['Node.js 22', 'TypeScript', 'Ink + React', 'WebTorrent'],
-    links: [['View project', 'https://projects.devtag.fun/#/p/debarjunthakur/Tornedo']],
+    links: [['View project', 'https://www.npmjs.com/package/tornedo']],
   },
   {
     name: 'hpt', sub: 'Go to any folder by name, and back into your coding agent.',
