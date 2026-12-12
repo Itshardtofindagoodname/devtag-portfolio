@@ -1,4 +1,4 @@
-# devtag.fun: Debarjun Thakur, frontend developer in Asansol, West Bengal, India.
+# devtag.fun: Debarjun Thakur, full stack AI developer in West Bengal, India.
 # Everything public is open to search engines and AI answer engines on purpose.
 # Machine-readable summary for LLMs: https://devtag.fun/llms.txt
 

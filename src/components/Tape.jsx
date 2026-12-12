@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion';
 import { RM } from '../lib/env.js';
 
-const WORDS = ['Frontend', 'AI systems', 'React', 'Next.js', 'Motion', 'Python', 'Performance', 'LLMs', 'Tailwind', 'FastAPI'];
+const WORDS = ['Full stack', 'AI', 'React', 'Next.js', 'Go', 'RAG', 'Node.js', 'LLMs', 'TypeScript', 'SEO'];
 const wrap = (min, max, v) => { const r = max - min; return ((((v - min) % r) + r) % r) + min; };
 
 /* A ticker between sheets. It drifts on its own, speeds up and skews with scroll velocity,

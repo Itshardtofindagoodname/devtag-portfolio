@@ -91,6 +91,9 @@ html[data-view=template]{--or:#e4570c;background:#fff;color-scheme:light}
 .tpl-cells article h3{transition:color .2s}
 .tpl-cells article:hover h3{color:#c2480a}
 .tpl .tpl-small{font-size:14.5px}
+.tpl-cs{display:grid;gap:8px;width:100%}
+.tpl-cs div{display:grid;grid-template-columns:56px 1fr;gap:10px;font-size:14.5px}
+.tpl-cs dt{font:600 11px var(--f-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#c2480a;padding-top:3px}
 .tpl .tpl-tags{display:flex;flex-wrap:wrap;gap:6px}
 .tpl-tags li{padding:1px 10px;border:1px solid var(--soft);font:400 12px/1.9 var(--f-mono);transition:background .2s,color .2s,border-color .2s}
 .tpl-tags li:hover{background:#111;border-color:#111;color:#fff}

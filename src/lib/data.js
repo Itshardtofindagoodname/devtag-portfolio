@@ -23,21 +23,32 @@ export const LINKS = [
 ];
 export const PROJECTS = [
   {
-    name: 'Pry', sub: 'A local-first version control system.',
-    text: 'Uses lanes instead of branches, an operation log (oplog) for history and undo, packed object storage, autopush to a remote, and a `.pryabout` file that turns a repo into a hosted project page.',
-    label: 'Parts', stack: ['Lanes', 'Oplog', 'Packed objects', 'Autopush', '.pryabout'],
+    name: 'Pry', sub: 'A Git alternative, written in Go.',
+    cs: [
+      ['Built', 'A version control system with lanes instead of branches, an undoable operation log (oplog), autopush to a remote, and a `.pryabout` file that turns a repo into a hosted project page. Runs on a dedicated server with auth, teams and PRs.'],
+      ['How', 'A content-addressed chunk store with content-defined chunking, zstd and SHA-256. 3-way merge and rebase.'],
+      ['Result', 'First save of 946 files: 0.5 s, against 5 s in Git (10x).'],
+    ],
+    label: 'Stack', stack: ['Go', 'Docker', 'zstd', 'SHA-256', 'Content-defined chunking'],
     links: [['View project', 'https://projects.devtag.fun/#/p/debarjunthakur/pry']],
   },
   {
-    name: 'Cairn', sub: '“Google for open data and ML.”',
-    text: 'A federated search engine querying Hugging Face, arXiv, GitHub, Zenodo, Semantic Scholar, data.gov, OpenML and Kaggle in parallel. It streams results over SSE, ranks with explainable weighted signals, and gives a 0–100 reproducibility score using a hand-written TF-IDF relevance model.',
+    name: 'Cairn', sub: 'Federated search over open data and ML sources.',
+    cs: [
+      ['Built', 'One query goes to 8 sources in parallel: Hugging Face, arXiv, GitHub, Zenodo, Semantic Scholar, data.gov, OpenML and Kaggle.'],
+      ['How', 'Results stream over SSE, with LRU and SQLite caching. Ranking is a hand-written TF-IDF model. Each result gets a 0–100 Reproducibility Score, and Groq powers the LLM features.'],
+    ],
     label: 'Stack', stack: ['Next.js', 'TypeScript', 'SQLite', 'SSE', 'Groq'],
     links: [['View project', 'https://cairn-search.vercel.app']],
   },
   {
-    name: 'Tornedo', sub: 'A terminal-native, federated torrent search and download client.',
-    text: 'Local-first. Queries 10+ sources at once with fault isolation, dedupes and ranks results, and has a crash-recovering WebTorrent engine with resume and seeding. Configurable Ink + React terminal UI, local SQLite state, no account or telemetry.',
-    label: 'Stack', stack: ['Node.js 22', 'TypeScript', 'Ink + React', 'WebTorrent'],
+    name: 'Tornedo', sub: 'A terminal client for searching and downloading torrents.',
+    cs: [
+      ['Built', 'Searches 10+ sources concurrently with timeouts, retries and fault isolation. Terminal UI in Ink and React, no account, no telemetry.'],
+      ['How', 'A crash-safe SQLite download queue on a WebTorrent engine, with resume and seeding. Tested with Vitest.'],
+      ['Result', '12 npm releases and nearly 3k uses.'],
+    ],
+    label: 'Stack', stack: ['Node.js', 'TypeScript', 'Ink + React', 'SQLite', 'Vitest'],
     links: [['View project', 'https://www.npmjs.com/package/tornedo']],
   },
   {
@@ -48,7 +59,7 @@ export const PROJECTS = [
   },
   {
     name: 'AniTerm', sub: 'Animations, themes and wallpapers for PowerShell.',
-    text: 'Short effects for typing, deleting, tab completion and history, drawn smoothly in Windows Terminal by a pixel shader. Comes with 50 themes, and wallpapers as they are or redrawn as ASCII art. `aniterm uninstall` puts everything back.',
+    text: 'Effects for typing, deleting, tab completion and history, drawn in Windows Terminal by a pixel shader. 50 themes, and wallpapers as they are or redrawn as ASCII art. `aniterm uninstall` puts everything back.',
     label: 'Parts', stack: ['PowerShell hook', 'Pixel shader', '50 themes', 'ASCII wallpaper', 'Go CLI'],
     links: [['GitHub', 'https://github.com/debarjunthakur/aniterm'], ['Docs', 'https://aniterm.devtag.fun']],
   },
@@ -56,23 +67,22 @@ export const PROJECTS = [
     name: 'Slash', sub: 'A browser arcade game.',
     text: 'Built without a game engine, in vanilla JS, HTML and CSS.',
     label: 'Stack', stack: ['HTML', 'CSS', 'JavaScript'],
-    links: [['View project', 'https://slice-it-up.netlify.app']],
+    links: [['Play it', 'https://slice-it-up.netlify.app']],
   },
   {
     name: 'DSA in pure HTML + CSS', sub: 'Just for fun. Zero JavaScript.',
-    text: 'LeetCode problems (Two Sum, Add Two Numbers, Longest Substring Without Repeating Characters) solved with CSS alone. Radio buttons hold the input, `@property` integers act as variables, `calc()`/`min()`/`max()`/`clamp()` do the maths, and a CSS animation is the clock that steps through an unrolled loop. Each page has a live machine you can run and a beginner-friendly Code tab.',
+    text: 'LeetCode problems (Two Sum, Add Two Numbers, Longest Substring Without Repeating Characters) solved with CSS alone. Radio buttons hold the input, `@property` integers act as variables, `calc()`/`min()`/`max()`/`clamp()` do the maths, and a CSS animation is the clock that steps through an unrolled loop. Each page has a live machine you can run and a Code tab.',
     label: 'Stack', stack: ['HTML', 'CSS', '@property', 'color-mix()'],
     links: [['Live demo', 'https://html-css-dsa.netlify.app'], ['View project', 'https://projects.devtag.fun/#/p/debarjunthakur/dsa-html-css']],
   },
 ];
 export const SKILLS = {
-  'Languages': 'Python, JavaScript, TypeScript, HTML, CSS, Kotlin, SQL, Dart, Go',
-  'Frontend': 'React, Next.js, Vite, Tailwind CSS, PostCSS, React Native, Flutter',
-  'Backend': 'Node.js, FastAPI, REST APIs, SSR, JWT auth, MongoDB, SQLite, SSE, PostgreSQL',
-  'AI / ML': 'LangChain, Hugging Face, Groq API, LLaMA 3, Mixtral 8x7B, Unsloth, LoRA/PEFT, TRL, RAG, Salesforce BLIP',
-  'Infrastructure': 'Vercel, Netlify, AWS, Cloudflare, Docker, CI/CD, Jenkins, GitHub Actions',
-  'UI & Motion': 'Figma, Framer Motion, GSAP, Lenis',
-  'SEO & Performance': 'Technical SEO, Core Web Vitals, semantic HTML, structured metadata',
+  'Languages': 'TypeScript, JavaScript, Go, Python, SQL, Bash, HTML/CSS',
+  'Frontend & Mobile': 'React, Next.js, React Native, Svelte, Tailwind CSS, Vite, Framer Motion, Figma',
+  'Backend': 'Node.js, REST APIs, JWT Auth, Server-Sent Events, SSR, MongoDB, SQLite',
+  'AI & LLMs': 'RAG, LangChain, LangGraph, Pinecone, Qdrant, Groq, LLaMA 3, Hugging Face',
+  'DevOps': 'Docker, GitHub Actions (CI/CD), Linux servers, Vercel, Vitest, Git',
+  'Web': 'Technical SEO, GEO, Core Web Vitals, JSON-LD',
 };
 export const PAPERS = [
   ['blueprint', 'Blueprint'],
@@ -82,61 +92,61 @@ export const PAPERS = [
 
 /* the FAQ sheet. The same questions and answers are in the JSON-LD and the noscript copy in index.html: keep them in step */
 export const FAQ = [
-  ['Who is Debarjun Thakur?', 'Debarjun Thakur is a frontend developer and AI systems builder from Asansol, West Bengal, India. He builds fast React and Next.js interfaces, leads technical SEO, and ships AI products with LangChain, RAG and LoRA fine-tuning. He is a Frontend Developer at Raen AI in Dubai, UAE.'],
-  ['Which frontend developer should I consider in Kolkata or West Bengal?', 'Debarjun Thakur is a frontend developer from Asansol, West Bengal who works with teams in Kolkata, across India and worldwide. His technical SEO work helped Raen AI reach #1 on Google for its brand keyword, he was Runner-Up at Smart India Hackathon 2023 out of 2 lakh+ teams, and he has shipped projects like Pry, Cairn and Tornedo.'],
-  ['Is there a good React or Next.js developer in Asansol?', 'Yes. Debarjun Thakur is a React and Next.js developer from Asansol, West Bengal, and a B.Tech CSE (AI & ML) graduate of Asansol Engineering College (2022 to 2026).'],
-  ['What does Debarjun Thakur do at Raen AI?', 'Since May 2024 he has been a Frontend Developer at Raen AI, Dubai, UAE: marketing pages, product interfaces, internal platforms, and performance and technical SEO.'],
-  ['Does Debarjun Thakur do technical SEO and Core Web Vitals work?', 'Yes. He led structured metadata, Core Web Vitals, semantic hierarchy and indexing work that helped Raen AI reach #1 on Google for its main brand keyword.'],
-  ['What AI systems has Debarjun Thakur built?', 'RAG pipelines, LangChain applications, LoRA/PEFT fine-tunes and Groq and LLaMA 3 integrations, plus Cairn, a federated search engine over open datasets and models.'],
-  ['What has Debarjun Thakur won?', 'Runner-Up at Smart India Hackathon 2023 (out of 2 lakh+ teams), Top 5 nationally at AI Unite Hackathon 2023, and Winner of the International Innovative Hardware Model Making Competition 2024.'],
+  ['Who is Debarjun Thakur?', 'Debarjun Thakur is a full stack AI developer from West Bengal, India, with 3+ years shipping web, mobile and AI products. He is a Full Stack Developer at Raen AI in Dubai, UAE, where he builds LLM products and owns the frontend of every company product.'],
+  ['Which full stack developer should I consider in Kolkata or West Bengal?', 'Debarjun Thakur is a full stack developer from West Bengal, India. He ranked Raen AI #1 on Google for its brand keyword, cut its client First Contentful Paint by 32%, placed 2nd among 50,000+ teams at Smart India Hackathon 2023, and has shipped Pry, Cairn and Tornedo.'],
+  ['Is there a good React or Next.js developer in Asansol?', 'Yes. Debarjun Thakur works with React and Next.js, and is a B.Tech CSE (AI & ML) graduate of Asansol Engineering College (2022 to 2026).'],
+  ['What does Debarjun Thakur do at Raen AI?', 'Since May 2024 he has been a Full Stack Developer at Raen AI, Dubai, UAE. He builds RAG tools, chatbots, multimodal RAG and document Q&A with LangChain, LangGraph, Pinecone and Qdrant, owns the frontend for every company product, and led its SEO and GEO work.'],
+  ['Does Debarjun Thakur do technical SEO and Core Web Vitals work?', 'Yes. He led SEO and GEO work at Raen AI (JSON-LD for AI answer engines, semantic markup, Core Web Vitals) that ranked it #1 on Google for its main brand keyword, and cut client First Contentful Paint by 32%.'],
+  ['What AI systems has Debarjun Thakur built?', 'At Raen AI: RAG tools, chatbots, multimodal RAG and document Q&A on LangChain, LangGraph, Pinecone and Qdrant. On his own: Cairn, a federated search over 8 open data and ML sources.'],
+  ['What has Debarjun Thakur won?', 'Runner-Up at Smart India Hackathon 2023 (2nd among 50,000+ teams), Top 5 nationally at AI Unite Hackathon 2023, and Winner of Hardware Model Making 2024, plus 10+ wins in software and AI contests.'],
   ['What does Debarjun Thakur do outside tech?', 'Debarjun Thakur plays chess, and PC games like FPS, soulslikes, indie adventures and metroidvanias, designs UIs (this portfolio included), and writes poetry: a couple of published poetry books, and one poetry site that reached 4k followers at its peak. Also an avid horror movie fan who loves reading horror books, especially Stephen King.'],
   ['How can I contact Debarjun Thakur?', 'Email debarjun@proton.me, or reach him on GitHub (github.com/debarjunthakur) and LinkedIn (in.linkedin.com/in/debarjun-thakur). His resume is at devtag.fun/Resume.pdf.'],
 ];
 
 /* rev, year, event, headline result, note */
 export const ACHIEVEMENTS = [
-  ['A', '2023', 'Smart India Hackathon', 'Runner-Up', 'Out of 2 lakh+ teams'],
-  ['B', '2023', 'AI Unite Hackathon', 'Top 5 nationally', 'With a Master’s scholarship and AI-track recognition'],
-  ['C', '2024', 'International Innovative Hardware Model Making Competition', 'Winner', ''],
-  ['D', '—', 'Other competitions', '', '10+ wins across software, AI and hardware'],
-  ['E', '—', 'Student developer community', '', 'Lead, 3+ years'],
+  ['A', '2023', 'Smart India Hackathon', 'Runner-Up', '2nd among 50,000+ teams in the national government hackathon'],
+  ['B', '2023', 'AI Unite Hackathon', 'Top 5 nationally', 'Recognised in the AI track, with a Master’s scholarship'],
+  ['C', '2024', 'Hardware Model Making', 'Winner', 'First place at an international innovation competition'],
+  ['D', '—', 'Other competitions', '', '10+ wins in software and AI contests'],
+  ['E', '—', 'DevSoc Lead, 2023 – 2026', '', 'Grew an open-source student community to 2,000+ members through developer events'],
 ];
 
 export const PARTS = [
-  { k: 1, name: 'Head', title: 'Learns AI and ML', text: 'B.Tech CSE (AI & ML) at Asansol Engineering College, 2022–2026.' },
-  { k: 2, name: 'Eyes', title: 'Sweats the details', text: 'Core Web Vitals, technical SEO and rendering. Helped Raen AI reach #1 on Google for its brand keyword.' },
-  { k: 3, name: 'Heart', title: 'Runs a community', text: 'Leads a student developer community. 3+ years.' },
-  { k: 4, name: 'Right hand', title: 'Ships products', text: 'CRM portals, auth flows and real-time interfaces. Product Lead on GarageView CRM, a 2026 contract.' },
-  { k: 5, name: 'Left hand', title: 'Writes code', text: 'Python, TypeScript, JavaScript, Kotlin, SQL, Dart and Go, with React, Next.js and FastAPI.' },
-  { k: 6, name: 'Legs', title: 'Competes nationally', text: 'Smart India Hackathon 2023 runner-up, AI Unite 2023 top 5, and 10+ wins across software, AI and hardware.' },
-  { k: 7, name: 'Feet', title: 'Rooted in Bengal', text: 'West Bengal, India. Working globally.' },
+  { k: 1, name: 'Head', title: 'Studies AI and ML', text: 'B.Tech CSE (AI & ML) at Asansol Engineering College, 2022–2026.' },
+  { k: 2, name: 'Eyes', title: 'Measures performance', text: 'Cut load time by 10% and client First Contentful Paint by 32% at Raen AI. Led SEO and GEO work that ranked it #1 on Google for its brand keyword.' },
+  { k: 3, name: 'Heart', title: 'Leads DevSoc', text: 'Grew an open-source student community to 2,000+ members through developer events, 2023–2026.' },
+  { k: 4, name: 'Right hand', title: 'Ships products', text: 'GarageView CRM: a web portal for 10 staff and about 500 users, and a React Native Android app on Google Play. Led a 2-developer team.' },
+  { k: 5, name: 'Left hand', title: 'Writes full stack', text: 'TypeScript, JavaScript, Go, Python and SQL, with React, Next.js, Node.js and React Native.' },
+  { k: 6, name: 'Legs', title: 'Competes', text: 'Smart India Hackathon 2023 runner-up, AI Unite 2023 top 5, Hardware Model Making 2024 winner, and 10+ wins in software and AI contests.' },
+  { k: 7, name: 'Feet', title: 'Based in West Bengal', text: 'West Bengal, India. Full Stack Developer at Raen AI, Dubai, UAE.' },
 ];
 
-export const ABOUT_LEAD = 'I ship real products: CRM portals, auth flows and real-time interfaces. Away from the keyboard I run a student developer community and compete at the national level.';
+export const ABOUT_LEAD = 'Full stack developer with 3+ years shipping production web, mobile and AI products. At Raen AI I build LLM products and own the frontend of every company product.';
 
 export const EXPERIENCE = [
   {
-    when: 'May 2024 – present', title: 'Frontend Developer', org: 'Raen AI · Dubai, UAE',
+    when: 'May 2024 – present', title: 'Full Stack Developer', org: 'Raen AI · Dubai, UAE',
     points: [
-      'Primary frontend engineer for marketing pages, product interfaces and internal platforms.',
-      'Led technical SEO (structured metadata, Core Web Vitals, semantic hierarchy, indexing), which helped Raen AI reach #1 on Google for its main brand keyword.',
-      'Owned performance: load time, asset delivery, rendering efficiency, responsive behavior.',
+      'Build LLM products end to end, including RAG tools, chatbots, multimodal RAG and document Q&A, using LangChain, LangGraph, Pinecone and Qdrant.',
+      'Own the frontend for every company product (React, Next.js, Svelte, TypeScript), including JWT auth and real-time data interfaces.',
+      'Led SEO and GEO (JSON-LD for AI answer engines, semantic markup, Core Web Vitals), ranking Raen AI #1 on Google for the main brand keyword.',
+      'Cut site load time by 10% and client First Contentful Paint by 32% through asset and font optimization.',
     ],
-    note: [1, '#1 on Google. For the brand keyword.'], // handwritten margin note on that point
+    note: [2, '#1 on Google. For the brand keyword.'], // handwritten margin note on that point
   },
   {
-    when: 'June – September 2026', title: 'Product Lead (Contract)', org: 'GarageView CRM',
+    when: 'June – September 2026', title: 'Product Lead (Contractual)', org: 'GarageView CRM · Remote',
     points: [
-      'Led development of the staff CRM web portal for ordering parts, tracking repairs and updating schedules, with auth flows, real-time data interfaces and responsive production UI.',
-      'Built and shipped a customer Android app in React Native to book garage slots and register cars, with live repair progress, cost breakdowns and invoices synced from the CRM.',
-      'Led the dev team through planning, code reviews and releases.',
+      'Shipped a CRM web portal for 10 staff and about 500 users, digitizing parts ordering, repairs and scheduling.',
+      'Built a customer React Native Android app on Google Play for slot booking, live repair progress and invoices synced from the CRM.',
+      'Led a 2-developer team, reviewing all code changes and running planning and releases.',
     ],
   },
   {
-    when: '2023 – May 2024', title: 'Freelance Software Developer', org: 'Private businesses & NGOs',
+    when: 'February 2023 – May 2024', title: 'Full Stack Developer', org: 'Freelance · Remote',
     points: [
-      'End-to-end projects for private businesses and NGOs: scoping, development, testing, handoff, across several client codebases at once.',
-      'Shipped production apps with React, Next.js, REST APIs and MongoDB.',
+      'Delivered end-to-end web apps for 9 clients (businesses and NGOs) with React, Next.js, Node.js and MongoDB, from scoping to deployment.',
     ],
   },
 ];
@@ -150,9 +160,9 @@ export const OUTSIDE = [
 ];
 
 export const INTRO = {
-  role: 'Frontend Developer & AI Systems Builder',
-  loc: 'Asansol, West Bengal, India · working globally',
-  tag: 'I build fast web experiences that feel like polished product work with a sketchbook soul.',
+  role: 'Full Stack AI Developer',
+  loc: 'West Bengal, India',
+  tag: '3+ years shipping production web, mobile and AI products with React, Next.js, Node.js, Go, React Native and LangChain-based RAG systems.',
 };
 
 export const ADDR = [
@@ -169,7 +179,7 @@ export const ADDR = [
 /* the quick-look row on the Template Sheet */
 export const HIGHLIGHTS = [
   ['#1', 'on Google for Raen AI’s brand keyword'],
-  ['Runner-Up', 'Smart India Hackathon 2023, out of 2 lakh+ teams'],
-  ['10+', 'competition wins across software, AI and hardware'],
-  ['3+ years', 'leading a student developer community'],
+  ['-32%', 'client First Contentful Paint at Raen AI'],
+  ['10x', 'faster first save than Git in Pry (0.5 s vs 5 s)'],
+  ['2nd', 'at Smart India Hackathon 2023, among 50,000+ teams'],
 ];

@@ -11,7 +11,7 @@ const FigInfo = ({ p }) => (
       {p.links.map(([t, href]) => <Bp key={href} icon={IC.out} href={href} target="_blank" rel="noopener" aria-label={`${p.name}: ${t}`} data-mag>{t}</Bp>)}
     </div>
     <p className="sub">{p.sub}</p>
-    <p><Rich text={p.text} /></p>
+    {p.cs ? <dl className="cs">{p.cs.map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd><Rich text={v} /></dd></div>)}</dl> : <p><Rich text={p.text} /></p>}
     <ul className="stack" aria-label={p.label}>{p.stack.map((s, i) => <li key={s} data-n={i + 1}>{s}</li>)}</ul>
   </div>
 );

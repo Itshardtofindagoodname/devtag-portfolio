@@ -83,7 +83,7 @@ export default function Hero() {
             </ul>
             <a className="subd"href={PRY_URL} target="_blank" rel="noopener" data-h data-mag>
               <span className="mono subd-k">$ dig projects.devtag.fun</span>
-              <span className="subd-t">Open codebases, deployed with my own thing. Start by exploring <span className="sk on">Pry</span> &rarr;</span>
+              <span className="subd-t">Source for every project, hosted on my own tool. Start with <span className="sk on">Pry</span> &rarr;</span>
             </a>
           </div>
 
@@ -96,8 +96,8 @@ export default function Hero() {
             <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Description</th></tr></thead>
             <tbody>
               <tr><td>B</td><td>2026</td><td>GarageView CRM, Product Lead</td></tr>
-              <tr className="now"><td>A</td><td>2024</td><td>Raen AI, Frontend Developer</td></tr>
-              <tr><td>0</td><td>2023</td><td>Freelance Software Developer</td></tr>
+              <tr className="now"><td>A</td><td>2024</td><td>Raen AI, Full Stack Developer</td></tr>
+              <tr><td>0</td><td>2023</td><td>Freelance, Full Stack Developer</td></tr>
             </tbody>
           </table>
         </div>

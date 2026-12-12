@@ -163,6 +163,10 @@ h2{font:700 clamp(46px,8vw,128px)/.88 var(--f-head);letter-spacing:-.045em;color
 .sub{margin-top:14px;font-weight:500;color:var(--ink)}
 .fig-info p:not(.sub){margin-top:12px;color:var(--dim);font-size:15px}
 .fig-info code{font:400 13px var(--f-mono);color:var(--ink);border-bottom:1px dotted var(--hair)}
+.cs{margin-top:14px;display:grid;gap:10px}
+.cs div{display:grid;grid-template-columns:62px 1fr;gap:12px}
+.cs dt{padding-top:3px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.cs dd{color:var(--dim);font-size:15px;line-height:1.5}
 .stack{margin-top:22px;display:flex;flex-wrap:wrap}
 .stack li{display:inline-flex;align-items:center;gap:8px;margin:0 20px 10px 0;font:400 13px var(--f-mono);color:var(--ink)}
 .stack li::before{content:attr(data-n);display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--or);border-radius:50%;color:var(--or);font-size:11px}

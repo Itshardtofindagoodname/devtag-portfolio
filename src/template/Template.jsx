@@ -115,7 +115,9 @@ export default function Template() {
                   {p.links.map(([t, href]) => <A key={href} className="tpl-btn small" href={href}>{t}</A>)}
                 </div>
                 <p><b>{p.sub}</b></p>
-                <p className="tpl-small"><Rich text={p.text} /></p>
+                {p.cs
+                  ? <dl className="tpl-cs">{p.cs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><Rich text={v} /></dd></div>)}</dl>
+                  : <p className="tpl-small"><Rich text={p.text} /></p>}
                 <ul className="tpl-tags" aria-label={p.label}>{p.stack.map(s => <li key={s}>{s}</li>)}</ul>
               </article>
             ))}
