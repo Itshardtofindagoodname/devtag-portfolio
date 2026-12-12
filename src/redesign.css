@@ -54,8 +54,6 @@ a.sk:hover::after,a.sk:focus-visible::after,button:hover .sk::after,button:focus
 @keyframes ndl{from{transform:rotate(-62deg)}to{transform:rotate(58deg)}}
 .art .dot-anim{offset-rotate:0deg;animation:dotm var(--t,3.2s) ease-in-out infinite}
 @keyframes dotm{from{offset-distance:0%}to{offset-distance:100%}}
-.art .cursor-anim{animation:curm 5s ease-in-out infinite}
-@keyframes curm{0%,6%{transform:translate(120px,210px)}28%,40%{transform:translate(70px,140px)}64%,74%{transform:translate(294px,200px)}100%{transform:translate(120px,210px)}}
 .art .typed text{font-size:12px}
 .art .typed{clip-path:inset(0 100% 0 0);animation:typ 7s steps(24,end) infinite;animation-delay:calc(var(--d,0)*.9s)}
 @keyframes typ{0%{clip-path:inset(0 100% 0 0)}14%,92%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}

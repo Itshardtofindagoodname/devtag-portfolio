@@ -5,7 +5,6 @@ import { ScrollTrigger } from './lib/fx.js';
 import Defs from './components/Defs.jsx';
 import Backdrop from './components/Backdrop.jsx';
 import Ruler from './components/Ruler.jsx';
-import Cursor from './components/Cursor.jsx';
 import Dock from './components/Dock.jsx';
 import Palette from './components/Palette.jsx';
 import Terminal from './components/Terminal.jsx';
@@ -35,7 +34,6 @@ export default function Finished() {
       <a className="skip" href="#main">Skip to content</a>
       <Backdrop />
       <Ruler />
-      <Cursor />
       <main id="main">
         <Hero />
         <About />

@@ -1,7 +1,5 @@
 /* ───────── new chrome: lamp, dock, palette, terminal, tape ───────── */
-.cur{z-index:300}
 main{padding-bottom:96px}
-.lamp{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(540px circle at var(--mx,62%) var(--my,28%),rgba(var(--rgb),.085),transparent 70%)}
 
 .dock{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:80;display:flex;width:max-content;align-items:flex-end;gap:6px;max-width:calc(100vw - 16px);
   padding:8px 10px;background:var(--chrome);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 44px rgba(3,10,40,.4)}
