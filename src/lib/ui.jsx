@@ -7,9 +7,8 @@ export const useUI = () => useContext(Ctx);
 
 const read = () => { try { return localStorage.getItem('paper'); } catch { return null; } };
 
-// shared state for the pieces that talk to each other: terminal, command palette, paper stock
+// shared state: the command palette and the paper stock
 export function UIProvider({ children }) {
-  const [terminal, setTerminal] = useState(false);
   const [palette, setPalette] = useState(false);
   const [paper, setPaperState] = useState(() => (PAPERS.some(p => p[0] === read()) ? read() : 'blueprint'));
 
@@ -35,8 +34,7 @@ export function UIProvider({ children }) {
   }, [paper, setPaper]);
 
   const value = useMemo(() => ({
-    terminal, setTerminal, palette, setPalette, paper, setPaper, cyclePaper,
-    toggleTerminal: () => setTerminal(v => !v),
-  }), [terminal, palette, paper, setPaper, cyclePaper]);
+    palette, setPalette, paper, setPaper, cyclePaper,
+  }), [palette, paper, setPaper, cyclePaper]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

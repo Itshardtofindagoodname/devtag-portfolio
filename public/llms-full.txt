@@ -35,7 +35,7 @@ Debarjun plays chess, and PC games like FPS, soulslikes, indie adventures and me
 - Web: Technical SEO, GEO, Core Web Vitals, JSON-LD
 
 ## Projects
-- Pry: a Git alternative in Go (content-addressed chunk store, 3-way merge, rebase, undoable operation log). First save of 946 files in 0.5 s against 5 s in Git. https://projects.devtag.fun/#/p/debarjunthakur/pry
+- Pry: a Git alternative in Go (content-addressed chunk store, 3-way merge, rebase, undoable operation log). First save of 1,060 files in 0.84 s against 6.33 s in Git (7.5x). https://projects.devtag.fun/#/p/debarjunthakur/pry
 - Cairn: federated search over 8 open data and ML sources, streamed over SSE, TF-IDF ranking, Reproducibility Score. https://cairn-search.vercel.app
 - Tornedo: a terminal client that searches 10+ sources concurrently, with a crash-safe SQLite download queue. 12 npm releases, nearly 3k uses. https://www.npmjs.com/package/tornedo
 - hpt: go to any folder by name from the terminal, and back into your coding agent. https://github.com/debarjunthakur/hpt

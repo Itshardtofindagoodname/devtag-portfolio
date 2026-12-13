@@ -1,13 +1,10 @@
 export const SHEETS = [
-  { id: 's00', n: '00', title: 'Title block' },
-  { id: 's01', n: '01', title: 'About' },
+  { id: 's00', n: '00', title: 'Home' },
+  { id: 's01', n: '01', title: 'Work' },
   { id: 's02', n: '02', title: 'Experience' },
-  { id: 's03', n: '03', title: 'Projects' },
-  { id: 's04', n: '04', title: 'Skills' },
-  { id: 's05', n: '05', title: 'Achievements' },
-  { id: 's06', n: '06', title: 'Outside tech' },
-  { id: 's07', n: '07', title: 'FAQ' },
-  { id: 's08', n: '08', title: 'Contact' },
+  { id: 's03', n: '03', title: 'Stack' },
+  { id: 's04', n: '04', title: 'About' },
+  { id: 's05', n: '05', title: 'Contact' },
 ];
 export const SITE = 'https://devtag.fun';
 export const PROJECTS_URL = 'https://projects.devtag.fun';
@@ -21,13 +18,17 @@ export const LINKS = [
   ['Peerlist', 'https://peerlist.io/debarjunthakur'],
   ['Hugging Face', 'https://huggingface.co/Itshardtofindagoodname'],
 ];
+/* measured 2026-12-13 on a Windows 11 laptop: pry 2.1.0 vs git 2.55.0, 1,060 files (26.7 MB, a fresh `npm ci`), 3 runs each, median.
+   Pry's 0.81 / 0.85 / 0.84 s against Git's 6.15 / 6.33 / 6.48 s. Tornedo: `vitest bench`, mean per run. */
+export const RACE = { files: '1,060', size: '26.7 MB', git: 6.33, pry: 0.84, env: 'Windows 11 laptop, Pry 2.1.0 vs Git 2.55.0, median of 3 runs' };
+
 export const PROJECTS = [
   {
     name: 'Pry', sub: 'A Git alternative, written in Go.',
     cs: [
       ['Built', 'A version control system with lanes instead of branches, an undoable operation log (oplog), autopush to a remote, and a `.pryabout` file that turns a repo into a hosted project page. Runs on a dedicated server with auth, teams and PRs.'],
       ['How', 'A content-addressed chunk store with content-defined chunking, zstd and SHA-256. 3-way merge and rebase.'],
-      ['Result', 'First save of 946 files: 0.5 s, against 5 s in Git (10x).'],
+      ['Result', 'First save of 1,060 files: 0.84 s, against 6.33 s in Git (7.5x). 25 Go tests pass.'],
     ],
     label: 'Stack', stack: ['Go', 'Docker', 'zstd', 'SHA-256', 'Content-defined chunking'],
     links: [['View project', 'https://projects.devtag.fun/#/p/debarjunthakur/pry']],
@@ -46,7 +47,7 @@ export const PROJECTS = [
     cs: [
       ['Built', 'Searches 10+ sources concurrently with timeouts, retries and fault isolation. Terminal UI in Ink and React, no account, no telemetry.'],
       ['How', 'A crash-safe SQLite download queue on a WebTorrent engine, with resume and seeding. Tested with Vitest.'],
-      ['Result', '12 npm releases and nearly 3k uses.'],
+      ['Result', '1,000 raw results normalized, de-duplicated and ranked in 10 ms. 12 npm releases and nearly 3k uses.'],
     ],
     label: 'Stack', stack: ['Node.js', 'TypeScript', 'Ink + React', 'SQLite', 'Vitest'],
     links: [['View project', 'https://www.npmjs.com/package/tornedo']],
@@ -180,6 +181,6 @@ export const ADDR = [
 export const HIGHLIGHTS = [
   ['#1', 'on Google for Raen AI’s brand keyword'],
   ['-32%', 'client First Contentful Paint at Raen AI'],
-  ['10x', 'faster first save than Git in Pry (0.5 s vs 5 s)'],
+  ['7.5x', 'faster first save than Git in Pry (0.84 s vs 6.33 s)'],
   ['2nd', 'at Smart India Hackathon 2023, among 50,000+ teams'],
 ];

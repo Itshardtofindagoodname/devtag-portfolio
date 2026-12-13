@@ -1,10 +1,10 @@
 # devtag.fun (Vite + React + Tailwind)
 
-- `src/sections/` hero (pencil-drawn sketch that becomes the finished page) and about (da Vinci-style study figure)
-- `src/sheets/` experience (survey map), projects, skills, achievements, contact (postcard with a switchboard)
-- `src/components/` dock nav, command palette (Ctrl K), terminal, cursor, ticker, Vara handwriting, sketch page, study figure, survey
-- `src/legacy.css` v1 styles, `src/ui.css` chrome, `src/redesign.css` hero/about/experience/contact + sketch underline
-- `scripts/geo.mjs` regenerates `src/lib/geo.js` (map coastlines) from world-atlas
+- `src/pf/` the default view: hero with the measured Pry vs Git race, work (three case studies), experience, stack, about, contact. Styles in `src/pf/pf.css` (every class is `pf-` prefixed), scroll motion in `src/pf/motion.js` (GSAP + ScrollTrigger, driven by `data-reveal`, `data-rule`, `data-bar`, `data-count`), case-study content in `src/pf/reports.js`
+- `src/template/` the simplified view (`?view=template`), `src/components/` dock nav, command palette (Ctrl K), view switcher
+- `src/lib/data.js` shared copy and the measured numbers (`RACE`); the FAQ is mirrored in `index.html`
+- `public/logo.svg`, `logo-light.svg`, `favicon.svg`: the dt mark (a ring, a stem and a crossbar; the orange point is the ring's centre). The icon PNGs and `og-image.png` are rendered from it
+- `src/legacy.css`, `ui.css`, `redesign.css`, `round4.css`, `round5.css`: older styles, still used by the simplified view and the dock; some rules are dead
 - The v1 static site lives in `../portfolio-old`
 
 ## SEO / GEO / AEO
