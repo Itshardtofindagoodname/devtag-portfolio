@@ -8,35 +8,27 @@ let lenis = null;
 export function scrollToId(id) {
   const t = $(id);
   if (!t) return;
-  if (lenis) lenis.scrollTo(t, { duration: 1.4, easing: x => 1 - Math.pow(1 - x, 4) });
+  if (lenis) lenis.scrollTo(t, { duration: 1.5, easing: x => 1 - Math.pow(1 - x, 4) });
   else t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
   history.replaceState(null, '', id);
 }
 
-/* Lenis smooth scroll feeding ScrollTrigger; also moves the paper grid a little and tells the dock which section is in view. Returns a cleanup. */
+/* Lenis smooth scroll feeding ScrollTrigger, in-page anchors, and the section in view for the nav. Returns a cleanup. */
 export function startScroll() {
-  const secs = $$('[data-pf]'), grid = $('.bgrid');
-  let tops = [], cur = -1;
-  const measure = () => { tops = secs.map(s => s.getBoundingClientRect().top + scrollY); };
-  const onScroll = y => {
-    if (grid && !RM) grid.style.transform = `translate3d(0,${(y * .05) % 64}px,0)`;
-    const a = y + innerHeight * .4;
-    let i = 0;
-    for (let k = 0; k < tops.length; k++) if (tops[k] <= a) i = k;
-    if (i !== cur) { cur = i; setActive(i); }
-  };
-
-  let tick = null, onNative = null;
+  let tick = null;
   if (!RM) {
-    lenis = new Lenis({ lerp: .09 });
-    lenis.on('scroll', e => { ScrollTrigger.update(); onScroll(e.scroll); });
+    lenis = new Lenis({ lerp: .1 });
+    lenis.on('scroll', ScrollTrigger.update);
     tick = t => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
-  } else { onNative = () => onScroll(scrollY); addEventListener('scroll', onNative, { passive: true }); }
+  }
 
-  const onRefresh = () => { measure(); onScroll(scrollY); };
-  ScrollTrigger.addEventListener('refresh', onRefresh);
+  // which section holds the reading line (40% down the screen)
+  const secs = $$('[data-sec]');
+  const marks = secs.map((s, i) => ScrollTrigger.create({
+    trigger: s, start: 'top 40%', end: 'bottom 40%', onToggle: self => self.isActive && setActive(i),
+  }));
 
   const onClick = e => {
     const a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -45,18 +37,18 @@ export function startScroll() {
     if (id.length > 1 && $(id)) { e.preventDefault(); scrollToId(id); }
   };
   document.addEventListener('click', onClick);
-
   const refresh = () => ScrollTrigger.refresh();
   document.fonts && document.fonts.ready.then(refresh);
   addEventListener('load', refresh);
-  measure(); onScroll(scrollY);
 
   return () => {
     document.removeEventListener('click', onClick);
-    ScrollTrigger.removeEventListener('refresh', onRefresh);
     removeEventListener('load', refresh);
-    if (onNative) removeEventListener('scroll', onNative);
+    marks.forEach(m => m.kill());
     if (tick) gsap.ticker.remove(tick);
     if (lenis) { lenis.destroy(); lenis = null; }
   };
 }
+
+/* the case-note sheet stops the page behind it */
+export const lockScroll = on => { if (lenis) (on ? lenis.stop() : lenis.start()); };

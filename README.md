@@ -1,10 +1,11 @@
 # devtag.fun (Vite + React + Tailwind)
 
-- `src/pf/` the default view: hero with the measured Pry vs Git race, work (three case studies), experience, stack, about, contact. Styles in `src/pf/pf.css` (every class is `pf-` prefixed), scroll motion in `src/pf/motion.js` (GSAP + ScrollTrigger, driven by `data-reveal`, `data-rule`, `data-bar`, `data-count`), case-study content in `src/pf/reports.js`
-- `src/template/` the simplified view (`?view=template`), `src/components/` dock nav, command palette (Ctrl K), view switcher
-- `src/lib/data.js` shared copy and the measured numbers (`RACE`); the FAQ is mirrored in `index.html`
-- `public/logo.svg`, `logo-light.svg`, `favicon.svg`: the dt mark (a ring, a stem and a crossbar; the orange point is the ring's centre). The icon PNGs and `og-image.png` are rendered from it
-- `src/legacy.css`, `ui.css`, `redesign.css`, `round4.css`, `round5.css`: older styles, still used by the simplified view and the dock; some rules are dead
+- `src/site/` the default view, a print-shop identity: the dt mark as a halftone canvas (`Halftone.jsx`), the name in two plates (`Hero.jsx`), a pinned stack of three proofs with real captures printed in two inks (`Work.jsx`), then experience (tabbed), stack, recognition, about, contact (`Rest.jsx`). Case-study content and measurements are in `reports.js`; styles in `site.css`
+- `src/base.css` the four inks, the type, a reset, shared by both views; `src/template/` the plain view (`?view=template`)
+- `src/lib/data.js` shared copy and the measured numbers; the FAQ is mirrored in `index.html`
+- `public/media/` the captures: Pry's home page, Tornedo's terminal (cropped), a 17-second AniTerm loop. Check any new capture for names, handles and titles before adding it
+- `public/logo.svg`, `logo-light.svg`, `favicon.svg`: the dt mark (a ring, a stem and a crossbar; the orange point is the ring's centre)
+- `PRODUCT.md`, `DESIGN.md`: the brief and the design system the build follows
 - The v1 static site lives in `../portfolio-old`
 
 ## SEO / GEO / AEO

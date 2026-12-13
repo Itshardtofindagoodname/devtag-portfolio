@@ -34,15 +34,6 @@ export const PROJECTS = [
     links: [['View project', 'https://projects.devtag.fun/#/p/debarjunthakur/pry']],
   },
   {
-    name: 'Cairn', sub: 'Federated search over open data and ML sources.',
-    cs: [
-      ['Built', 'One query goes to 8 sources in parallel: Hugging Face, arXiv, GitHub, Zenodo, Semantic Scholar, data.gov, OpenML and Kaggle.'],
-      ['How', 'Results stream over SSE, with LRU and SQLite caching. Ranking is a hand-written TF-IDF model. Each result gets a 0–100 Reproducibility Score, and Groq powers the LLM features.'],
-    ],
-    label: 'Stack', stack: ['Next.js', 'TypeScript', 'SQLite', 'SSE', 'Groq'],
-    links: [['View project', 'https://cairn-search.vercel.app']],
-  },
-  {
     name: 'Tornedo', sub: 'A terminal client for searching and downloading torrents.',
     cs: [
       ['Built', 'Searches 10+ sources concurrently with timeouts, retries and fault isolation. Terminal UI in Ink and React, no account, no telemetry.'],
@@ -53,16 +44,26 @@ export const PROJECTS = [
     links: [['View project', 'https://www.npmjs.com/package/tornedo']],
   },
   {
+    name: 'AniTerm', sub: 'Animations, themes and wallpapers for PowerShell.',
+    cs: [
+      ['Built', 'Effects for typing, deleting, tab completion and history, drawn in Windows Terminal by a pixel shader. 24 animation styles, 50 colour themes, and wallpapers as they are or redrawn as ASCII art.'],
+      ['How', 'Settings are backed up before every change, and `aniterm uninstall` puts everything back. A broken config turns animations off, so a typo never breaks the prompt.'],
+      ['Result', 'One 5.4 MB binary. All Go tests pass.'],
+    ],
+    label: 'Parts', stack: ['PowerShell hook', 'Pixel shader', '50 themes', 'ASCII wallpaper', 'Go CLI'],
+    links: [['GitHub', 'https://github.com/debarjunthakur/aniterm'], ['Docs', 'https://aniterm.devtag.fun']],
+  },
+  {
+    name: 'Cairn', sub: 'Federated search over open data and ML sources.',
+    text: 'One query goes to 8 sources in parallel: Hugging Face, arXiv, GitHub, Zenodo, Semantic Scholar, data.gov, OpenML and Kaggle. Results stream over SSE, with LRU and SQLite caching. Ranking is a hand-written TF-IDF model, each result gets a 0–100 Reproducibility Score, and Groq powers the LLM features.',
+    label: 'Stack', stack: ['Next.js', 'TypeScript', 'SQLite', 'SSE', 'Groq'],
+    links: [['View project', 'https://cairn-search.vercel.app']],
+  },
+  {
     name: 'hpt', sub: 'Go to any folder by name, and back into your coding agent.',
     text: 'Type a project’s name from anywhere and you are in it, in your editor or in a coding agent. `hpt resume api web infra` brings three sessions back, a tab each. A Go helper keeps the folder index current through a background watcher. Windows, macOS and Linux; no telemetry.',
     label: 'Parts', stack: ['Shell function', 'Folder index', 'Watcher', 'Resume', 'Tabs'],
     links: [['GitHub', 'https://github.com/debarjunthakur/hpt']],
-  },
-  {
-    name: 'AniTerm', sub: 'Animations, themes and wallpapers for PowerShell.',
-    text: 'Effects for typing, deleting, tab completion and history, drawn in Windows Terminal by a pixel shader. 50 themes, and wallpapers as they are or redrawn as ASCII art. `aniterm uninstall` puts everything back.',
-    label: 'Parts', stack: ['PowerShell hook', 'Pixel shader', '50 themes', 'ASCII wallpaper', 'Go CLI'],
-    links: [['GitHub', 'https://github.com/debarjunthakur/aniterm'], ['Docs', 'https://aniterm.devtag.fun']],
   },
   {
     name: 'Slash', sub: 'A browser arcade game.',
@@ -164,6 +165,7 @@ export const INTRO = {
   role: 'Full Stack AI Developer',
   loc: 'West Bengal, India',
   tag: '3+ years shipping production web, mobile and AI products with React, Next.js, Node.js, Go, React Native and LangChain-based RAG systems.',
+  line: 'I build web, mobile and AI products, then measure them.',
 };
 
 export const ADDR = [
@@ -180,7 +182,7 @@ export const ADDR = [
 /* the quick-look row on the Template Sheet */
 export const HIGHLIGHTS = [
   ['#1', 'on Google for Raen AI’s brand keyword'],
-  ['-32%', 'client First Contentful Paint at Raen AI'],
+  ['−32%', 'client First Contentful Paint at Raen AI'],
   ['7.5x', 'faster first save than Git in Pry (0.84 s vs 6.33 s)'],
   ['2nd', 'at Smart India Hackathon 2023, among 50,000+ teams'],
 ];

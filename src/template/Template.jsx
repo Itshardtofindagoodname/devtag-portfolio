@@ -29,7 +29,7 @@ const word = (w, at) => (
 );
 
 /* The quick read for recruiters: one framed sheet of boxes and rules, text only. */
-export default function Template() {
+export default function Template({ go }) {
   const [cur, setCur] = useState('hello');
   const nav = useRef(null);
 
@@ -60,7 +60,7 @@ export default function Template() {
   return (
     <div className="tpl">
       <a className="tpl-skip" href="#t-main">Skip to content</a>
-      <p className="tpl-note">Same portfolio, just stripped of all the animations for a quick look</p>
+      <p className="tpl-note">Same portfolio, just stripped of all the animations for a quick look<button type="button" className="tpl-switch" onClick={go}>Illustrated version</button></p>
       <nav className="tpl-nav" aria-label="Sections">
         <a className="tpl-mark" href="#t-main">Debarjun</a>
         <ul ref={nav}>
