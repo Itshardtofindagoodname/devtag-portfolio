@@ -1,11 +1,10 @@
 # devtag.fun (Vite + React + Tailwind)
 
-- `src/site/` the default view, a print-shop identity: the dt mark as a halftone canvas (`Halftone.jsx`), the name in two plates (`Hero.jsx`), a pinned stack of three proofs with real captures printed in two inks (`Work.jsx`), then experience (tabbed), stack, recognition, about, contact (`Rest.jsx`). Case-study content and measurements are in `reports.js`; styles in `site.css`
-- `src/base.css` the four inks, the type, a reset, shared by both views; `src/template/` the plain view (`?view=template`)
-- `src/lib/data.js` shared copy and the measured numbers; the FAQ is mirrored in `index.html`
-- `public/media/` the captures: Pry's home page, Tornedo's terminal (cropped), a 17-second AniTerm loop. Check any new capture for names, handles and titles before adding it
-- `public/logo.svg`, `logo-light.svg`, `favicon.svg`: the dt mark (a ring, a stem and a crossbar; the orange point is the ring's centre)
-- `PRODUCT.md`, `DESIGN.md`: the brief and the design system the build follows
+- `src/sections/` hero (pencil-drawn sketch that becomes the finished page) and about (da Vinci-style study figure)
+- `src/sheets/` experience (survey map), projects, skills, achievements, contact (postcard with a switchboard)
+- `src/components/` dock nav, command palette (Ctrl K), terminal, cursor, ticker, Vara handwriting, sketch page, study figure, survey
+- `src/legacy.css` v1 styles, `src/ui.css` chrome, `src/redesign.css` hero/about/experience/contact + sketch underline
+- `scripts/geo.mjs` regenerates `src/lib/geo.js` (map coastlines) from world-atlas
 - The v1 static site lives in `../portfolio-old`
 
 ## SEO / GEO / AEO

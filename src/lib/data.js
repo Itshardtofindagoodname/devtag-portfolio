@@ -1,10 +1,13 @@
 export const SHEETS = [
-  { id: 's00', n: '00', title: 'Home' },
-  { id: 's01', n: '01', title: 'Work' },
+  { id: 's00', n: '00', title: 'Title block' },
+  { id: 's01', n: '01', title: 'About' },
   { id: 's02', n: '02', title: 'Experience' },
-  { id: 's03', n: '03', title: 'Stack' },
-  { id: 's04', n: '04', title: 'About' },
-  { id: 's05', n: '05', title: 'Contact' },
+  { id: 's03', n: '03', title: 'Projects' },
+  { id: 's04', n: '04', title: 'Skills' },
+  { id: 's05', n: '05', title: 'Achievements' },
+  { id: 's06', n: '06', title: 'Outside tech' },
+  { id: 's07', n: '07', title: 'FAQ' },
+  { id: 's08', n: '08', title: 'Contact' },
 ];
 export const SITE = 'https://devtag.fun';
 export const PROJECTS_URL = 'https://projects.devtag.fun';
@@ -18,52 +21,47 @@ export const LINKS = [
   ['Peerlist', 'https://peerlist.io/debarjunthakur'],
   ['Hugging Face', 'https://huggingface.co/Itshardtofindagoodname'],
 ];
-/* measured 2026-12-13 on a Windows 11 laptop: pry 2.1.0 vs git 2.55.0, 1,060 files (26.7 MB, a fresh `npm ci`), 3 runs each, median.
-   Pry's 0.81 / 0.85 / 0.84 s against Git's 6.15 / 6.33 / 6.48 s. Tornedo: `vitest bench`, mean per run. */
-export const RACE = { files: '1,060', size: '26.7 MB', git: 6.33, pry: 0.84, env: 'Windows 11 laptop, Pry 2.1.0 vs Git 2.55.0, median of 3 runs' };
-
 export const PROJECTS = [
   {
     name: 'Pry', sub: 'A Git alternative, written in Go.',
     cs: [
       ['Built', 'A version control system with lanes instead of branches, an undoable operation log (oplog), autopush to a remote, and a `.pryabout` file that turns a repo into a hosted project page. Runs on a dedicated server with auth, teams and PRs.'],
       ['How', 'A content-addressed chunk store with content-defined chunking, zstd and SHA-256. 3-way merge and rebase.'],
-      ['Result', 'First save of 1,060 files: 0.84 s, against 6.33 s in Git (7.5x). 25 Go tests pass.'],
+      ['Result', 'First save of 946 files: 0.5 s, against 5 s in Git (10x).'],
     ],
     label: 'Stack', stack: ['Go', 'Docker', 'zstd', 'SHA-256', 'Content-defined chunking'],
     links: [['View project', 'https://projects.devtag.fun/#/p/debarjunthakur/pry']],
+  },
+  {
+    name: 'Cairn', sub: 'Federated search over open data and ML sources.',
+    cs: [
+      ['Built', 'One query goes to 8 sources in parallel: Hugging Face, arXiv, GitHub, Zenodo, Semantic Scholar, data.gov, OpenML and Kaggle.'],
+      ['How', 'Results stream over SSE, with LRU and SQLite caching. Ranking is a hand-written TF-IDF model. Each result gets a 0–100 Reproducibility Score, and Groq powers the LLM features.'],
+    ],
+    label: 'Stack', stack: ['Next.js', 'TypeScript', 'SQLite', 'SSE', 'Groq'],
+    links: [['View project', 'https://cairn-search.vercel.app']],
   },
   {
     name: 'Tornedo', sub: 'A terminal client for searching and downloading torrents.',
     cs: [
       ['Built', 'Searches 10+ sources concurrently with timeouts, retries and fault isolation. Terminal UI in Ink and React, no account, no telemetry.'],
       ['How', 'A crash-safe SQLite download queue on a WebTorrent engine, with resume and seeding. Tested with Vitest.'],
-      ['Result', '1,000 raw results normalized, de-duplicated and ranked in 10 ms. 12 npm releases and nearly 3k uses.'],
+      ['Result', '12 npm releases and nearly 3k uses.'],
     ],
     label: 'Stack', stack: ['Node.js', 'TypeScript', 'Ink + React', 'SQLite', 'Vitest'],
     links: [['View project', 'https://www.npmjs.com/package/tornedo']],
-  },
-  {
-    name: 'AniTerm', sub: 'Animations, themes and wallpapers for PowerShell.',
-    cs: [
-      ['Built', 'Effects for typing, deleting, tab completion and history, drawn in Windows Terminal by a pixel shader. 24 animation styles, 50 colour themes, and wallpapers as they are or redrawn as ASCII art.'],
-      ['How', 'Settings are backed up before every change, and `aniterm uninstall` puts everything back. A broken config turns animations off, so a typo never breaks the prompt.'],
-      ['Result', 'One 5.4 MB binary. All Go tests pass.'],
-    ],
-    label: 'Parts', stack: ['PowerShell hook', 'Pixel shader', '50 themes', 'ASCII wallpaper', 'Go CLI'],
-    links: [['GitHub', 'https://github.com/debarjunthakur/aniterm'], ['Docs', 'https://aniterm.devtag.fun']],
-  },
-  {
-    name: 'Cairn', sub: 'Federated search over open data and ML sources.',
-    text: 'One query goes to 8 sources in parallel: Hugging Face, arXiv, GitHub, Zenodo, Semantic Scholar, data.gov, OpenML and Kaggle. Results stream over SSE, with LRU and SQLite caching. Ranking is a hand-written TF-IDF model, each result gets a 0–100 Reproducibility Score, and Groq powers the LLM features.',
-    label: 'Stack', stack: ['Next.js', 'TypeScript', 'SQLite', 'SSE', 'Groq'],
-    links: [['View project', 'https://cairn-search.vercel.app']],
   },
   {
     name: 'hpt', sub: 'Go to any folder by name, and back into your coding agent.',
     text: 'Type a project’s name from anywhere and you are in it, in your editor or in a coding agent. `hpt resume api web infra` brings three sessions back, a tab each. A Go helper keeps the folder index current through a background watcher. Windows, macOS and Linux; no telemetry.',
     label: 'Parts', stack: ['Shell function', 'Folder index', 'Watcher', 'Resume', 'Tabs'],
     links: [['GitHub', 'https://github.com/debarjunthakur/hpt']],
+  },
+  {
+    name: 'AniTerm', sub: 'Animations, themes and wallpapers for PowerShell.',
+    text: 'Effects for typing, deleting, tab completion and history, drawn in Windows Terminal by a pixel shader. 50 themes, and wallpapers as they are or redrawn as ASCII art. `aniterm uninstall` puts everything back.',
+    label: 'Parts', stack: ['PowerShell hook', 'Pixel shader', '50 themes', 'ASCII wallpaper', 'Go CLI'],
+    links: [['GitHub', 'https://github.com/debarjunthakur/aniterm'], ['Docs', 'https://aniterm.devtag.fun']],
   },
   {
     name: 'Slash', sub: 'A browser arcade game.',
@@ -165,7 +163,6 @@ export const INTRO = {
   role: 'Full Stack AI Developer',
   loc: 'West Bengal, India',
   tag: '3+ years shipping production web, mobile and AI products with React, Next.js, Node.js, Go, React Native and LangChain-based RAG systems.',
-  line: 'I build web, mobile and AI products, then measure them.',
 };
 
 export const ADDR = [
@@ -182,7 +179,7 @@ export const ADDR = [
 /* the quick-look row on the Template Sheet */
 export const HIGHLIGHTS = [
   ['#1', 'on Google for Raen AI’s brand keyword'],
-  ['−32%', 'client First Contentful Paint at Raen AI'],
-  ['7.5x', 'faster first save than Git in Pry (0.84 s vs 6.33 s)'],
+  ['-32%', 'client First Contentful Paint at Raen AI'],
+  ['10x', 'faster first save than Git in Pry (0.5 s vs 5 s)'],
   ['2nd', 'at Smart India Hackathon 2023, among 50,000+ teams'],
 ];

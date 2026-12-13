@@ -1,0 +1,43 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss";
+@import "./legacy.css" layer(components);
+@import "./ui.css" layer(components);
+@import "./redesign.css" layer(components);
+@import "./round4.css" layer(components);
+@import "./round5.css" layer(components);
+
+@theme inline {
+  --font-head: var(--f-head);
+  --font-body: var(--f-body);
+  --font-mono: var(--f-mono);
+  --font-hand: var(--f-hand);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-dim: var(--dim);
+  --color-hair: var(--hair);
+  --color-faint: var(--faint);
+  --color-or: var(--or);
+  --color-on-or: var(--on-or);
+  --color-paper: var(--bg);
+  --color-chrome: var(--chrome);
+}
+
+/* the top bar is gone, the ruler now runs the full height */
+:root { --nav: 0px; }
+
+/* ── paper stocks, switchable from the command palette ── */
+html[data-paper="cyanotype"] {
+  --bg:#0e4a5a; --bg-hi:#15637a; --bg-lo:#0a3542; --solid:#0f4d5d; --chrome:rgba(10,53,66,.94);
+  --or:#ffd166; --or-hi:#ffe49a; --on-or:#06303b;
+}
+html[data-paper="whiteprint"] {
+  --bg:#eef2fa; --bg-hi:#f9fbff; --bg-lo:#dce4f3; --solid:#eef2fa; --chrome:rgba(238,242,250,.95);
+  --rgb:28,58,150;
+  --ink:#10205c; --line:#1c3a96; --dim:rgba(16,32,92,.8); --hair:rgba(28,58,150,.4); --faint:rgba(28,58,150,.2);
+  --or:#e4570c; --or-hi:#ff7a33; --on-or:#ffffff;
+}
+html[data-paper="whiteprint"] .grain { opacity: .05; mix-blend-mode: multiply; }
+/* paper changes are a View Transition (paperSwap.js): the new paper is a circle growing over the old */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
