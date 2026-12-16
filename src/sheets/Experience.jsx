@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef } from 'react';
 import { Sheet, Wrap } from '../components/Sheet.jsx';
-import TimeCard from '../components/TimeCard.jsx';
+import CareerGraph from '../components/CareerGraph.jsx';
 import { EXPERIENCE, SKILLS } from '../lib/data.js';
 import { gsap, $$, onView } from '../lib/fx.js';
 import { RM } from '../lib/env.js';
@@ -47,7 +47,7 @@ function Experience() {
               </article>
             ))}
           </div>
-          <TimeCard />
+          <CareerGraph />
         </div>
       </Wrap>
     </Sheet>

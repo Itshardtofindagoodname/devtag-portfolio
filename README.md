@@ -1,9 +1,9 @@
 # devtag.fun (Vite + React + Tailwind)
 
 - `src/sections/` hero (pencil-drawn sketch that becomes the finished page) and about (Saturn in dots, seven facts as rocks in its ring)
-- `src/sheets/` experience (punched time card), projects (test bench: live prototypes in `src/protos/`, architecture overlay in `Arch.jsx`), skills (monitor with autosuggest over a keyboard), achievements (postage stamps and a postcard), contact (postcard with a switchboard)
-- `src/components/` dock nav, command palette (Ctrl K), ticker, Vara handwriting, sketch page, Saturn, time card
-- `src/legacy.css` v1 styles, `src/ui.css` chrome, `src/redesign.css` hero/about/experience/contact + sketch underline, `src/v3.css` dots, loading plates, jumps, bench, desk, Saturn, time card, stamps
+- `src/sheets/` experience (career as a git log --graph), projects (test bench: live prototypes in `src/protos/`, architecture overlay in `Arch.jsx`), skills (keyboard), achievements (honour plates), contact (postcard with a switchboard)
+- `src/components/` dock nav, command palette (Ctrl K), ticker, Vara handwriting, sketch page, Saturn, career graph
+- `src/legacy.css` v1 styles, `src/ui.css` chrome, `src/redesign.css` hero/about/experience/contact + sketch underline, `src/v3.css` dots, loading plates, jumps, bench, desk, Saturn, career graph, honour plates
 - The v1 static site lives in `../portfolio-old`
 
 ## SEO / GEO / AEO

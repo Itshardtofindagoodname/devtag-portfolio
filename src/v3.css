@@ -306,69 +306,70 @@ span.kx{cursor:default}
   .saturn{aspect-ratio:1.05}
 }
 
-/* ───────── sheet 02 · the time card ───────── */
-.tcard{--lab:96px;position:sticky;top:11vh;margin:0;padding:18px 18px 14px;background:#fff;border:1px solid var(--line);
-  clip-path:polygon(22px 0,100% 0,100% 100%,0 100%,0 22px);box-shadow:6px 6px 0 rgba(var(--rgb),.1)}
-.tcard::before{content:"";position:absolute;left:0;top:0;width:31px;height:1px;background:var(--line);transform-origin:0 0;transform:translate(0,22px) rotate(-45deg)}
-.tc-head{display:flex;justify-content:space-between;gap:10px;padding:0 0 10px 14px;border-bottom:1px dashed var(--hair);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
-.tc-head b{color:var(--or);font-weight:500}
-.tc-years{display:grid;grid-template-columns:repeat(var(--yn,4),1fr);margin:12px 0 6px var(--lab);font-size:10px;color:var(--dim)}
-.tc-years span{padding-left:4px;border-left:1px solid var(--hair)}
-.tc-body{position:relative;display:grid;gap:12px}
-.tc-row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);grid-template-rows:auto auto;align-items:center}
-.tc-name{font-size:12px;color:var(--ink)}
-.tc-n{grid-row:2;font-size:10px;color:var(--dim)}
-.tc-slots{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(48,1fr);gap:2px}
-.tc-slots i{height:26px;border-radius:1px;background:rgba(var(--rgb),.07)}
-.tc-slots i:nth-child(12n+1){box-shadow:-1px 0 0 var(--hair)}
-.tc-slots i.f{background:none;outline:1px dashed rgba(var(--rgb),.12);outline-offset:-1px}
-.tc-slots i.p{background:var(--line);transform:scaleY(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1) var(--d)}
-.tcard.in .tc-slots i.p{transform:none}
-.tc-slots i.live{background:var(--or);animation:tcLive 1.6s ease-in-out infinite}
-@keyframes tcLive{50%{opacity:.35}}
-.tc-hit{position:absolute;top:-4px;bottom:-4px;left:var(--lab);right:0;cursor:crosshair;touch-action:pan-y;outline-offset:3px}
-.tc-cur{position:absolute;top:0;bottom:0;left:calc(var(--c) / var(--n) * 100%);width:calc(100% / var(--n));min-width:3px;
-  border-inline:1.5px solid var(--or);pointer-events:none;transition:left .12s}
-.tc-read{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:10px;border-top:1px dashed var(--hair);font-size:12px;color:var(--dim)}
-.tc-read b{color:var(--or);font-weight:500}
-.tc-read span{color:var(--ink)}
-@media (max-width:899px){.tcard{--lab:82px;position:static;margin-top:24px;padding:14px 12px 12px}.tc-slots{gap:1px}.tc-slots i{height:22px}.tc-name{font-size:11px}}
-@media (prefers-reduced-motion:reduce){.tc-slots i.p{transform:none;transition:none}.tc-slots i.live{animation:none}}
+/* ───────── sheet 02 · the career as git log --graph ───────── */
+.cg{position:sticky;top:11vh;margin:0;padding:18px 18px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:6px 6px 0 rgba(var(--rgb),.1)}
+.cg-cmd{margin:0 0 10px;padding-bottom:10px;border-bottom:1px dashed var(--hair);font-size:12px;color:var(--ink)}
+.cg-cmd span{color:var(--or)}
+.cg-log{position:relative;padding-left:64px}
+.cg-g{position:absolute;left:0;top:0;overflow:visible}
+.cg-g path{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linecap:round;opacity:.3;transition:opacity .3s,stroke-width .3s}
+.cg-g path.side{stroke:var(--or)}
+.cg-g path.on{opacity:1;stroke-width:3}
+.cg-g circle{fill:#fff;stroke:var(--line);stroke-width:2.5;opacity:.45;transition:opacity .3s,fill .3s}
+.cg-g circle.side{stroke:var(--or)}
+.cg-g circle.on{opacity:1}
+.cg-g circle.on.side{fill:var(--or)}
+.cg-g circle.on:not(.side){fill:var(--line)}
+.cg-g circle.head{fill:var(--or);stroke:var(--or);opacity:1}
+.cg-log ol{margin:0;padding:0;list-style:none}
+.cg-log li{display:flex;align-items:center;justify-content:space-between;gap:12px;height:var(--h);border-bottom:1px dotted rgba(var(--rgb),.14);
+  font-size:13.5px;line-height:1.3;color:var(--dim);opacity:.6;transition:opacity .3s,color .3s}
+.cg-log li:last-child{border-bottom:0}
+.cg-log li.on{opacity:1;color:var(--ink)}
+.cg-msg{min-width:0}
+.cg-log time{flex:none;font-size:11px;color:var(--dim)}
+.cg-log li.on time{color:var(--or)}
+.cg-tag{display:inline-block;margin-right:7px;padding:1px 7px;border:1px solid var(--line);border-radius:99px;font-size:10px;font-weight:500;color:var(--line);vertical-align:1px}
+.cg-tag.side{border-color:var(--or);color:var(--or)}
+.cg-tag.head{border-color:var(--or);background:var(--or);color:#fff}
+@media (max-width:899px){.cg{position:static;margin-top:28px;padding:14px 12px 8px}.cg-log li{font-size:12.5px}}
 
-/* ───────── sheet 05 · achievements on a split-flap board ───────── */
-.flapb{--t:clamp(15px,1.75vw,27px);--g:2px;width:fit-content;max-width:100%;margin:clamp(8px,2vw,24px) auto 0;padding:clamp(14px,1.8vw,24px);
-  border:1px solid var(--line);border-radius:14px;background:linear-gradient(var(--bg-hi),var(--bg-lo));box-shadow:0 26px 40px -20px rgba(16,32,92,.35),inset 0 2px 0 #fff}
-.fb-top{display:flex;justify-content:space-between;margin:0 0 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.fb-top span:first-child{color:var(--or)}
-.fb-head,.fb-rows button{display:grid;grid-template-columns:calc(4 * (var(--t) + var(--g))) calc(24 * (var(--t) + var(--g))) calc(5 * (var(--t) + var(--g)));column-gap:calc(var(--t) * .7)}
-.fb-head{padding:0 8px 6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.fb-rows{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.fb-rows button{width:100%;padding:6px 8px;border:1px solid transparent;border-radius:8px;cursor:pointer;transition:background-color .2s,border-color .2s}
-.fb-rows li.on button{border-color:var(--or);background:rgba(255,255,255,.7)}
-@media (hover:hover){.fb-rows button:hover{background:rgba(255,255,255,.6)}}
-.fb-rows button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-.fb-cell{display:flex;gap:var(--g)}
-.fb-cell i{position:relative;display:grid;place-items:center;width:var(--t);height:calc(var(--t) * 1.38);overflow:hidden;border-radius:3px;
-  background:linear-gradient(var(--line) 50%,var(--ink) 50%);box-shadow:0 1px 0 rgba(16,32,92,.35);font:600 calc(var(--t) * .62)/1 var(--f-mono);font-style:normal;color:#fff}
-.fb-cell i::after{content:"";position:absolute;inset:50% 0 auto;height:1px;background:rgba(0,0,0,.45)}
-.fb-cell i span{animation:flap .09s ease-out}
-.fb-cell.c2 i.set{color:var(--or-hi)}
-.fb-cell.c0 i.set{color:rgba(255,255,255,.75)}
-@keyframes flap{from{transform:scaleY(.15);opacity:.4}}
-.fb-note{margin:8px 8px 4px;padding:10px 14px;border-left:2px solid var(--or);font:600 clamp(20px,1.7vw,24px)/1.3 var(--f-hand);color:var(--line);animation:cardIn .35s cubic-bezier(.2,.9,.3,1) both}
-.fb-note b{color:var(--or);font-weight:600}
-@keyframes cardIn{from{opacity:0;transform:translateY(-6px)}}
+/* ───────── sheet 05 · achievements as honour plates ───────── */
+.honors{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,1.6vw,22px);margin-top:clamp(8px,2vw,24px)}
+.hon-rest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit}
+.hon{position:relative;display:flex;flex-direction:column;padding:clamp(18px,2vw,28px);border:1px solid var(--line);background:#fff;
+  opacity:0;translate:0 18px;transition:opacity .6s,translate .6s cubic-bezier(.2,.8,.2,1),box-shadow .25s;transition-delay:calc(var(--i) * 90ms)}
+.honors.in .hon{opacity:1;translate:0 0}
+@media (hover:hover){.hon:hover{box-shadow:6px 6px 0 rgba(var(--rgb),.12)}}
+.hon-k{display:flex;justify-content:space-between;margin:0;font-size:11px;letter-spacing:.1em;color:var(--dim)}
+.hon-k span:first-child{color:var(--or)}
+.hon-fig{display:block;margin:10px 0 6px;font:800 clamp(52px,5.4vw,84px)/.95 var(--f-head);letter-spacing:-.045em;color:transparent;-webkit-text-stroke:1.5px var(--line);
+  background:linear-gradient(var(--line),var(--line)) no-repeat 0 100%/100% 0;-webkit-background-clip:text;background-clip:text;
+  transition:background-size .9s cubic-bezier(.6,0,.2,1);transition-delay:calc(.35s + var(--i) * 140ms)}
+.honors.in .hon-fig{background-size:100% 100%}
+.hon.big .hon-fig{font-size:clamp(84px,9vw,148px);-webkit-text-stroke-color:var(--or);background-image:linear-gradient(var(--or),var(--or))}
+.hon h3{margin:0;font:700 clamp(19px,1.6vw,24px)/1.15 var(--f-head);letter-spacing:-.02em}
+.hon-r{margin:6px 0 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
+.hon-n{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--dim)}
+.hon-field{margin:auto 0 0;padding-top:22px}
+.hon-dots{display:grid;grid-template-columns:repeat(50,1fr);gap:3px}
+.hon-dots i{aspect-ratio:1;border-radius:50%;background:rgba(var(--rgb),.28);scale:0;transition:scale .3s ease-out;transition-delay:calc(.6s + var(--k) * 2.5ms)}
+.honors.in .hon-dots i{scale:1}
+.hon-dots i:first-child{background:var(--or);box-shadow:0 0 0 2px rgba(228,87,12,.3);animation:honPing 1.8s ease-out 2.4s infinite}
+@keyframes honPing{50%{box-shadow:0 0 0 5px rgba(228,87,12,0)}}
+.hon-field figcaption{margin-top:10px;font-size:10.5px;color:var(--dim)}
 @media (max-width:899px){
-  .flapb{--t:11px;--g:1.5px;padding:12px 10px}
-  .fb-head{display:none}
-  .fb-rows button{grid-template-columns:auto 1fr;row-gap:5px;padding:6px 4px}
-  .fb-cell.c2{grid-column:2;grid-row:1;justify-self:end}
-  .fb-cell.c1{grid-column:1/-1;grid-row:2}
-  .fb-cell i{font-size:8px}
+  .honors,.hon-rest{grid-template-columns:1fr}
+  .hon-rest{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hon-fig{font-size:44px}
+  .hon.big .hon-fig{font-size:88px}
+  .hon-n{font-size:13px}
+  .hon-dots{gap:2px}
 }
-@media (prefers-reduced-motion:reduce){.fb-cell i span,.fb-note{animation:none}}
+@media (max-width:480px){.hon{padding:14px 12px}.hon-fig{font-size:36px}.hon h3{font-size:16px}.hon-r{font-size:9.5px}.hon-n{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.hon,.hon-fig,.hon-dots i{transition:none}.hon{opacity:1;translate:none}.hon-fig{background-size:100% 100%}.hon-dots i{scale:1;animation:none}}
 
-/* ───────── sheet 02 · role figures, stack, and the card following the role being read ───────── */
+/* ───────── sheet 02 · role figures and stack ───────── */
 .xfigs{grid-column:1;display:flex;flex-wrap:wrap;gap:0;margin:clamp(18px,2vw,26px) 0 0;border-block:1px dashed var(--hair)}
 .xfig{display:flex;flex-direction:column;gap:4px;min-width:0;padding:14px clamp(14px,2vw,28px) 14px 0;margin-right:clamp(14px,2vw,28px);border-right:1px dashed var(--hair)}
 .xfig:last-child{border-right:0;margin-right:0}
@@ -378,7 +379,4 @@ span.kx{cursor:default}
 .xfig dt{max-width:18ch;font-size:11px;line-height:1.35;color:var(--dim)}
 .xstack{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin:clamp(18px,2vw,24px) 0 0}
 .xstack span{padding:4px 10px;border:1px solid var(--hair);border-radius:99px;background:#fff;font-size:11.5px;color:var(--ink)}
-.tc-row{transition:opacity .3s}
-.tc-body:has(.tc-row.on) .tc-row:not(.on){opacity:.45}
-.tc-row.on .tc-name{color:var(--or)}
 @media (max-width:899px){.xfigs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.xfig{padding-right:10px;margin-right:10px}.xfig b{font-size:26px}.xfig dt{font-size:10px}}
