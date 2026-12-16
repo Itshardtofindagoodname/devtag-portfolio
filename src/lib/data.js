@@ -126,13 +126,13 @@ export const FAQ = [
   ['How can I contact Debarjun Thakur?', 'Email debarjun@proton.me, or reach him on GitHub (github.com/debarjunthakur) and LinkedIn (in.linkedin.com/in/debarjun-thakur). His resume is at devtag.fun/Resume.pdf.'],
 ];
 
-/* rev, year, event, headline result, note */
+/* rev, year, event, headline result, note, the figure printed big on its stamp */
 export const ACHIEVEMENTS = [
-  ['A', '2023', 'Smart India Hackathon', 'Runner-Up', '2nd among 50,000+ teams in the national government hackathon'],
-  ['B', '2023', 'AI Unite Hackathon', 'Top 5 nationally', 'Recognised in the AI track, with a Master’s scholarship'],
-  ['C', '2024', 'Hardware Model Making', 'Winner', 'First place at an international innovation competition'],
-  ['D', '—', 'Other competitions', '', '10+ wins in software and AI contests'],
-  ['E', '—', 'DevSoc Lead, 2023 – 2026', '', 'Grew an open-source student community to 2,000+ members through developer events'],
+  ['A', '2023', 'Smart India Hackathon', 'Runner-Up', '2nd among 50,000+ teams in the national government hackathon', '2nd'],
+  ['B', '2023', 'AI Unite Hackathon', 'Top 5 nationally', 'Recognised in the AI track, with a Master’s scholarship', 'Top 5'],
+  ['C', '2024', 'Hardware Model Making', 'Winner', 'First place at an international innovation competition', '1st'],
+  ['D', '—', 'Other competitions', '', '10+ wins in software and AI contests', '10+'],
+  ['E', '—', 'DevSoc Lead, 2023 – 2026', '', 'Grew an open-source student community to 2,000+ members through developer events', '2k+'],
 ];
 
 export const PARTS = [
@@ -147,9 +147,10 @@ export const PARTS = [
 
 export const ABOUT_LEAD = 'Full stack developer with 3+ years shipping production web, mobile and AI products. At Raen AI I build LLM products and own the frontend of every company product.';
 
+/* span: first and last month worked, for the time card; no last month means still there */
 export const EXPERIENCE = [
   {
-    when: 'May 2024 – present', title: 'Full Stack Developer', org: 'Raen AI · Dubai, UAE',
+    when: 'May 2024 – present', short: 'Raen AI', span: ['2024-05'], title: 'Full Stack Developer', org: 'Raen AI · Dubai, UAE',
     points: [
       'Build LLM products end to end, including RAG tools, chatbots, multimodal RAG and document Q&A, using LangChain, LangGraph, Pinecone and Qdrant.',
       'Own the frontend for every company product (React, Next.js, Svelte, TypeScript), including JWT auth and real-time data interfaces.',
@@ -159,7 +160,7 @@ export const EXPERIENCE = [
     note: [2, '#1 on Google. For the brand keyword.'], // handwritten margin note on that point
   },
   {
-    when: 'June – September 2026', title: 'Product Lead (Contractual)', org: 'GarageView CRM · Remote',
+    when: 'June – September 2026', short: 'GarageView', span: ['2026-06', '2026-09'], title: 'Product Lead (Contractual)', org: 'GarageView CRM · Remote',
     points: [
       'Shipped a CRM web portal for 10 staff and about 500 users, digitizing parts ordering, repairs and scheduling.',
       'Built a customer React Native Android app on Google Play for slot booking, live repair progress and invoices synced from the CRM.',
@@ -167,7 +168,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    when: 'February 2023 – May 2024', title: 'Full Stack Developer', org: 'Freelance · Remote',
+    when: 'February 2023 – May 2024', short: 'Freelance', span: ['2023-02', '2024-05'], title: 'Full Stack Developer', org: 'Freelance · Remote',
     points: [
       'Delivered end-to-end web apps for 9 clients (businesses and NGOs) with React, Next.js, Node.js and MongoDB, from scoping to deployment.',
     ],

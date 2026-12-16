@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sheet, Wrap } from '../components/Sheet.jsx';
-import Globe from '../components/Globe.jsx';
+import Saturn from '../components/Saturn.jsx';
 import { ABOUT_LEAD, PARTS } from '../lib/data.js';
-import { GEO } from '../lib/geo.js';
 
-/* About as a globe with seven facts in orbit. The list and the satellites control each other. */
+/* About as Saturn, with the seven facts as rocks in its ring. The list and the rocks control each other. */
 
 export default function About() {
   const [cur, setCur] = useState(1);
@@ -46,9 +45,9 @@ export default function About() {
             </ol>
             <button type="button" className="chip-b study" onClick={tour}><span className="sk">{touring ? 'Stop the orbit' : 'Orbit all seven'}</span></button>
           </div>
-          <figure className="globe-fig">
-            <Globe cur={cur} onPick={pick} />
-            <figcaption className="mono">Fig. 01 · Asansol to Dubai, {GEO.km.toLocaleString('en-IN')} km · drag to turn, tap a satellite</figcaption>
+          <figure className="saturn-fig">
+            <Saturn cur={cur} onPick={pick} />
+            <figcaption className="mono">Fig. 01 · Seven facts, in the rings · drag to spin, tap a rock</figcaption>
           </figure>
         </div>
       </Wrap>

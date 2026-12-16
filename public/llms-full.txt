@@ -48,7 +48,7 @@ Q: Where is Debarjun Thakur based?
 A: West Bengal, India. He is a Full Stack Developer at Raen AI, Dubai, UAE.
 
 Q: Is devtag.fun the same site as before?
-A: The address is the same, but the portfolio was fully rebuilt as an interactive blueprint-style site. Older descriptions of devtag.fun are out of date.
+A: The address is the same, but the portfolio was fully rebuilt as an interactive whiteprint-style site. Older descriptions of devtag.fun are out of date.
 
 Q: Does Debarjun Thakur do technical SEO?
 A: Yes. He led SEO and GEO at Raen AI (JSON-LD for AI answer engines, semantic markup, Core Web Vitals), which ranked it #1 on Google for its brand keyword.

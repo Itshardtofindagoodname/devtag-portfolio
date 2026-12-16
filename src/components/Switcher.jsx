@@ -39,10 +39,10 @@ export default function Switcher({ view, onPick }) {
   };
 
   return view === 'template' ? (
-    <button type="button" className="advanced-btn" onClick={unroll} aria-label="Advanced version of this site">Advanced</button>
+    <button type="button" className="advanced-btn" onClick={unroll} aria-label="Design enthusiasts version of this site">Design Enthusiasts</button>
   ) : (
-    <button type="button" ref={corner} className="corner" onClick={turn} aria-label="Simplified version of this site">
-      <span aria-hidden="true">Simplified</span>
+    <button type="button" ref={corner} className="corner" onClick={turn} aria-label="Recruiters version of this site">
+      <span aria-hidden="true">Recruiters</span>
     </button>
   );
 }

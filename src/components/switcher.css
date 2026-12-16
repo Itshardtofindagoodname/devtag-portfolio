@@ -28,6 +28,6 @@ html.curling::view-transition-new(root){z-index:1}
 @media (max-width:820px){
   .corner{width:66px;height:66px}
   .corner span{font-size:9px;left:-4px;bottom:19px}
-  .advanced-btn{right:12px}
+  .advanced-btn{right:12px;padding:8px 12px;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){.corner,.advanced-btn{transition:none}}

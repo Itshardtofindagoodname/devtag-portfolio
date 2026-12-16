@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Sheet, Wrap } from '../components/Sheet.jsx';
-import Survey from '../components/Survey.jsx';
+import TimeCard from '../components/TimeCard.jsx';
 import { EXPERIENCE } from '../lib/data.js';
 
 function Experience() {
@@ -23,7 +23,7 @@ function Experience() {
               </article>
             ))}
           </div>
-          <Survey />
+          <TimeCard />
         </div>
       </Wrap>
     </Sheet>

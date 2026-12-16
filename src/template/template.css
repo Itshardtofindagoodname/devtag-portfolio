@@ -14,8 +14,8 @@ html[data-view=template]{--or:#e4570c;background:#fff;color-scheme:light}
 .tpl .tpl-link,.tpl-nav li a{background:linear-gradient(var(--or),var(--or)) left bottom/0 2px no-repeat;padding-bottom:3px;transition:background-size .25s,color .2s}
 .tpl .tpl-link:hover,.tpl .tpl-link:focus-visible,.tpl-nav li a:hover,.tpl-nav li a[aria-current]{background-size:100% 2px}
 
-/* the line at the very top. The right padding leaves room for the Advanced button */
-.tpl .tpl-note{display:flex;align-items:center;min-height:54px;padding:6px 136px 6px clamp(18px,4vw,48px);border-bottom:1px solid var(--soft);font-size:14px;line-height:1.4}
+/* the line at the very top. The right padding leaves room for the Design Enthusiasts button */
+.tpl .tpl-note{display:flex;align-items:center;min-height:54px;padding:6px 220px 6px clamp(18px,4vw,48px);border-bottom:1px solid var(--soft);font-size:14px;line-height:1.4}
 
 /* navbar */
 .tpl-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);min-height:66px;padding:0 clamp(18px,4vw,48px);background:#fff;border-bottom:2px solid var(--ln)}
@@ -131,7 +131,7 @@ html[data-view=template]{--or:#e4570c;background:#fff;color-scheme:light}
   .tpl-con{border-left:0}
 }
 @media (max-width:760px){
-  .tpl .tpl-note{padding-left:18px}
+  .tpl .tpl-note{padding-left:18px;padding-right:172px}
   .tpl main{width:calc(100% - 28px);margin-top:20px}
   .tpl-id{grid-template-columns:minmax(0,1fr)}
   .tpl .tpl-id dl{border-left:0;border-top:2px solid var(--ln)}

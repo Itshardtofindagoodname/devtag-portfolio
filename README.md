@@ -1,10 +1,9 @@
 # devtag.fun (Vite + React + Tailwind)
 
-- `src/sections/` hero (pencil-drawn sketch that becomes the finished page) and about (dotted globe, seven facts in orbit; land dots from `scripts/globe.mjs`)
-- `src/sheets/` experience (survey map), projects (test bench: live prototypes in `src/protos/`, architecture overlay in `Arch.jsx`), skills (keyboard), achievements, contact (postcard with a switchboard)
-- `src/components/` dock nav, command palette (Ctrl K), ticker, Vara handwriting, sketch page, globe, survey
-- `src/legacy.css` v1 styles, `src/ui.css` chrome, `src/redesign.css` hero/about/experience/contact + sketch underline, `src/v3.css` dots, loading plates, jumps, bench, keyboard, globe
-- `scripts/geo.mjs` regenerates `src/lib/geo.js` (map coastlines) from world-atlas
+- `src/sections/` hero (pencil-drawn sketch that becomes the finished page) and about (Saturn in dots, seven facts as rocks in its ring)
+- `src/sheets/` experience (punched time card), projects (test bench: live prototypes in `src/protos/`, architecture overlay in `Arch.jsx`), skills (monitor with autosuggest over a keyboard), achievements (postage stamps and a postcard), contact (postcard with a switchboard)
+- `src/components/` dock nav, command palette (Ctrl K), ticker, Vara handwriting, sketch page, Saturn, time card
+- `src/legacy.css` v1 styles, `src/ui.css` chrome, `src/redesign.css` hero/about/experience/contact + sketch underline, `src/v3.css` dots, loading plates, jumps, bench, desk, Saturn, time card, stamps
 - The v1 static site lives in `../portfolio-old`
 
 ## SEO / GEO / AEO
