@@ -1,9 +1,5 @@
-import { gsap, ScrollTrigger, $, $$, typeIn, scramble, onView, prep, drawIn } from './fx.js';
-import { RM, FINE } from './env.js';
-
-let redrawFn = null;
-// hide, then draw again, whatever sheet is in view (used after a paper change)
-export const redraw = delay => redrawFn && redrawFn(delay);
+import { gsap, ScrollTrigger, $, $$, typeIn, scramble, onView } from './fx.js';
+import { RM } from './env.js';
 
 /* Scroll choreography for the sheets that live as plain markup (00 chrome, 01–06).
    Transform/opacity everywhere except the stroke-dashoffset line drawing. */
@@ -26,82 +22,21 @@ export function sheetMotion() {
       const h = $('h2 .scr', s); if (h) scramble(h, { dur: .9, delay: .15 });
       gsap.to($$('.tblock', s), { clipPath: 'inset(0 0% 0 0)', duration: 1.1, ease: 'power3.inOut', delay: .3 });
     };
-    if (!RM) sheets.forEach(s => { if (s.id !== 's00') onView(s, () => reveal(s), 'top 70%'); });
-
-    /* ── a new sheet was laid: the section in view is drawn again ── */
-    redrawFn = delay => {
-      if (RM) return;
-      const s = sheets.filter(x => x.getBoundingClientRect().top <= innerHeight * .4).pop() || sheets[0];
-      const copy = $$('[data-h]', s), ch = $$('.ch', s), rows = $$('.brow:not(.bhead),.lrow:not(.lhead)', s);
-      const figs = $$('.fig', s).map(fig => ({ fig, P: prep($('.art', fig)), kids: $$('.fig-info > *', fig) }));
-      gsap.set($$('.dim i', s), { scaleX: 0 });
-      $$('.type', s).forEach(el => { el.textContent = ''; });
-      gsap.set($$('.reg', s), { opacity: 0 });
-      gsap.set($$('.tblock', s), { clipPath: 'inset(0 100% 0 0)' });
-      gsap.set(copy, { opacity: 0, y: 22 }); gsap.set(ch, { yPercent: 115, rotate: 7 });
-      gsap.set(rows, { opacity: 0, x: -26 });
-      figs.forEach(f => gsap.set(f.kids, { opacity: 0, y: 22 }));
-      gsap.delayedCall(delay, () => {
-        reveal(s);
-        gsap.to(ch, { yPercent: 0, rotate: 0, duration: .9, stagger: .045, ease: 'power4.out' });
-        gsap.to(copy, { opacity: 1, y: 0, duration: .9, stagger: .12, ease: 'power3.out', delay: .5 });
-        gsap.to(rows, { opacity: 1, x: 0, duration: .8, stagger: .09, ease: 'power3.out' });
-        figs.forEach(({ P, kids }) => {
-          drawIn(P, { dur: 1.6, amount: 1.2 });
-          gsap.to(kids, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'power3.out', delay: .2 });
-        });
-      });
-    };
+    /* each sheet arrives as a loading plate (skeleton lines, v3.css) that develops into the real one */
+    if (!RM) sheets.forEach(s => {
+      if (s.id === 's00') return;
+      s.classList.add('loading');
+      onView(s, () => gsap.delayedCall(.45, () => { s.classList.remove('loading'); reveal(s); }), 'top 88%');
+    });
 
     /* ── drawings that plot themselves in on arrival ── */
     if (!RM) {
-      $$('.fig').forEach(fig => {
-        const P = prep($('.art', fig));
-        const kids = $$('.fig-info > *', fig);
-        gsap.set(kids, { opacity: 0, y: 22 });
-        onView(fig, () => {
-          drawIn(P, { dur: 1.6, amount: 1.2 });
-          gsap.to(kids, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'power3.out', delay: .2 });
-        }, 'top 74%');
-      });
       $$('.ghost').forEach(g => gsap.fromTo(g, { y: 60 }, { y: -80, ease: 'none',
         scrollTrigger: { trigger: g.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
       // big outlined sheet numerals drift against the scroll
       $$('h2 .num').forEach(n => gsap.fromTo(n, { yPercent: 18 }, { yPercent: -18, ease: 'none',
         scrollTrigger: { trigger: n, start: 'top bottom', end: 'bottom top', scrub: .5 } }));
     }
-
-    /* ── exploded views: tap on touch, auto-open once on arrival, tilt toward the pointer ── */
-    $$('.fig-art .part').forEach((p, k) => {
-      const r = n => ((Math.sin(k * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1 - .5;
-      p.style.setProperty('--r', (r(1) * 4.5).toFixed(1) + 'deg');
-      [...p.children].forEach((c, j) => {
-        c.style.setProperty('--jx', (r(j + 2) * 9).toFixed(1) + 'px'); c.style.setProperty('--jy', (r(j + 9) * 9).toFixed(1) + 'px'); c.style.setProperty('--jr', (r(j + 5) * 3.5).toFixed(1) + 'deg');
-      });
-    });
-    $$('.fig-art').forEach(a => {
-      a.addEventListener('click', () => a.classList.toggle('is-open'));
-      if (!FINE && !RM) onView(a, () => setTimeout(() => a.classList.add('is-open'), 1400), 'top 55%');
-      if (FINE && !RM) {
-        const rx = gsap.quickTo(a, 'rotationX', { duration: .6, ease: 'power3' }), ry = gsap.quickTo(a, 'rotationY', { duration: .6, ease: 'power3' });
-        gsap.set(a, { transformPerspective: 1100 });
-        a.addEventListener('pointermove', e => {
-          const r = a.getBoundingClientRect();
-          ry(((e.clientX - r.left) / r.width - .5) * 9); rx(-((e.clientY - r.top) / r.height - .5) * 7);
-        });
-        a.addEventListener('pointerleave', () => { rx(0); ry(0); });
-      }
-    });
-    if (/[?&]open/.test(location.search)) $$('.fig-art').forEach(a => a.classList.add('is-open'));
-
-    /* Cairn: results stream back from the eight sources */
-    if (!RM) $$('svg[data-pulse] .flow').forEach((p, i) => {
-      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      dot.setAttribute('r', 3.4); dot.setAttribute('class', 'flow-dot');
-      dot.style.offsetPath = `path('${p.getAttribute('d')}')`;
-      dot.style.setProperty('--dl', `${(i * .43).toFixed(2)}s`);
-      p.parentNode.appendChild(dot);
-    });
 
     /* ── experience: dimension-line timeline ── */
     if (!RM) {
@@ -113,19 +48,6 @@ export function sheetMotion() {
       $$('.role li').forEach(li => gsap.from(li, { opacity: 0, x: 18, duration: .8, ease: 'power3.out',
         scrollTrigger: { trigger: li, start: 'top 88%', once: true } }));
     } else $$('.role').forEach(r => r.classList.add('on'));
-
-    /* ── skills: bill of materials cascades in and the quantities count up ── */
-    if (!RM) {
-      const rows = $$('.brow:not(.bhead)');
-      gsap.set(rows, { opacity: 0, x: -26 });
-      onView($('.bom'), () => {
-        gsap.to(rows, { opacity: 1, x: 0, duration: .8, stagger: .09, ease: 'power3.out' });
-        $$('.bq').forEach((q, i) => {
-          const to = +q.textContent, o = { v: 0 };
-          gsap.to(o, { v: to, duration: 1.2, delay: .15 + i * .09, ease: 'power2.out', onUpdate() { q.textContent = String(Math.round(o.v)).padStart(2, '0'); } });
-        });
-      }, 'top 80%');
-    }
 
     /* ── achievements: revision clouds ── */
     if (!RM) {
@@ -156,5 +78,5 @@ export function sheetMotion() {
     }
   });
 
-  return () => { redrawFn = null; ctx.revert(); };
+  return () => ctx.revert();
 }

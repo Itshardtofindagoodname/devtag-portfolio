@@ -45,7 +45,7 @@ function Item({ s, i, mx, active }) {
 
 export default function Dock() {
   const active = useActive();
-  const { setPalette, toggleTerminal, terminal } = useUI();
+  const { setPalette } = useUI();
   const mx = useMotionValue(-999);
   return (
     <motion.nav
@@ -65,9 +65,6 @@ export default function Dock() {
       <i className="mx-2 h-7 w-px self-center bg-hair" aria-hidden="true" />
       <button type="button" className="dock-b" data-mag onClick={() => setPalette(true)} aria-label="Open command palette">
         <kbd><span className="hidden sm:inline">Ctrl </span>K</kbd>
-      </button>
-      <button type="button" className={`dock-b ${terminal ? 'text-or' : ''}`} data-mag onClick={toggleTerminal} aria-label="Toggle terminal" aria-pressed={terminal}>
-        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 5H21V19H3ZM7 10L10 12.5L7 15M12 15H17" /></svg>
       </button>
     </motion.nav>
   );

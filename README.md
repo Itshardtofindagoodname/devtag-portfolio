@@ -1,9 +1,9 @@
 # devtag.fun (Vite + React + Tailwind)
 
-- `src/sections/` hero (pencil-drawn sketch that becomes the finished page) and about (da Vinci-style study figure)
-- `src/sheets/` experience (survey map), projects, skills, achievements, contact (postcard with a switchboard)
-- `src/components/` dock nav, command palette (Ctrl K), terminal, cursor, ticker, Vara handwriting, sketch page, study figure, survey
-- `src/legacy.css` v1 styles, `src/ui.css` chrome, `src/redesign.css` hero/about/experience/contact + sketch underline
+- `src/sections/` hero (pencil-drawn sketch that becomes the finished page) and about (dotted globe, seven facts in orbit; land dots from `scripts/globe.mjs`)
+- `src/sheets/` experience (survey map), projects (test bench: live prototypes in `src/protos/`, architecture overlay in `Arch.jsx`), skills (keyboard), achievements, contact (postcard with a switchboard)
+- `src/components/` dock nav, command palette (Ctrl K), ticker, Vara handwriting, sketch page, globe, survey
+- `src/legacy.css` v1 styles, `src/ui.css` chrome, `src/redesign.css` hero/about/experience/contact + sketch underline, `src/v3.css` dots, loading plates, jumps, bench, keyboard, globe
 - `scripts/geo.mjs` regenerates `src/lib/geo.js` (map coastlines) from world-atlas
 - The v1 static site lives in `../portfolio-old`
 

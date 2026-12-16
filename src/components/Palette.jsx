@@ -1,14 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { EMAIL, LINKS, PAPERS, RESUME, SHEETS } from '../lib/data.js';
+import { EMAIL, LINKS, RESUME, SHEETS } from '../lib/data.js';
 import { scrollToId } from '../lib/scroll.js';
 import { useUI } from '../lib/ui.jsx';
-import { $$ } from '../lib/fx.js';
-
-export const explodeAll = () => $$('.fig-art').forEach(a => a.classList.add('is-open'));
 
 export default function Palette() {
-  const { palette, setPalette, setTerminal, setPaper, paper } = useUI();
+  const { palette, setPalette } = useUI();
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(0);
   const input = useRef(null);
@@ -16,13 +13,10 @@ export default function Palette() {
 
   const cmds = useMemo(() => [
     ...SHEETS.map(s => ({ g: 'Go to', t: `Sheet ${s.n} · ${s.title}`, k: String(+s.n), run: () => scrollToId('#' + s.id) })),
-    { g: 'Play', t: 'Open the terminal', run: () => setTerminal(true) },
-    { g: 'Play', t: 'Explode every project drawing', run: () => { scrollToId('#s03'); setTimeout(explodeAll, 900); } },
-    ...PAPERS.map(([id, name]) => ({ g: 'Paper', t: `${name}${paper === id ? ' (current)' : ''}`, run: () => setPaper(id) })),
     { g: 'Open', t: 'Download résumé', run: () => open(RESUME, '_blank', 'noopener') },
     { g: 'Open', t: `Email ${EMAIL}`, run: () => { location.href = `mailto:${EMAIL}`; } },
     ...LINKS.map(([n, u]) => ({ g: 'Open', t: n, run: () => open(u, '_blank', 'noopener') })),
-  ], [paper, setPaper, setTerminal]);
+  ], []);
 
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -35,12 +29,11 @@ export default function Palette() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette(v => !v); return; }
       if (e.key === 'Escape') { setPalette(false); return; }
       if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (/^[0-6]$/.test(e.key)) scrollToId('#s0' + e.key);
-      if (e.key === '`') setTerminal(v => !v);
+      if (/^[0-8]$/.test(e.key)) scrollToId('#s0' + e.key);
     };
     addEventListener('keydown', on);
     return () => removeEventListener('keydown', on);
-  }, [setPalette, setTerminal]);
+  }, [setPalette]);
 
   useEffect(() => { if (palette) { setQ(''); setSel(0); setTimeout(() => input.current?.focus(), 30); } }, [palette]);
   useEffect(() => setSel(0), [q]);
@@ -63,12 +56,12 @@ export default function Palette() {
           >
             <div className="flex items-center gap-3 border-b border-line px-5 py-4">
               <span className="font-mono text-xs text-or">&gt;</span>
-              <input ref={input} value={q} onChange={e => setQ(e.target.value)} onKeyDown={onKey} placeholder="Jump to a sheet, switch the paper, open a link"
+              <input ref={input} value={q} onChange={e => setQ(e.target.value)} onKeyDown={onKey} placeholder="Jump to a sheet or open a link"
                 aria-label="Search commands" className="w-full bg-transparent font-mono text-sm text-ink outline-none placeholder:text-dim" />
               <kbd className="font-mono text-[10px] text-dim">Esc</kbd>
             </div>
             <ul data-lenis-prevent className="max-h-[52vh] overflow-y-auto overscroll-contain py-2" role="listbox">
-              {list.length === 0 && <li className="px-5 py-6 font-mono text-xs text-dim">Nothing matches “{q}”. Try “projects” or “paper”.</li>}
+              {list.length === 0 && <li className="px-5 py-6 font-mono text-xs text-dim">Nothing matches “{q}”. Try “projects” or “email”.</li>}
               {list.map((c, i) => (
                 <li key={c.g + c.t} role="option" aria-selected={i === sel}>
                   <button type="button" onMouseMove={() => setSel(i)} onClick={() => go(c)} className={`pal-r ${i === sel ? 'on' : ''}`}>
@@ -79,7 +72,7 @@ export default function Palette() {
                 </li>
               ))}
             </ul>
-            <p className="border-t border-hair px-5 py-3 font-mono text-[10px] text-dim">Up/down to move · Enter to run · 0–6 jumps to a sheet from anywhere · ` opens the terminal</p>
+            <p className="border-t border-hair px-5 py-3 font-mono text-[10px] text-dim">Up/down to move · Enter to run · 0–8 jumps to a sheet from anywhere</p>
           </motion.div>
         </motion.div>
       )}

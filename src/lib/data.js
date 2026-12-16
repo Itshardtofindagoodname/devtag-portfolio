@@ -24,6 +24,10 @@ export const LINKS = [
 export const PROJECTS = [
   {
     name: 'Pry', sub: 'A Git alternative, written in Go.',
+    blurb: "Version control without branches to babysit: save, split work into lanes, and undo any operation, not just commits.",
+    flow: ["Save", "Lane", "Undo", "Autopush"],
+    can: ["save changes as commits", "start and switch lanes", "undo any operation from the oplog"],
+    cant: ["merge or rebase here", "touch real files or a real remote"],
     cs: [
       ['Built', 'A version control system with lanes instead of branches, an undoable operation log (oplog), autopush to a remote, and a `.pryabout` file that turns a repo into a hosted project page. Runs on a dedicated server with auth, teams and PRs.'],
       ['How', 'A content-addressed chunk store with content-defined chunking, zstd and SHA-256. 3-way merge and rebase.'],
@@ -34,6 +38,10 @@ export const PROJECTS = [
   },
   {
     name: 'Cairn', sub: 'Federated search over open data and ML sources.',
+    blurb: "One search box over eight open data and ML sources. Results stream in as each source answers, each with a reproducibility score.",
+    flow: ["Query", "Fan out to 8", "Stream back", "Rank + score"],
+    can: ["run a query and watch eight sources answer at their own pace", "sort by relevance or reproducibility"],
+    cant: ["call the live APIs (results here are samples)", "use the Groq summaries"],
     cs: [
       ['Built', 'One query goes to 8 sources in parallel: Hugging Face, arXiv, GitHub, Zenodo, Semantic Scholar, data.gov, OpenML and Kaggle.'],
       ['How', 'Results stream over SSE, with LRU and SQLite caching. Ranking is a hand-written TF-IDF model. Each result gets a 0–100 Reproducibility Score, and Groq powers the LLM features.'],
@@ -43,6 +51,10 @@ export const PROJECTS = [
   },
   {
     name: 'Tornedo', sub: 'A terminal client for searching and downloading torrents.',
+    blurb: "Search torrent sources from the terminal and download without leaving it. No account, no telemetry.",
+    flow: ["Search", "Pick", "Download", "Seed"],
+    can: ["search a sample catalogue of Linux images and open films", "start, pause and resume downloads"],
+    cant: ["download anything real", "add your own sources"],
     cs: [
       ['Built', 'Searches 10+ sources concurrently with timeouts, retries and fault isolation. Terminal UI in Ink and React, no account, no telemetry.'],
       ['How', 'A crash-safe SQLite download queue on a WebTorrent engine, with resume and seeding. Tested with Vitest.'],
@@ -53,24 +65,40 @@ export const PROJECTS = [
   },
   {
     name: 'hpt', sub: 'Go to any folder by name, and back into your coding agent.',
+    blurb: "Jump to any project folder by name, and bring your coding agents back where you left them, one tab each.",
+    flow: ["Type a name", "Look up index", "Jump", "Resume agents"],
+    can: ["jump with hpt <name>", "resume several agents with hpt resume", "list the index with hpt ls"],
+    cant: ["run real shell commands", "reach folders outside the sample index"],
     text: 'Type a project’s name from anywhere and you are in it, in your editor or in a coding agent. `hpt resume api web infra` brings three sessions back, a tab each. A Go helper keeps the folder index current through a background watcher. Windows, macOS and Linux; no telemetry.',
     label: 'Parts', stack: ['Shell function', 'Folder index', 'Watcher', 'Resume', 'Tabs'],
     links: [['GitHub', 'https://github.com/debarjunthakur/hpt']],
   },
   {
     name: 'AniTerm', sub: 'Animations, themes and wallpapers for PowerShell.',
+    blurb: "Makes PowerShell feel alive: every keystroke animates, with themes and ASCII wallpapers, and one command undoes it all.",
+    flow: ["Keystroke", "Hook fires", "Shader draws", "Theme applies"],
+    can: ["type and delete to see the effects", "switch themes and effects", "toggle the ASCII wallpaper"],
+    cant: ["run real PowerShell", "use the real pixel shader (this is a DOM stand-in)"],
     text: 'Effects for typing, deleting, tab completion and history, drawn in Windows Terminal by a pixel shader. 50 themes, and wallpapers as they are or redrawn as ASCII art. `aniterm uninstall` puts everything back.',
     label: 'Parts', stack: ['PowerShell hook', 'Pixel shader', '50 themes', 'ASCII wallpaper', 'Go CLI'],
     links: [['GitHub', 'https://github.com/debarjunthakur/aniterm'], ['Docs', 'https://aniterm.devtag.fun']],
   },
   {
     name: 'Slash', sub: 'A browser arcade game.',
+    blurb: "A slicing arcade game in plain JavaScript and canvas, no engine.",
+    flow: ["Throw", "Swipe", "Slice", "Score"],
+    can: ["play a round with a mouse or a finger", "restart as often as you like"],
+    cant: ["save a high score", "play the full game here (it is at the link)"],
     text: 'Built without a game engine, in vanilla JS, HTML and CSS.',
     label: 'Stack', stack: ['HTML', 'CSS', 'JavaScript'],
     links: [['Play it', 'https://slice-it-up.netlify.app']],
   },
   {
     name: 'DSA in pure HTML + CSS', sub: 'Just for fun. Zero JavaScript.',
+    blurb: "Algorithms computed by CSS alone: radio buttons are the input, custom properties the registers, calc() the arithmetic.",
+    flow: ["Pick inputs", "Set registers", "calc()", "Read output"],
+    can: ["add two digits with carry, computed by CSS with no JavaScript"],
+    cant: ["run Two Sum or Longest Substring here (they are in the live demo)"],
     text: 'LeetCode problems (Two Sum, Add Two Numbers, Longest Substring Without Repeating Characters) solved with CSS alone. Radio buttons hold the input, `@property` integers act as variables, `calc()`/`min()`/`max()`/`clamp()` do the maths, and a CSS animation is the clock that steps through an unrolled loop. Each page has a live machine you can run and a Code tab.',
     label: 'Stack', stack: ['HTML', 'CSS', '@property', 'color-mix()'],
     links: [['Live demo', 'https://html-css-dsa.netlify.app'], ['View project', 'https://projects.devtag.fun/#/p/debarjunthakur/dsa-html-css']],
@@ -84,11 +112,6 @@ export const SKILLS = {
   'DevOps': 'Docker, GitHub Actions (CI/CD), Linux servers, Vercel, Vitest, Git',
   'Web': 'Technical SEO, GEO, Core Web Vitals, JSON-LD',
 };
-export const PAPERS = [
-  ['blueprint', 'Blueprint'],
-  ['cyanotype', 'Cyanotype'],
-  ['whiteprint', 'Whiteprint'],
-];
 
 /* the FAQ sheet. The same questions and answers are in the JSON-LD and the noscript copy in index.html: keep them in step */
 export const FAQ = [

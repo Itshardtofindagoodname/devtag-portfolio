@@ -1,9 +1,10 @@
 /* ───────── Blueprint · Debarjun Thakur ───────── */
 :root{
-  --rgb:214,232,255;--chrome:rgba(25,52,140,.94);--or-hi:#ffb84d;
-  --bg:#1b3894; --bg-hi:#2446a6; --bg-lo:#132a78; --solid:#1c3a96;
-  --ink:#eef5ff; --line:#d6e8ff; --dim:rgba(222,236,255,.8); --hair:rgba(214,232,255,.38); --faint:rgba(214,232,255,.2);
-  --or:#ff9f1c; --on-or:#0b1f5c;
+  /* whiteprint: the only paper stock */
+  --rgb:28,58,150;--chrome:rgba(238,242,250,.95);--or-hi:#ff7a33;
+  --bg:#eef2fa; --bg-hi:#f9fbff; --bg-lo:#dce4f3; --solid:#eef2fa;
+  --ink:#10205c; --line:#1c3a96; --dim:rgba(16,32,92,.8); --hair:rgba(28,58,150,.4); --faint:rgba(28,58,150,.2);
+  --or:#e4570c; --on-or:#ffffff;
   --f-head:'Bricolage Grotesque',system-ui,sans-serif;
   --f-body:'Poppins',system-ui,sans-serif;
   --f-mono:'JetBrains Mono',ui-monospace,monospace;
@@ -11,10 +12,10 @@
   --ruler:56px; --nav:52px; --gut:clamp(20px,4vw,56px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overflow-x:clip}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;color:var(--ink);font:300 16px/1.65 var(--f-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);font:300 16px/1.65 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,figure,table{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit}

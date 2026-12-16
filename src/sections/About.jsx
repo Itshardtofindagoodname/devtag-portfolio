@@ -1,30 +1,28 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sheet, Wrap } from '../components/Sheet.jsx';
-import Vitruvian from '../components/Vitruvian.jsx';
+import Globe from '../components/Globe.jsx';
 import { ABOUT_LEAD, PARTS } from '../lib/data.js';
+import { GEO } from '../lib/geo.js';
 
-/* About as a study of proportions. The list and the drawing control each other. */
+/* About as a globe with seven facts in orbit. The list and the satellites control each other. */
 
 export default function About() {
   const [cur, setCur] = useState(1);
-  const [studying, setStudying] = useState(false);
+  const [touring, setTouring] = useState(false);
   const timer = useRef(0);
-  const [done, setDone] = useState(false); // flips once the pencil has finished the figure
-  const onDone = useCallback(() => setDone(true), []);
 
-  const stop = () => { clearInterval(timer.current); setStudying(false); };
-  const study = () => {
-    if (studying) { stop(); return; }
-    setStudying(true); let n = 0; setCur(1);
+  const stop = () => { clearInterval(timer.current); setTouring(false); };
+  const tour = () => {
+    if (touring) { stop(); return; }
+    setTouring(true); let n = 0; setCur(1);
     timer.current = setInterval(() => { n += 1; if (n >= PARTS.length) { stop(); return; } setCur(n + 1); }, 2600);
   };
   useEffect(() => () => clearInterval(timer.current), []);
-  const pick = k => { if (studying) stop(); setCur(k); };
+  const pick = k => { if (touring) stop(); setCur(k); };
 
   return (
     <Sheet id="s01" n="01" title="About" className="about">
-      <svg className="ghost" style={{ top: '6%', right: '-3%', width: 'min(380px,40vw)' }} aria-hidden="true"><use href="#g-stair" /></svg>
       <Wrap n="01" title="About">
         <div className="cols about-grid">
           <div className="about-copy">
@@ -33,7 +31,7 @@ export default function About() {
             <ol className="parts">
               {PARTS.map(p => (
                 <li key={p.k} className={cur === p.k ? 'on' : ''}>
-                  <button type="button" data-mag aria-expanded={cur === p.k} onClick={() => pick(p.k)} onPointerEnter={() => pick(p.k)}>
+                  <button type="button" aria-expanded={cur === p.k} onClick={() => pick(p.k)} onPointerEnter={e => e.pointerType === 'mouse' && pick(p.k)}>
                     <b className="mono">{String(p.k).padStart(2, '0')}</b><span className="sk">{p.title}</span>
                   </button>
                   <AnimatePresence initial={false}>
@@ -46,11 +44,11 @@ export default function About() {
                 </li>
               ))}
             </ol>
-            <button type="button" className="chip-b study" data-mag onClick={study}><span className="sk">{studying ? 'Stop studying' : 'Study the whole figure'}</span></button>
+            <button type="button" className="chip-b study" onClick={tour}><span className="sk">{touring ? 'Stop the orbit' : 'Orbit all seven'}</span></button>
           </div>
-          <figure className="vit-fig">
-            <Vitruvian cur={cur} onPick={pick} done={done} onDone={onDone} />
-            <figcaption className="mono">Fig. 01 · Study of proportions · pencil on blueprint · point at a part</figcaption>
+          <figure className="globe-fig">
+            <Globe cur={cur} onPick={pick} />
+            <figcaption className="mono">Fig. 01 · Asansol to Dubai, {GEO.km.toLocaleString('en-IN')} km · drag to turn, tap a satellite</figcaption>
           </figure>
         </div>
       </Wrap>

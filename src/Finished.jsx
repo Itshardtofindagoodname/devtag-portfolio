@@ -7,7 +7,6 @@ import Backdrop from './components/Backdrop.jsx';
 import Ruler from './components/Ruler.jsx';
 import Dock from './components/Dock.jsx';
 import Palette from './components/Palette.jsx';
-import Terminal from './components/Terminal.jsx';
 import Tape from './components/Tape.jsx';
 import Hero from './sections/Hero.jsx';
 import About from './sections/About.jsx';
@@ -48,7 +47,6 @@ export default function Finished() {
       </main>
       <Dock />
       <Palette />
-      <Terminal />
     </>
   );
 }

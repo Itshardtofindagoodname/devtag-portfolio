@@ -79,10 +79,23 @@ function frame(ctx, W, H, t, paper, ear) {
   return clip(page, d, f, 1);
 }
 
+/* frames for MS milliseconds; returns a stop function */
+function play(draw, done) {
+  let t0 = 0, raf = 0;
+  const step = now => {
+    t0 ||= now;
+    const t = Math.min(1, (now - t0) / MS);
+    draw(t);
+    if (t < 1) raf = requestAnimationFrame(step); else done();
+  };
+  raf = requestAnimationFrame(step);
+  return () => cancelAnimationFrame(raf);
+}
+
 /* apply must change the DOM synchronously; colour is the hex paper colour of the page being turned */
 export function pageTurn(apply, colour, ear = 0) {
   if (busy) return;
-  if (RM || !document.startViewTransition) return apply();
+  if (RM) return apply();
   busy = true;
   const root = document.documentElement, W = root.clientWidth, H = innerHeight, // the page, not its scrollbar
     ratio = Math.min(2, devicePixelRatio);
@@ -93,33 +106,39 @@ export function pageTurn(apply, colour, ear = 0) {
   const ctx = cv.getContext('2d');
   ctx.scale(ratio, ratio);
   const paper = rgb(colour);
+  let stop = () => {};
+  const unclip = () => { root.classList.remove('curling', 'curl-ear'); root.style.removeProperty('--curl-clip'); };
+  const end = () => { stop(); cv.remove(); unclip(); busy = false; };
   const draw = t => {
     const left = frame(ctx, W, H, t, paper, ear);
     root.style.setProperty('--curl-clip', `polygon(${left.length > 2 ? left.map(([x, y]) => `${x}px ${y}px`).join(',') : '0 0,0 0,0 0'})`);
   };
+  /* no View Transitions (Firefox), or the browser dropped one: the new page is already in place,
+     and a blank sheet of the old paper is peeled off it instead of the page itself */
+  const peel = () => {
+    unclip();
+    if (!cv.isConnected) document.body.append(cv);
+    stop = play(t => {
+      const left = frame(ctx, W, H, t, paper, ear);
+      if (left.length < 3) return;
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-over';
+      trace(ctx, left);
+      ctx.fillStyle = css(paper);
+      ctx.fill();
+      ctx.restore();
+    }, end);
+  };
+  if (!document.startViewTransition) { apply(); peel(); return; }
+
   root.classList.add('curling');
   if (ear) root.classList.add('curl-ear'); // keeps the real dog-ear out of the old page's snapshot
   draw(0);
-
   const vt = document.startViewTransition(() => { root.classList.remove('curl-ear'); apply(); document.body.append(cv); });
-  let raf = 0;
   vt.ready.then(() => {
     // a do-nothing animation that keeps the transition open while the frames are drawn
     root.animate({ opacity: [1, 1] }, { duration: MS, pseudoElement: '::view-transition-old(root)' });
-    let t0 = 0;
-    const step = now => {
-      t0 ||= now;
-      const t = Math.min(1, (now - t0) / MS);
-      draw(t);
-      if (t < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-  }).catch(() => {}); // skipped (hidden tab): the DOM is already swapped
-  vt.finished.finally(() => {
-    cancelAnimationFrame(raf);
-    cv.remove();
-    root.classList.remove('curling', 'curl-ear');
-    root.style.removeProperty('--curl-clip');
-    busy = false;
-  });
+    stop = play(draw, () => {});
+    vt.finished.finally(end);
+  }, () => (document.hidden ? end() : peel())); // skipped: the DOM is already swapped
 }

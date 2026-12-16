@@ -5,12 +5,29 @@ import { setActive } from './active.js';
 
 let lenis = null;
 
+let jumping = false;
+
+/* An in-page jump is not a long scroll: a fresh sheet carrying the target's number slides up over
+   the page, the page moves underneath it in one go, and the sheet carries on off the top. */
 export function scrollToId(id) {
   const t = $(id);
   if (!t) return;
-  if (lenis) lenis.scrollTo(t, { duration: 1.6, easing: x => 1 - Math.pow(1 - x, 4) });
-  else t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
   history.replaceState(null, '', id);
+  const go = () => { if (lenis) lenis.scrollTo(t, { immediate: true, force: true }); else t.scrollIntoView(); ScrollTrigger.update(); };
+  if (RM || jumping || !document.body.animate) return go();
+  jumping = true;
+  const s = t.closest('.sheet') || t, cover = document.createElement('div');
+  cover.className = 'jump';
+  cover.setAttribute('aria-hidden', 'true');
+  const b = document.createElement('b'), span = document.createElement('span');
+  b.textContent = s.dataset.n || ''; span.textContent = s.dataset.title || '';
+  cover.append(b, span);
+  document.body.append(cover);
+  const easing = 'cubic-bezier(.7,0,.25,1)';
+  cover.animate({ transform: ['translateY(102%)', 'translateY(0)'] }, { duration: 560, easing, fill: 'forwards' }).finished
+    .then(() => { go(); return cover.animate({ transform: ['translateY(0)', 'translateY(-102%)'] }, { duration: 640, delay: 220, easing, fill: 'forwards' }).finished; })
+    .catch(go)
+    .finally(() => { cover.remove(); jumping = false; });
 }
 
 /* Lenis inertial scroll feeding ScrollTrigger; also drives the grid parallax, progress bar,
@@ -27,7 +44,7 @@ export function startScroll() {
     labY = rulL.map(l => ul.offsetTop + l.offsetTop + l.offsetHeight / 2);
   };
   const onScroll = y => {
-    if (!RM) grid.style.transform = `translate3d(0,${(y * .07) % 64}px,0)`;
+    if (!RM) grid.style.transform = `translate3d(0,${(y * .07) % 24}px,0)`; // one dot pitch
     const max = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     if (roll) { // rolled up from the About sheet on, 90% down the screen; clears the page at the end and never rolls back
