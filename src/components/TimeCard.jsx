@@ -13,12 +13,27 @@ const name = c => `${MON[c % 12]} ${Y0 + Math.floor(c / 12)}`;
 
 export default function TimeCard() {
   const [col, setCol] = useState(LAST);
+  const [row, setRow] = useState(0);
   const card = useRef(null);
   useEffect(() => { onView(card.current, () => card.current.classList.add('in'), 'top 80%'); }, []);
 
+  // follow the role being read: its row lights up and the cursor jumps to its last month
+  useEffect(() => {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = +e.target.dataset.i;
+      setRow(i); setCol(ROWS[i].to);
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('.exp .role').forEach(r => io.observe(r));
+    return () => io.disconnect();
+  }, []);
+
   const pick = e => {
     const b = e.currentTarget.getBoundingClientRect();
-    setCol(Math.max(0, Math.min(COLS - 1, Math.floor((e.clientX - b.left) / b.width * COLS))));
+    const c = Math.max(0, Math.min(COLS - 1, Math.floor((e.clientX - b.left) / b.width * COLS)));
+    setCol(c);
+    const k = ROWS.findIndex(r => c >= r.from && c <= r.to);
+    if (k >= 0) setRow(k);
   };
   const key = e => {
     const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
@@ -32,7 +47,7 @@ export default function TimeCard() {
       <div className="tc-years mono" aria-hidden="true" style={{ "--yn": YEARS.length }}>{YEARS.map(y => <span key={y}>{y}</span>)}</div>
       <div className="tc-body">
         {ROWS.map((r, i) => (
-          <div className="tc-row" key={r.name}>
+          <div className={`tc-row${i === row ? ' on' : ''}`} key={r.name}>
             <span className="tc-name mono">{r.name}</span>
             <span className="tc-n mono">{r.to - r.from + 1} mo</span>
             <div className="tc-slots" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${COLS},1fr)` }}>

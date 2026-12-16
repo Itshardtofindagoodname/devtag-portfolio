@@ -147,7 +147,7 @@ export const PARTS = [
 
 export const ABOUT_LEAD = 'Full stack developer with 3+ years shipping production web, mobile and AI products. At Raen AI I build LLM products and own the frontend of every company product.';
 
-/* span: first and last month worked, for the time card; no last month means still there */
+/* span: first and last month worked, for the time card (no last month: still there). figs: the numbers printed big on the role */
 export const EXPERIENCE = [
   {
     when: 'May 2024 – present', short: 'Raen AI', span: ['2024-05'], title: 'Full Stack Developer', org: 'Raen AI · Dubai, UAE',
@@ -158,6 +158,7 @@ export const EXPERIENCE = [
       'Cut site load time by 10% and client First Contentful Paint by 32% through asset and font optimization.',
     ],
     note: [2, '#1 on Google. For the brand keyword.'], // handwritten margin note on that point
+    figs: [['#1', 'on Google for the brand keyword'], ['32%', 'faster first paint for clients'], ['10%', 'faster site load']],
   },
   {
     when: 'June – September 2026', short: 'GarageView', span: ['2026-06', '2026-09'], title: 'Product Lead (Contractual)', org: 'GarageView CRM · Remote',
@@ -166,12 +167,14 @@ export const EXPERIENCE = [
       'Built a customer React Native Android app on Google Play for slot booking, live repair progress and invoices synced from the CRM.',
       'Led a 2-developer team, reviewing all code changes and running planning and releases.',
     ],
+    figs: [['~500', 'users on the app'], ['10', 'staff on the portal'], ['2', 'developers led']],
   },
   {
     when: 'February 2023 – May 2024', short: 'Freelance', span: ['2023-02', '2024-05'], title: 'Full Stack Developer', org: 'Freelance · Remote',
     points: [
       'Delivered end-to-end web apps for 9 clients (businesses and NGOs) with React, Next.js, Node.js and MongoDB, from scoping to deployment.',
     ],
+    figs: [['9', 'clients, businesses and NGOs'], ['0→1', 'scoping to deployment']],
   },
 ];
 
