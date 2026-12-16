@@ -96,7 +96,7 @@ export default function Contact() {
   return (
     <Sheet id="s08" n="08" title="Contact" className="contact">
       <Wrap n="08" title="Contact" notb>
-        <header className="shead"><h2><span className="num">08</span><span className="scr">Contact</span></h2><p className="note">pick a line, I pick up</p></header>
+        <header className="shead"><h2><span className="num">08</span><span className="scr">Contact</span></h2><p className="shead-sub">Pick a line, I pick up.</p></header>
 
         <motion.div className="post" initial={{ rotate: -.9 }} animate={{ rotate: conn != null ? .3 : -.9 }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
           <div className="post-l">

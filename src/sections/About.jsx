@@ -25,7 +25,7 @@ export default function About() {
       <Wrap n="01" title="About">
         <div className="cols about-grid">
           <div className="about-copy">
-            <header className="shead"><h2><span className="num">01</span><span className="scr">About</span></h2></header>
+            <header className="shead"><h2><span className="num">01</span><span className="scr">About</span></h2><p className="shead-sub">Who I am, in seven facts.</p></header>
             <p className="lead">{ABOUT_LEAD}</p>
             <ol className="parts">
               {PARTS.map(p => (

@@ -31,7 +31,7 @@ function Achievements() {
   return (
     <Sheet id="s05" n="05" title="Achievements" className="ach">
       <Wrap n="05" title="Achievements">
-        <header className="shead"><h2><span className="num">05</span><span className="scr">Achievements</span></h2></header>
+        <header className="shead"><h2><span className="num">05</span><span className="scr">Achievements</span></h2><p className="shead-sub">Hackathons, contests and a community I grew.</p></header>
         <div className="honors" ref={wall}>
           <Plate a={first} i={0} big />
           <div className="hon-rest">{rest.map((a, i) => <Plate a={a} i={i + 1} key={a[0]} />)}</div>

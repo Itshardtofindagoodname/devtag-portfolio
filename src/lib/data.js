@@ -107,9 +107,9 @@ export const PROJECTS = [
 export const SKILLS = {
   'Languages': 'TypeScript, JavaScript, Go, Python, SQL, Bash, HTML/CSS',
   'Frontend & Mobile': 'React, Next.js, React Native, Svelte, Tailwind CSS, Vite, Framer Motion, Figma',
-  'Backend': 'Node.js, REST APIs, JWT Auth, Server-Sent Events, SSR, MongoDB, SQLite',
+  'Backend': 'Node.js, REST APIs, JWT Auth, Server-Sent Events, SSR, MongoDB, SQLite, Supabase',
   'AI & LLMs': 'RAG, LangChain, LangGraph, Pinecone, Qdrant, Groq, LLaMA 3, Hugging Face',
-  'DevOps': 'Docker, GitHub Actions (CI/CD), Linux servers, Vercel, Vitest, Git',
+  'DevOps': 'Docker, GitHub Actions (CI/CD), AWS, Linux servers, Vercel, Vitest, Git',
   'Web': 'Technical SEO, GEO, Core Web Vitals, JSON-LD',
 };
 
@@ -157,15 +157,15 @@ export const EXPERIENCE = [
       'Led SEO and GEO (JSON-LD for AI answer engines, semantic markup, Core Web Vitals), ranking Raen AI #1 on Google for the main brand keyword.',
       'Cut site load time by 10% and client First Contentful Paint by 32% through asset and font optimization.',
     ],
-    note: [2, '#1 on Google. For the brand keyword.'], // handwritten margin note on that point
     figs: [['#1', 'on Google for the brand keyword'], ['32%', 'faster first paint for clients'], ['10%', 'faster site load']],
   },
   {
-    when: 'June – September 2026', short: 'GarageView', title: 'Product Lead (Contractual)', org: 'GarageView CRM · Remote',
+    when: 'June – September 2026', short: 'GarageView', title: 'Product Lead (Contractual)', org: 'GarageView CRM · Dubai, UAE',
     points: [
       'Shipped a CRM web portal for 10 staff and about 500 users, digitizing parts ordering, repairs and scheduling.',
       'Built a customer React Native Android app on Google Play for slot booking, live repair progress and invoices synced from the CRM.',
       'Led a 2-developer team, reviewing all code changes and running planning and releases.',
+      'Took the app through Google Play deployment, on Supabase and AWS, with CI/CD in GitHub Actions.',
     ],
     figs: [['~500', 'users on the app'], ['10', 'staff on the portal'], ['2', 'developers led']],
   },

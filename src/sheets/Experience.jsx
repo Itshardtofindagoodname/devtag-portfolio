@@ -28,7 +28,7 @@ function Experience() {
     <Sheet id="s02" n="02" title="Experience" className="exp">
       <svg className="ghost" style={{ top: '14%', left: '-2%', width: 'min(220px,30vw)' }} aria-hidden="true"><use href="#g-win" /></svg>
       <Wrap n="02" title="Experience">
-        <header className="shead"><h2><span className="num">02</span><span className="scr">Experience</span></h2></header>
+        <header className="shead"><h2><span className="num">02</span><span className="scr">Experience</span></h2><p className="shead-sub">Three roles since 2023, from freelance to leading a team.</p></header>
         <div className="exp-grid" ref={grid}>
           <div className="tl">
             <i className="tl-rule" />

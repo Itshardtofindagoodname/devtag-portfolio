@@ -51,7 +51,7 @@ function Skills() {
   return (
     <Sheet id="s04" n="04" title="Skills" className="skills">
       <Wrap n="04" title="Skills">
-        <header className="shead"><h2><span className="num">04</span><span className="scr">Skills</span></h2><p className="note">{FINE ? 'type, or press a key' : 'tap a key'}<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 6C20 2 40 8 56 24M56 24L46 22M56 24L52 14" /></svg></p></header>
+        <header className="shead"><h2><span className="num">04</span><span className="scr">Skills</span></h2><p className="shead-sub">{ALL.length} skills in {ROWS.length} groups. {FINE ? 'Type the start of one, or press a key, to see where I used it.' : 'Tap a key to see where I used it.'}</p></header>
           <div className="keys" ref={board}>
             <div className="krow kfn" aria-hidden="true">{FN.map(k => <span className="kx" key={k}>{k}</span>)}</div>
             {ROWS.map(([g, list], i) => (

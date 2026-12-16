@@ -11,7 +11,7 @@ Evidence: he ranked Raen AI #1 on Google for its main brand keyword and cut clie
 
 ## Experience
 - Full Stack Developer, Raen AI, Dubai, UAE (May 2024 to present): builds LLM products end to end (RAG tools, chatbots, multimodal RAG, document Q&A) with LangChain, LangGraph, Pinecone and Qdrant; owns the frontend for every company product (React, Next.js, Svelte, TypeScript, JWT auth, real-time data interfaces); led SEO and GEO (JSON-LD, semantic markup, Core Web Vitals) that ranked Raen AI #1 on Google for its brand keyword; cut site load time by 10% and client First Contentful Paint by 32%.
-- Product Lead (Contractual), GarageView CRM, remote (June to September 2026): shipped a CRM web portal for 10 staff and about 500 users (parts ordering, repairs, scheduling); built a customer React Native Android app on Google Play (slot booking, live repair progress, invoices synced from the CRM); led a 2-developer team, reviewing all code changes and running planning and releases.
+- Product Lead (Contractual), GarageView CRM, Dubai, UAE (June to September 2026): shipped a CRM web portal for 10 staff and about 500 users (parts ordering, repairs, scheduling); built a customer React Native Android app on Google Play (slot booking, live repair progress, invoices synced from the CRM); led a 2-developer team, reviewing all code changes and running planning and releases; took the app through Google Play deployment on Supabase and AWS, with CI/CD in GitHub Actions.
 - Freelance Full Stack Developer, remote (February 2023 to May 2024): end-to-end web apps for 9 clients (businesses and NGOs) with React, Next.js, Node.js and MongoDB, from scoping to deployment.
 
 ## Education
@@ -29,9 +29,9 @@ Debarjun plays chess, and PC games like FPS, soulslikes, indie adventures and me
 ## Skills
 - Languages: TypeScript, JavaScript, Go, Python, SQL, Bash, HTML/CSS
 - Frontend & mobile: React, Next.js, React Native, Svelte, Tailwind CSS, Vite, Framer Motion, Figma
-- Backend: Node.js, REST APIs, JWT auth, Server-Sent Events, SSR, MongoDB, SQLite
+- Backend: Node.js, REST APIs, JWT auth, Server-Sent Events, SSR, MongoDB, SQLite, Supabase
 - AI & LLMs: RAG, LangChain, LangGraph, Pinecone, Qdrant, Groq, LLaMA 3, Hugging Face
-- DevOps: Docker, GitHub Actions (CI/CD), Linux servers, Vercel, Vitest, Git
+- DevOps: Docker, GitHub Actions (CI/CD), AWS, Linux servers, Vercel, Vitest, Git
 - Web: Technical SEO, GEO, Core Web Vitals, JSON-LD
 
 ## Projects

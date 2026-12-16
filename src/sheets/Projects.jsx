@@ -48,7 +48,7 @@ function Projects() {
   return (
     <Sheet id="s03" n="03" title="Projects" className="proj">
       <Wrap n="03" title="Projects">
-        <header className="shead"><h2><span className="num">03</span><span className="scr">Projects</span></h2><p className="note">try them, right here<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 6C20 2 40 8 56 24M56 24L46 22M56 24L52 14" /></svg></p></header>
+        <header className="shead"><h2><span className="num">03</span><span className="scr">Projects</span></h2><p className="shead-sub">Live prototypes of what I built. Use them right here.</p></header>
 
         <div className="bench">
           <div className="bench-tabs" role="tablist" aria-label="Projects" aria-orientation="vertical" onKeyDown={onTabKey}>

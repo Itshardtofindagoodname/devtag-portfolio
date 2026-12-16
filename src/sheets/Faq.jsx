@@ -22,7 +22,7 @@ function Faq() {
   return (
     <Sheet id="s07" n="07" title="FAQ" className="faq">
       <Wrap n="07" title="FAQ">
-        <header className="shead"><h2><span className="num">07</span><span className="scr">FAQ</span></h2><p className="note">pick a question, get an answer</p></header>
+        <header className="shead"><h2><span className="num">07</span><span className="scr">FAQ</span></h2><p className="shead-sub">Quick answers to the questions I get most.</p></header>
         <div className="ask">
           <ul className="ask-q" aria-label="Questions">
             {FAQ.map(([q], i) => <li key={q}><button type="button" data-mag disabled={asked(i) || typing} onClick={() => ask(i)}>{q}</button></li>)}

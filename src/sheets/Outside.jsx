@@ -48,7 +48,7 @@ function Outside() {
   return (
     <Sheet id="s06" n="06" title="Outside tech" className="outside">
       <Wrap n="06" title="Outside tech">
-        <header className="shead"><h2><span className="num">06</span><span className="scr">Outside tech</span></h2><p className="note">the other room, floor plan</p></header>
+        <header className="shead"><h2><span className="num">06</span><span className="scr">Outside tech</span></h2><p className="shead-sub">What I do away from the editor.</p></header>
         <div className={`plan${zoom ? ' z' : ''}`}>
           <figure className="pl-f">
             <svg ref={svg} viewBox={FULL.join(' ')} role="img" aria-label="Floor plan of a room with a chess table, a gaming desk, a writing desk, a design desk, a bookshelf and a sofa facing a screen.">
