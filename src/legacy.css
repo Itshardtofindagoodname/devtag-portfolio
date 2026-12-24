@@ -188,8 +188,6 @@ h2{font:700 clamp(46px,8vw,128px)/.88 var(--f-head);letter-spacing:-.045em;color
 @keyframes barf{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
 .art .slash{stroke-width:3;stroke-dasharray:1;animation:cut 3.6s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes cut{0%{stroke-dashoffset:1;opacity:1}28%{stroke-dashoffset:0}80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-.art .wave{animation:wv 1.6s steps(8) infinite}
-@keyframes wv{to{transform:translateX(-40px)}}
 
 /* ───────── sheet 04 skills ───────── */
 .bom{margin-top:clamp(8px,2vw,24px)}

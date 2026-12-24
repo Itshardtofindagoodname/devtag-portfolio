@@ -194,17 +194,62 @@ main>.sheet:nth-of-type(even){background:rgba(255,255,255,.55);border-block:1px 
 .tw-cmd{color:#fff}.tw-ok{color:#ff9f1c}
 .tw-err{color:rgba(238,245,255,.8);text-decoration:underline wavy rgba(255,159,28,.6);text-underline-offset:3px}
 
-/* AniTerm */
-.ani-win{border:1px solid var(--a-ac);background:var(--a-bg);color:var(--a-fg);cursor:text;transition:background-color .4s,color .4s,border-color .4s}
-.ani-win .tw-bar{border-bottom-color:currentColor;background:transparent;color:var(--a-fg);opacity:.85}
-.ani-body{position:relative;min-height:230px;overflow:hidden;padding:14px;font-size:13px;line-height:1.7}
-.ani-body p b,.ani-line b{color:var(--a-ac);font-weight:500}
-.ani-wall{position:absolute;right:14px;bottom:8px;margin:0;font:12px/1.2 var(--f-mono);white-space:pre;color:var(--a-ac);opacity:.3;pointer-events:none}
-.ani-line{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:4px}
-.ani-line input{flex:1;min-width:0;padding:2px;border:0;background:transparent;font:13px var(--f-mono);color:var(--a-fg);outline:none;caret-color:var(--a-ac)}
-.ani-line input::placeholder{color:var(--a-fg);opacity:.35}
-.ani-cv{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
-.ani-sw i{display:inline-block;width:12px;height:12px;margin-right:6px;border:2px solid;border-radius:2px;vertical-align:-2px}
+/* ffs: the colours are its own two default themes */
+.ffs{--f-bg:#f8f7f4;--f-fg:#1f1e1c;--f-dim:#686660;--f-frame:#e7e5e0;--f-in:#fff;--f-sel:#d9d6cd;--f-red:#b23428;--f-blue:#325c9c;
+  padding:0 8px 8px;border:1px solid var(--f-sel);border-radius:12px;background:var(--f-frame);color:var(--f-fg);transition:background-color .4s,color .4s}
+.ffs.ffs-dark{--f-bg:#1b1b1a;--f-fg:#e6e3dc;--f-dim:#928e87;--f-frame:#10100f;--f-in:#242321;--f-sel:#403e3a;--f-red:#e87b6f;--f-blue:#8cafdd}
+.ffs-top{display:flex;align-items:center;gap:9px;padding:9px 6px;font-size:12px}
+.ffs-top svg{width:20px;height:20px;fill:var(--f-fg)}
+.ffs-top path{fill:var(--f-bg)}
+.ffs-top span,.ffs-dim{color:var(--f-dim)}
+.ffs-br{margin-left:auto}
+.ffs-panes{display:grid;gap:8px}
+.ffs-panes.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.ffs-pane,.ffs-pv{min-width:0;border-radius:9px;background:var(--f-bg);transition:background-color .4s}
+.ffs-pane{display:grid;grid-template-rows:1fr auto;padding:8px;font-size:12.5px;line-height:1.7}
+.ffs-out{height:236px;overflow-y:auto;overscroll-behavior:contain;padding:4px 4px 8px}
+.ffs-out p{overflow-wrap:anywhere}
+.ffs-block{position:relative;padding:5px 0 5px 14px}
+.ffs-block+.ffs-block{border-top:1px solid var(--f-sel)}
+.ffs-fold{position:absolute;inset:7px auto 7px 0;width:12px}
+.ffs-fold::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--f-sel)}
+.ffs-fold:hover::before,.ffs-fold[aria-expanded=false]::before{background:var(--f-dim)}
+.ffs-block.bad .ffs-fold::before{background:var(--f-red)}
+.ffs-cmd{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.ffs-cmd small{flex:none;color:var(--f-dim);font-size:11px;font-weight:400}
+.ffs-block.bad small{color:var(--f-red)}
+.ffs-file{margin-right:18px;font:inherit;color:var(--f-blue);text-decoration:underline;text-underline-offset:3px}
+.ffs-in{display:flex;gap:9px;padding:9px 11px;border:1px solid var(--f-dim);border-radius:8px;background:var(--f-in);font-size:14px;line-height:1.5}
+.ffs-in:focus-within{border-color:var(--f-fg);box-shadow:0 0 0 1px var(--f-fg)}
+.ffs-text{position:relative;flex:1;min-width:0;overflow:hidden}
+.ffs-text input{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;font:inherit;font-variant-ligatures:none;color:transparent;caret-color:var(--f-fg);outline:none}
+.ffs-text input::placeholder{color:var(--f-dim);opacity:.7}
+.ffs-text input::selection{background:color-mix(in srgb,var(--f-blue) 35%,transparent)}
+.ffs-letters{position:absolute;inset:0;white-space:pre;font-variant-ligatures:none;pointer-events:none}
+.ffs-letters span{display:inline-block;position:relative}
+.ffs-letters i{position:absolute;top:0;font-style:normal;animation:ffsGone .38s ease-out both}
+.ffs-hint{color:var(--f-dim);opacity:.75}
+.fx-glitch{animation:ffsGlitch .3s steps(5) both}
+.fx-wipe{animation:ffsWipe .28s calc(var(--i)*14ms) ease-out both}
+.fx-scramble{animation:ffsHide .3s calc(var(--i)*14ms) steps(1) both}
+.fx-scramble::before{position:absolute;left:0;color:var(--f-fg);content:"";animation:ffsScramble .3s calc(var(--i)*14ms) steps(1) backwards}
+@keyframes ffsGlitch{0%{translate:-3px 1px;clip-path:inset(0 0 55% 0);text-shadow:-4px 0 #f23359,4px 0 #2699f2}40%{translate:3px -1px;clip-path:inset(40% 0 0 0);text-shadow:3px 0 #f23359,-3px 0 #2699f2}70%{translate:-1px 0;clip-path:inset(-9px);text-shadow:-2px 0 #f23359,2px 0 #2699f2}100%{translate:0;clip-path:inset(-9px);text-shadow:none}}
+@keyframes ffsGone{to{opacity:0;filter:blur(7px);scale:1.4;translate:0 -.55em}}
+@keyframes ffsWipe{from{opacity:0;filter:blur(2px);translate:0 .12em}}
+@keyframes ffsHide{0%{color:transparent}100%{color:inherit}}
+@keyframes ffsScramble{0%{content:"#"}25%{content:"%"}50%{content:"&"}75%{content:"/"}100%{content:""}}
+.ffs-pv{overflow:hidden;animation:ffsOpen .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes ffsOpen{from{opacity:0;translate:24px 0}}
+.ffs-pv header{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 14px;border-bottom:1px solid var(--f-sel);font-size:12.5px}
+.ffs-pv header button{width:28px;height:28px;border-radius:6px;font-size:18px;line-height:1}
+.ffs-pv header button:hover{background:var(--f-sel)}
+.ffs-doc{display:grid;gap:8px;padding:16px;font-size:13px;line-height:1.55}
+.ffs-doc h4{font-size:15px;font-weight:600}
+.ffs-doc p{color:var(--f-dim)}
+.ffs-doc ul{padding-left:18px;list-style:disc}
+.ffs-bars{display:flex;align-items:flex-end;gap:5px;height:110px;padding:10px;border:1px solid var(--f-sel);border-radius:6px}
+.ffs-bars i{flex:1;background:var(--f-blue)}
+.ffs :focus-visible:not(input){outline:2px solid var(--f-blue);outline-offset:1px}
 
 /* Slash */
 .slash-hud{justify-content:space-between;font-size:12px}
@@ -216,28 +261,6 @@ main>.sheet:nth-of-type(even){background:rgba(255,255,255,.55);border-block:1px 
 .slash-over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:rgba(249,251,255,.72)}
 .slash-over p{font:600 32px var(--f-hand);color:var(--ink)}
 
-/* DSA in CSS: the arithmetic below is the prototype (Dsa.jsx only sets --a and --b through :has) */
-.dsa{--a:0;--b:0;--c:clamp(0,var(--a) + var(--b) - 9,1);--lo:calc(var(--a) + var(--b) - 10 * var(--c));counter-reset:a var(--a) b var(--b) c var(--c) lo var(--lo)}
-.dsa-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0;padding:0;border:0}
-.dsa-in legend{float:left;width:130px;padding-top:7px;color:var(--dim);font-size:11px}
-.dsa-in label{position:relative}
-.dsa-in input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-.dsa-in span{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--hair);background:#fff;font-size:13px;transition:background-color .15s,color .15s,border-color .15s}
-.dsa-in label:hover span{border-color:var(--line)}
-.dsa-in input:checked+span{background:var(--line);border-color:var(--line);color:#fff}
-.dsa-in input:focus-visible+span{outline:2px solid var(--or);outline-offset:2px}
-.dsa-m{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
-.dsa-reg{display:grid;gap:2px;min-width:76px;padding:8px 14px;border:1px solid var(--line);background:#fff}
-.dsa-reg small{color:var(--dim);font-size:10px}
-.dsa-reg b{font-size:26px;font-weight:500;line-height:1.1}
-.dsa-reg.out{border-color:var(--or)}
-.dsa-reg.out b{color:var(--or)}
-.v-a::after{content:counter(a)}.v-b::after{content:counter(b)}.v-s::after{content:counter(c) " · " counter(lo)}
-.dsa-op{font:500 22px var(--f-mono);color:var(--dim)}
-.dsa-bar{height:8px;border:1px solid var(--hair);background:#fff}
-.dsa-bar i{display:block;width:calc((var(--a) + var(--b)) / 18 * 100%);height:100%;transition:width .4s;
-  background:color-mix(in srgb,var(--or) calc(var(--c) * 100%),var(--line))} /* turns orange when there is a carry */
-.dsa-code{margin:0;padding:10px 12px;border-left:2px solid var(--line);background:rgba(var(--rgb),.05);font-size:11.5px;white-space:pre-wrap}
 
 /* ───────── sheet 04 · skills as a keyboard ───────── */
 .keys{display:grid;gap:7px;width:100%;margin-top:clamp(8px,2vw,20px);padding:clamp(12px,1.6vw,20px);border:1px solid var(--line);border-radius:18px;
@@ -296,8 +319,8 @@ span.kx{cursor:default}
   .th-s,.th-src{display:none}
   .tw-q li{grid-template-columns:minmax(0,1fr) auto auto}
   .tq-bar{grid-column:1/-1;grid-row:2}
-  .dsa-in legend{float:none;width:100%;padding:0 0 4px}
-  .dsa-in span{width:28px;height:32px}
+  .ffs-panes.two{grid-template-columns:minmax(0,1fr)}
+  .ffs-in{font-size:16px}
   .krow{flex-wrap:wrap;gap:6px}
   .kfn,.kend,.kbot>span.kx{display:none}
   .kspace{min-height:52px}

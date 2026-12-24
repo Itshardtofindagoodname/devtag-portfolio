@@ -1,4 +1,4 @@
-/* The part diagrams of the seven projects, shown on the tracing-paper overlay (Arch.jsx). */
+/* The part diagrams of the six projects, shown on the tracing-paper overlay (Arch.jsx). */
 export const ART = [
   {
     cap: 'FIG. 01', note: 'Section A–A · scale 1:2',
@@ -148,37 +148,44 @@ export const ART = [
     ),
   },
   {
-    cap: 'FIG. 05', note: 'Terminal layers · shader to settings',
+    cap: 'FIG. 05', note: 'One window · shell to screen',
     svg: (
-      <svg className="art" viewBox="0 0 640 440" role="img" aria-label="AniTerm: a terminal window with typed letters turning into particles over an ASCII art wallpaper, fed by a pixel shader, a set of theme swatches and a Go command line tool that edits the terminal settings.">
+      <svg className="art" viewBox="0 0 640 440" role="img" aria-label="ffs: a terminal window with a command block and an input box, a PDF open beside it, fed by a shell, the terminal grid and a letter shader, and by an agent through an MCP server.">
         <g className="part" style={{'--i':'0'}}>
-          <rect x="40" y="50" width="380" height="240"/><path d="M40 78H420"/><rect x="54" y="60" width="9" height="9"/><rect x="70" y="60" width="9" height="9"/><rect x="86" y="60" width="9" height="9"/><text x="112" y="69">PowerShell</text>
+          <rect x="40" y="50" width="350" height="210"/><path d="M40 78H390M132 78V260"/><rect x="54" y="60" width="9" height="9"/><text x="72" y="69">ffs</text>
+          <rect x="50" y="90" width="72" height="22"/><path className="hid" d="M50 122H122V144H50Z"/><text x="60" y="105">bash</text>
         </g>
-        <g className="part" style={{'--y':'-20px','--i':'1'}}>
-          <text className="o" x="58" y="108">&gt;</text><text x="74" y="108">git status</text><rect className="of o" x="166" y="100" width="4" height="4"/><rect className="of o" x="176" y="108" width="3" height="3"/><rect className="of o" x="182" y="96" width="3" height="3"/><rect className="of o" x="192" y="104" width="2" height="2"/><rect className="of o" x="201" y="93" width="2" height="2"/><rect className="of o" x="206" y="111" width="2" height="2"/><rect className="of o" x="216" y="101" width="1.5" height="1.5"/>
+        <g className="part" style={{'--y':'-18px','--i':'1'}}>
+          <path className="o" d="M146 94V166"/><text x="158" y="104">git log</text><text x="376" y="104" textAnchor="end">162ms</text>
+          <path className="hid" d="M158 122H330M158 140H296M158 158H314"/>
         </g>
         <g className="part" style={{'--y':'14px','--i':'2'}}>
-          <text x="196" y="152" xmlSpace="preserve" style={{whiteSpace:'pre'}}>      .:-==-:.</text><text x="196" y="172" xmlSpace="preserve" style={{whiteSpace:'pre'}}>    -+*#%%%%#*+-</text><text x="196" y="192" xmlSpace="preserve" style={{whiteSpace:'pre'}}>   =#%@@@@@@@@%#=</text><text x="196" y="212" xmlSpace="preserve" style={{whiteSpace:'pre'}}>   +%@@@@@@@@@@%+</text><text x="196" y="232" xmlSpace="preserve" style={{whiteSpace:'pre'}}>    -*#%@@@@%#*-</text><text x="196" y="252" xmlSpace="preserve" style={{whiteSpace:'pre'}}>      .:=++=:.</text>
+          <rect x="144" y="210" width="234" height="34"/><text className="o" x="156" y="231">&gt;</text><text x="172" y="231">open the repor</text>
+          <path className="o" d="M300 219H311M296 224H307M302 229H313M298 234H309"/>
         </g>
-        <g className="part" style={{'--x':'26px','--y':'-14px','--i':'3'}}>
-          <rect x="450" y="60" width="146" height="114"/><rect className="o of" x="462" y="72" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="496" y="72" width="24" height="24"/><rect x="530" y="72" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="564" y="72" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="462" y="106" width="24" height="24"/><rect x="496" y="106" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="530" y="106" width="24" height="24"/><rect x="564" y="106" width="24" height="24"/><rect x="462" y="140" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="496" y="140" width="24" height="24"/><rect x="530" y="140" width="24" height="24"/><rect style={{fill:'url(#hatch)'}} x="564" y="140" width="24" height="24"/><text x="450" y="194">50 themes</text>
+        <g className="part" style={{'--x':'26px','--y':'-10px','--i':'3'}}>
+          <rect x="410" y="50" width="186" height="210"/><path d="M410 78H596"/><text x="422" y="69">report.pdf</text><path d="M578 60L586 68M586 60L578 68"/>
+          <path className="hid" d="M428 100H540M428 116H510"/>
+          <rect x="428" y="190" width="18" height="46"/><rect x="456" y="164" width="18" height="72" style={{fill:'url(#hatch)'}}/><rect x="484" y="180" width="18" height="56"/><rect className="o of" x="512" y="144" width="18" height="92"/><rect x="540" y="172" width="18" height="64" style={{fill:'url(#hatch)'}}/>
         </g>
-        <g className="part" style={{'--y':'28px','--i':'4'}}>
-          <rect x="140" y="340" width="150" height="44"/><text x="215" y="366" textAnchor="middle">aniterm.hlsl</text>
-          <path d="M215 340V294" markerEnd="url(#ar)"/><text x="140" y="404">pixel shader</text>
+        <g className="part" style={{'--y':'26px','--i':'4'}}>
+          <rect x="40" y="340" width="80" height="44"/><text x="80" y="366" textAnchor="middle">shell</text>
+          <path d="M120 362H146" markerEnd="url(#ar)"/>
+          <rect x="150" y="340" width="110" height="44"/><path className="hid" d="M150 351H260M150 373H260"/><text x="205" y="366" textAnchor="middle">grid</text>
+          <path d="M260 362H286" markerEnd="url(#ar)"/>
+          <rect x="290" y="340" width="110" height="44"/><text x="345" y="366" textAnchor="middle">shader.wgsl</text>
+          <path className="o" d="M345 340V266" markerEnd="url(#ar-o)"/><text x="290" y="404">a quad per letter</text>
         </g>
         <g className="part" style={{'--x':'26px','--y':'16px','--i':'4'}}>
-          <rect x="450" y="240" width="146" height="44"/><text x="523" y="266" textAnchor="middle">aniterm (Go)</text>
-          <path d="M523 284V326" markerEnd="url(#ar)"/>
-          <path d="M474 330H552L572 350V396H474Z"/><path d="M552 330V350H572M486 362H556M486 376H540"/><text x="474" y="416">settings.json</text>
-          <path className="o" markerEnd="url(#ar-o)" d="M470 364H380V294"/>
+          <rect x="450" y="340" width="110" height="44"/><text x="505" y="366" textAnchor="middle">ffs mcp</text>
+          <path d="M505 340V266" markerEnd="url(#ar)"/><text x="450" y="404">AI agent</text>
         </g>
         <g className="co">
           <path className="leader" pathLength="1" d="M40 50L28 34"/><circle className="cm" cx="22" cy="24" r="12"/><text className="cn" x="22" y="28.5">1</text>
-          <path className="leader" pathLength="1" d="M140 362H104"/><circle className="cm" cx="90" cy="362" r="12"/><text className="cn" x="90" y="366.5">2</text>
-          <path className="leader" pathLength="1" d="M596 60L610 38"/><circle className="cm" cx="616" cy="27" r="12"/><text className="cn" x="616" y="31.5">3</text>
-          <path className="leader" pathLength="1" d="M356 200H438"/><circle className="cm" cx="452" cy="200" r="12"/><text className="cn" x="452" y="204.5">4</text>
-          <path className="leader" pathLength="1" d="M596 240L608 220"/><circle className="cm" cx="614" cy="209" r="12"/><text className="cn" x="614" y="213.5">5</text>
+          <path className="leader" pathLength="1" d="M345 306H380"/><circle className="cm" cx="394" cy="306" r="12"/><text className="cn" x="394" y="310.5">2</text>
+          <path className="leader" pathLength="1" d="M400 362H416"/><circle className="cm" cx="430" cy="362" r="12"/><text className="cn" x="430" y="366.5">3</text>
+          <path className="leader" pathLength="1" d="M205 340V316"/><circle className="cm" cx="205" cy="302" r="12"/><text className="cn" x="205" y="306.5">4</text>
+          <path className="leader" pathLength="1" d="M560 362H584"/><circle className="cm" cx="598" cy="362" r="12"/><text className="cn" x="598" y="366.5">5</text>
         </g>
       </svg>
     ),
@@ -207,48 +214,6 @@ export const ART = [
           <path className="leader" pathLength="1" d="M590 40L610 26"/><circle className="cm" cx="618" cy="20" r="12"/><text className="cn" x="618" y="24.5">1</text>
           <path className="leader" pathLength="1" d="M176 62L204 40"/><circle className="cm" cx="214" cy="30" r="12"/><text className="cn" x="214" y="34.5">2</text>
           <path className="leader" pathLength="1" d="M446 316L488 346"/><circle className="cm" cx="500" cy="356" r="12"/><text className="cn" x="500" y="360.5">3</text>
-        </g>
-      </svg>
-    ),
-  },
-  {
-    cap: 'FIG. 07', note: 'Logic schematic · just for fun',
-    svg: (
-      <svg className="art" viewBox="0 0 640 440" role="img" aria-label="DSA in pure HTML and CSS: radio buttons feed CSS registers, a calc adder, a color-mix output and a clock driving a four-state machine.">
-        <g className="part" style={{'--x':'-18px','--i':'0'}}>
-          <circle cx="60" cy="90" r="11"/><circle cx="60" cy="150" r="11"/><circle className="o" cx="60" cy="150" r="5" style={{fill:'var(--or)'}}/><circle cx="60" cy="210" r="11"/>
-          <text x="30" y="246">radios</text>
-        </g>
-        <g className="part" style={{'--i':'1'}}>
-          <rect x="150" y="76" width="100" height="28"/><text x="200" y="95" textAnchor="middle">--a</text>
-          <rect x="150" y="136" width="100" height="28"/><text x="200" y="155" textAnchor="middle">--b</text>
-          <path d="M71 90H150M71 150H150" markerEnd="url(#ar)"/><path d="M71 210H350V178" markerEnd="url(#ar)"/>
-          <path d="M250 90H300V146H323M250 150H323" markerEnd="url(#ar)"/>
-        </g>
-        <g className="part" style={{'--y':'-10px','--i':'2'}}>
-          <circle cx="350" cy="150" r="28"/><path d="M338 150H362M350 138V162"/><text x="350" y="112" textAnchor="middle">calc()</text>
-          <path d="M378 150H440" markerEnd="url(#ar)"/><rect x="440" y="136" width="100" height="28"/><text x="490" y="155" textAnchor="middle">--sum</text>
-          <path d="M490 164V192" markerEnd="url(#ar)"/>
-          <rect x="450" y="196" width="44" height="44" style={{fill:'url(#hatch)'}}/><rect x="474" y="212" width="44" height="44"/><rect className="o" x="474" y="212" width="20" height="28" style={{fill:'var(--or)',fillOpacity:'.45'}}/>
-          <text x="440" y="278">color-mix()</text>
-        </g>
-        <g className="part" style={{'--y':'16px','--i':'3'}}>
-          <circle cx="90" cy="340" r="18"/><circle cx="200" cy="340" r="18"/><circle cx="310" cy="340" r="18"/><circle cx="420" cy="340" r="18"/>
-          <text x="90" y="345" textAnchor="middle">S0</text><text x="200" y="345" textAnchor="middle">S1</text><text x="310" y="345" textAnchor="middle">S2</text><text x="420" y="345" textAnchor="middle">S3</text>
-          <path d="M108 340H182M218 340H292M328 340H402" markerEnd="url(#ar)"/>
-          <path className="o" markerEnd="url(#ar-o)" d="M420 358C420 410 90 410 90 358"/>
-          <text x="58" y="298">clock steps the unrolled loop</text>
-        </g>
-        <g className="part" style={{'--x':'10px','--i':'4'}}>
-          <g clipPath="url(#clk)"><path className="wave" d="M460 360H480V330H500V360H520V330H540V360H560V330H580V360H600V330H620V360H640V330H660V360H680"/></g>
-        </g>
-        <text className="hand o" transform="rotate(-5 250 44)" x="250" y="44">no JS. yes, really.</text>
-        <path className="o hid" markerEnd="url(#ar-o)" d="M450 64C478 78 490 98 492 126"/>
-        <g className="co">
-          <path className="leader" pathLength="1" d="M49 90L34 62"/><circle className="cm" cx="28" cy="50" r="12"/><text className="cn" x="28" y="54.5">1</text>
-          <path className="leader" pathLength="1" d="M590 330L602 306"/><circle className="cm" cx="608" cy="294" r="12"/><text className="cn" x="608" y="298.5">2</text>
-          <path className="leader" pathLength="1" d="M180 76L190 44"/><circle className="cm" cx="194" cy="32" r="12"/><text className="cn" x="194" y="36.5">3</text>
-          <path className="leader" pathLength="1" d="M518 234H560"/><circle className="cm" cx="574" cy="234" r="12"/><text className="cn" x="574" y="238.5">4</text>
         </g>
       </svg>
     ),

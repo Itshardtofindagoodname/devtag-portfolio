@@ -74,14 +74,18 @@ export const PROJECTS = [
     links: [['GitHub', 'https://github.com/debarjunthakur/hpt']],
   },
   {
-    name: 'AniTerm', sub: 'Animations, themes and wallpapers for PowerShell.',
-    blurb: "Makes PowerShell feel alive: every keystroke animates, with themes and ASCII wallpapers, and one command undoes it all.",
-    flow: ["Keystroke", "Hook fires", "Shader draws", "Theme applies"],
-    can: ["type and delete to see the effects", "switch themes and effects", "toggle the ASCII wallpaper"],
-    cant: ["run real PowerShell", "use the real pixel shader (this is a DOM stand-in)"],
-    text: 'Effects for typing, deleting, tab completion and history, drawn in Windows Terminal by a pixel shader. 50 themes, and wallpapers as they are or redrawn as ASCII art. `aniterm uninstall` puts everything back.',
-    label: 'Parts', stack: ['PowerShell hook', 'Pixel shader', '50 themes', 'ASCII wallpaper', 'Go CLI'],
-    links: [['GitHub', 'https://github.com/debarjunthakur/aniterm'], ['Docs', 'https://aniterm.devtag.fun']],
+    name: 'ffs', sub: 'An animated terminal for Windows, macOS and Linux, written in Rust.',
+    blurb: "A terminal drawn on the GPU. Letters animate as you type but are never late, every command is a block, and files open beside the shell.",
+    flow: ["Type", "Run", "Get a block", "Preview beside it"],
+    can: ["type, delete, complete with Tab and go back with ↑ to see the effects", "fold a command’s output by the bar next to it", "open a file beside the shell, or let the agent do it"],
+    cant: ["run a real shell or agent (the output is a sample)", "use the GPU renderer (CSS stands in for the shader)", "pair a phone"],
+    cs: [
+      ['Built', 'A terminal emulator with 23 letter effects, command blocks with run time and exit code, suggestions from the history, 88 themes, and previews of Markdown, PDFs and web pages next to the shell. It records itself to GIF or MP4, and an Android app shows its live sessions over the local network.'],
+      ['How', '`alacritty_terminal` keeps the grid and wgpu draws it on DirectX 12, Metal, Vulkan or OpenGL. Each letter is one quad, and only its drawing is animated, so copy and search always see the plain text. `ffs agents on` registers an MCP server, so Claude Code, Codex, Gemini CLI and opencode can open files next to the conversation.'],
+      ['Result', 'A new window from the background in 62 ms and a cold start in 268 ms, against 210 ms for a new window of an already running Windows Terminal (medians of 7 runs, version 1.4.1, one Windows 11 laptop).'],
+    ],
+    label: 'Stack', stack: ['Rust', 'wgpu', 'WGSL', 'alacritty_terminal', 'MCP'],
+    links: [['GitHub', 'https://github.com/Itshardtofindagoodname/ffs'], ['Download', 'https://github.com/Itshardtofindagoodname/ffs/releases/latest']],
   },
   {
     name: 'Slash', sub: 'A browser arcade game.',
@@ -92,16 +96,6 @@ export const PROJECTS = [
     text: 'Built without a game engine, in vanilla JS, HTML and CSS.',
     label: 'Stack', stack: ['HTML', 'CSS', 'JavaScript'],
     links: [['Play it', 'https://slice-it-up.netlify.app']],
-  },
-  {
-    name: 'DSA in pure HTML + CSS', sub: 'Just for fun. Zero JavaScript.',
-    blurb: "Algorithms computed by CSS alone: radio buttons are the input, custom properties the registers, calc() the arithmetic.",
-    flow: ["Pick inputs", "Set registers", "calc()", "Read output"],
-    can: ["add two digits with carry, computed by CSS with no JavaScript"],
-    cant: ["run Two Sum or Longest Substring here (they are in the live demo)"],
-    text: 'LeetCode problems (Two Sum, Add Two Numbers, Longest Substring Without Repeating Characters) solved with CSS alone. Radio buttons hold the input, `@property` integers act as variables, `calc()`/`min()`/`max()`/`clamp()` do the maths, and a CSS animation is the clock that steps through an unrolled loop. Each page has a live machine you can run and a Code tab.',
-    label: 'Stack', stack: ['HTML', 'CSS', '@property', 'color-mix()'],
-    links: [['Live demo', 'https://html-css-dsa.netlify.app'], ['View project', 'https://projects.devtag.fun/#/p/debarjunthakur/dsa-html-css']],
   },
 ];
 export const SKILLS = {

@@ -12,9 +12,8 @@ const PROTOS = [
   lazy(() => import('../protos/Cairn.jsx')),
   lazy(() => import('../protos/Tornedo.jsx')),
   lazy(() => import('../protos/Hpt.jsx')),
-  lazy(() => import('../protos/AniTerm.jsx')),
+  lazy(() => import('../protos/Ffs.jsx')),
   lazy(() => import('../protos/Slash.jsx')),
-  lazy(() => import('../protos/Dsa.jsx')),
 ];
 const pad = n => String(n + 1).padStart(2, '0');
 
@@ -55,7 +54,7 @@ function Projects() {
             {PROJECTS.map((q, i) => (
               <button key={q.name} ref={el => { tabs.current[i] = el; }} type="button" role="tab" id={`pt-${i}`} aria-controls="pt-panel"
                 aria-selected={i === cur} tabIndex={i === cur ? 0 : -1} className={i === cur ? 'on' : ''} onClick={() => pick(i)}>
-                <b className="mono">{pad(i)}</b><span>{q.name === 'DSA in pure HTML + CSS' ? 'DSA in CSS' : q.name}</span>
+                <b className="mono">{pad(i)}</b><span>{q.name}</span>
               </button>
             ))}
           </div>

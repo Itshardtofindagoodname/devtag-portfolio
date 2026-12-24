@@ -6,7 +6,6 @@ export default function Defs() {
         <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style={{ fill: 'var(--line)' }} /></marker>
         <marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style={{ fill: 'var(--or)' }} /></marker>
         <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" strokeOpacity=".55" strokeWidth="1" style={{ stroke: 'var(--line)' }} /></pattern>
-        <clipPath id="clk"><rect x="480" y="318" width="146" height="52" /></clipPath>
         <symbol id="reg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" /><path d="M12 0V24M0 12H24" /></symbol>
         <symbol id="g-stair" viewBox="0 0 300 200"><path d="M10 190H62V160H92V130H122V100H152V70H182V40H212V190M62 160L212 10M40 40H10M25 40V190" /><path d="M232 10V190M226 10H240M226 190H240" /><text x="244" y="104" fontSize="11">3000</text></symbol>
         <symbol id="g-win" viewBox="0 0 160 200"><rect x="20" y="20" width="100" height="150" /><rect x="30" y="30" width="80" height="60" /><rect x="30" y="100" width="80" height="60" /><path d="M70 30V160M20 185H120M20 179V191M120 179V191M136 20V170M130 20H142M130 170H142" /><text x="56" y="198" fontSize="10">1200</text></symbol>

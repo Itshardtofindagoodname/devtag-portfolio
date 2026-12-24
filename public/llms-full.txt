@@ -39,9 +39,8 @@ Debarjun plays chess, and PC games like FPS, soulslikes, indie adventures and me
 - Cairn: federated search over 8 open data and ML sources, streamed over SSE, TF-IDF ranking, Reproducibility Score. https://cairn-search.vercel.app
 - Tornedo: a terminal client that searches 10+ sources concurrently, with a crash-safe SQLite download queue. 12 npm releases, nearly 3k uses. https://www.npmjs.com/package/tornedo
 - hpt: go to any folder by name from the terminal, and back into your coding agent. https://github.com/debarjunthakur/hpt
-- AniTerm: animations, themes and wallpapers for PowerShell on Windows. https://github.com/debarjunthakur/aniterm (docs: https://aniterm.devtag.fun)
+- ffs: an animated terminal for Windows, macOS and Linux, written in Rust and drawn on the GPU with wgpu. 23 letter effects, command blocks, previews of files and web pages next to the shell, an MCP server so AI agents can open them, and an Android app for its live sessions. https://github.com/Itshardtofindagoodname/ffs
 - Slash: a browser arcade game. https://slice-it-up.netlify.app
-- DSA in pure HTML + CSS: data structures and algorithms with zero JavaScript. https://html-css-dsa.netlify.app
 
 ## FAQ
 Q: Where is Debarjun Thakur based?
